@@ -1,0 +1,78 @@
+---
+// Rebuilt preloader: original OSCARTECHS dark logo + thin #7040B6 progress line.
+// Skips on repeat session visits, caps at <= 2.2s, respects prefers-reduced-motion, no-JS safe.
+---
+
+<noscript>
+  <style>#oscar-preloader { display: none !important; }</style>
+</noscript>
+
+<div
+  id="oscar-preloader"
+  aria-hidden="true"
+  class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#01031F] transition-all duration-400 ease-out"
+>
+  <div class="flex flex-col items-center gap-4 px-6">
+    <img
+      src="/brand/oscartechs-logo-dark.webp"
+      alt="OscarTechs"
+      width="220"
+      height="47"
+      decoding="sync"
+      class="h-10 w-auto"
+    />
+    <div class="w-44 h-0.5 overflow-hidden rounded-full bg-[#30234B]">
+      <div class="preloader-bar-fill h-full w-full bg-[#7040B6]"></div>
+    </div>
+    <span class="text-[11px] font-mono uppercase tracking-[0.26em] text-[#A8A8B5]">
+      Ireland &middot; Digital &amp; Engineering
+    </span>
+  </div>
+</div>
+
+<script>
+  const preloader = document.getElementById('oscar-preloader');
+  if (preloader) {
+    const key = 'oscar_preloader_seen';
+    let alreadySeen = false;
+    try {
+      alreadySeen = sessionStorage.getItem(key) === '1';
+    } catch {}
+
+    if (alreadySeen) {
+      preloader.style.display = 'none';
+    } else {
+      let dismissed = false;
+      const hidePreloader = () => {
+        if (dismissed) return;
+        dismissed = true;
+        try {
+          sessionStorage.setItem(key, '1');
+        } catch {}
+        preloader.classList.add('opacity-0', 'pointer-events-none', '-translate-y-1');
+        setTimeout(() => {
+          preloader.style.display = 'none';
+        }, 420);
+      };
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const minDelay = reduced ? 120 : 650;
+      const startTime = performance.now();
+
+      const onReady = () => {
+        const elapsed = performance.now() - startTime;
+        const wait = Math.max(0, minDelay - elapsed);
+        setTimeout(hidePreloader, wait);
+      };
+
+      window.addEventListener('app:ready', onReady, { once: true });
+      if (document.readyState === 'complete') {
+        setTimeout(onReady, minDelay);
+      } else {
+        window.addEventListener('load', () => setTimeout(onReady, 250), { once: true });
+      }
+      // Hard cap <= 2.2s
+      setTimeout(hidePreloader, 2100);
+    }
+  }
+</script>

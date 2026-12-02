@@ -1,0 +1,255 @@
+---
+import '../styles/global.css';
+import RealGlassFilter from '../components/RealGlassFilter.astro';
+import Preloader from '../components/Preloader.astro';
+import ClickToChat from '../components/ClickToChat.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  noindex = false,
+  schema,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, 'https://oscartechs.com').toString();
+const ogImage = new URL('/brand/oscartechs-logo-light.webp', 'https://oscartechs.com').toString();
+---
+
+<!doctype html>
+<html lang="en-IE" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/webp" href="/brand/oscartechs-icon-purple.webp" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IE" />
+    <meta property="og:site_name" content="OscarTechs" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {
+      schema && (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      )
+    }
+  </head>
+  <body class="bg-white text-[#01031F] antialiased selection:bg-[#7040B6] selection:text-white">
+    <!-- Thin top scroll-progress bar (phone & desktop) -->
+    <div
+      id="oscar-scroll-progress"
+      aria-hidden="true"
+      class="fixed top-0 left-0 right-0 z-50 h-[3px] bg-gradient-to-r from-[#7040B6] via-[#9b6ee6] to-[#7040B6] pointer-events-none"
+    ></div>
+
+    <RealGlassFilter />
+    <Preloader />
+
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#7040B6] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:outline-none"
+    >
+      Skip to main content
+    </a>
+
+    <header class="sticky top-0 z-40 border-b border-slate-200/90 bg-white">
+      <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-6">
+        <a href="/" class="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6] rounded">
+          <img
+            src="/brand/oscartechs-logo-light.webp"
+            alt="OscarTechs Ireland Logo"
+            title="OscarTechs — Digital Solutions, Software & AI Transformation Ireland"
+            width="180"
+            height="38"
+            class="h-8 w-auto mix-blend-multiply"
+          />
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-sm font-medium text-[#01031F]/80">
+          <a href="/services/" class="hover:text-[#7040B6] transition-colors">Services</a>
+          <a href="/web-design-ireland/" class="hover:text-[#7040B6] transition-colors">Web Design</a>
+          <a href="/custom-software-development-ireland/" class="hover:text-[#7040B6] transition-colors">Software &amp; ERP</a>
+          <a href="/ai-transformation-ireland/" class="hover:text-[#7040B6] transition-colors">AI Transformation</a>
+          <a href="/seo-services-ireland/" class="hover:text-[#7040B6] transition-colors">SEO</a>
+          <a href="/about/" class="hover:text-[#7040B6] transition-colors">About</a>
+          <a
+            href="/contact/"
+            class="rounded-full bg-[#7040B6] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#5c329c] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6] focus-visible:ring-offset-2"
+          >
+            Request a Proposal
+          </a>
+        </nav>
+
+        <details class="relative md:hidden">
+          <summary class="list-none cursor-pointer rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-[#01031F] hover:border-[#7040B6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]">
+            Menu
+          </summary>
+          <nav
+            aria-label="Mobile"
+            class="absolute right-0 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-4 shadow-xl flex flex-col gap-3 text-sm font-medium text-[#01031F]"
+          >
+            <a href="/services/" class="py-1 hover:text-[#7040B6]">Services</a>
+            <a href="/web-design-ireland/" class="py-1 hover:text-[#7040B6]">Web Design</a>
+            <a href="/custom-software-development-ireland/" class="py-1 hover:text-[#7040B6]">Software &amp; ERP</a>
+            <a href="/ai-transformation-ireland/" class="py-1 hover:text-[#7040B6]">AI Transformation</a>
+            <a href="/seo-services-ireland/" class="py-1 hover:text-[#7040B6]">SEO Services</a>
+            <a href="/about/" class="py-1 hover:text-[#7040B6]">About OscarTechs</a>
+            <a
+              href="/contact/"
+              class="mt-1 rounded-full bg-[#7040B6] px-4 py-2.5 text-center text-white font-semibold hover:bg-[#5c329c]"
+            >
+              Request a Proposal
+            </a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="relative z-10 border-t border-[#30234B] bg-[#01031F] text-[#A8A8B5]">
+      <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 grid gap-12 md:grid-cols-12">
+        <div class="md:col-span-6 space-y-6">
+          <a
+            href="/"
+            class="inline-flex items-center rounded-xl bg-[#7040B6] px-4 py-2.5 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <img
+              src="/brand/oscartechs-logo-purple.webp"
+              alt="OscarTechs Ireland Logo"
+              title="OscarTechs — Ireland"
+              width="180"
+              height="38"
+              class="h-7 w-auto"
+              loading="lazy"
+            />
+          </a>
+
+          <p class="text-sm text-[#A8A8B5] max-w-md leading-relaxed">
+            Integrated web development, e-commerce, custom software, ERP integration, AI transformation, and technical SEO across the Republic of Ireland.
+          </p>
+
+          <!-- Live Ireland Time Clock (Europe/Dublin) -->
+          <div class="pt-2">
+            <p class="text-xs uppercase tracking-widest text-[#A8A8B5]/80">
+              Ireland Local Time &middot; Serving Clients Nationwide
+            </p>
+            <p
+              id="oscar-dublin-clock"
+              class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white tabular-nums"
+            >
+              --:--:--
+            </p>
+          </div>
+        </div>
+
+        <div class="md:col-span-3">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-white">Core Services</h2>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="/web-design-ireland/" class="hover:text-white transition-colors">Web Design &amp; Development</a></li>
+            <li><a href="/wordpress-development-ireland/" class="hover:text-white transition-colors">WordPress Development</a></li>
+            <li><a href="/ecommerce-development-ireland/" class="hover:text-white transition-colors">E-Commerce Development</a></li>
+            <li><a href="/custom-software-development-ireland/" class="hover:text-white transition-colors">Custom Software</a></li>
+            <li><a href="/ai-transformation-ireland/" class="hover:text-white transition-colors">AI Transformation</a></li>
+            <li><a href="/seo-services-ireland/" class="hover:text-white transition-colors">SEO Services</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-white">Company &amp; Cities</h2>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="/services/" class="hover:text-white transition-colors">All Services</a></li>
+            <li><a href="/about/" class="hover:text-white transition-colors">About OscarTechs</a></li>
+            <li><a href="/contact/" class="hover:text-white transition-colors">Contact &amp; Quote</a></li>
+            <li><a href="/digital-services-dublin/" class="hover:text-white transition-colors">Dublin</a></li>
+            <li><a href="/digital-services-cork/" class="hover:text-white transition-colors">Cork</a></li>
+            <li><a href="/digital-services-galway/" class="hover:text-white transition-colors">Galway · Limerick · Waterford</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-[#30234B]/70 pb-20 sm:pb-12">
+        <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#A8A8B5]">
+          <p>&copy; {new Date().getFullYear()} OscarTechs. Republic of Ireland.</p>
+          <div class="flex items-center gap-4">
+            <button
+              type="button"
+              id="cookie-preferences-trigger"
+              class="underline underline-offset-2 hover:text-white transition-colors cursor-pointer"
+            >
+              Cookie Preferences
+            </button>
+            <span>en-IE &middot; EUR (&euro;)</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <ClickToChat />
+    <CookieBanner />
+
+    <script>
+      // Progressive enhancement fallback only when native CSS scroll-timeline is unsupported
+      if (!CSS.supports('animation-timeline', 'scroll()')) {
+        const bar = document.getElementById('oscar-scroll-progress');
+        if (bar) {
+          const update = () => {
+            const doc = document.documentElement;
+            const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+            const pct = Math.min(1, Math.max(0, window.scrollY / max));
+            bar.style.transform = `scaleX(${pct})`;
+          };
+          window.addEventListener('scroll', update, { passive: true });
+          update();
+        }
+      }
+
+      // Live Europe/Dublin clock in footer
+      const clockEl = document.getElementById('oscar-dublin-clock');
+      if (clockEl) {
+        const fmt = new Intl.DateTimeFormat('en-IE', {
+          timeZone: 'Europe/Dublin',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true,
+        });
+        const updateClock = () => {
+          clockEl.textContent = fmt.format(new Date()).toUpperCase();
+        };
+        updateClock();
+        setInterval(updateClock, 1000);
+      }
+    </script>
+  </body>
+</html>

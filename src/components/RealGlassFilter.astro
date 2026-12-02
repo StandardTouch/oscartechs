@@ -1,0 +1,152 @@
+---
+// True 4-Setting Liquid Glass SVG Engine:
+// 1) Refraction (toroidal SDF bevel displacement via feDisplacementMap)
+// 2) Rainbow (stepped RGB chromatic channel dispersion: scale 28 / 19 / 10)
+// 3) Frost (calibrated satin diffusion via feGaussianBlur)
+// 4) Light (paired in CSS via directional specular rim mask + pointer caustic sheen)
+---
+
+<svg
+  aria-hidden="true"
+  style="position: fixed; width: 0; height: 0; pointer-events: none; overflow: hidden;"
+  color-interpolation-filters="sRGB"
+>
+  <defs>
+    <filter id="oscar-real-glass" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <!-- Setting 3: Frost -->
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.4" result="frosted" />
+
+      <!-- Procedural rounded-bezel SDF normal map -->
+      <feImage
+        id="oscar-glass-bezel-img"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='55%25'%3E%3Cstop offset='58%25' stop-color='%23808080'/%3E%3Cstop offset='100%25' stop-color='%23b84880'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='24' fill='url(%23g)'/%3E%3C/svg%3E"
+        x="0%"
+        y="0%"
+        width="100%"
+        height="100%"
+        preserveAspectRatio="none"
+        result="bezelMap"
+      />
+
+      <!-- Setting 1 + 2: Differential R / G / B Optical Refraction + Rainbow Dispersion -->
+      <feDisplacementMap
+        in="frosted"
+        in2="bezelMap"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        scale="28"
+        result="dispR"
+      />
+      <feColorMatrix
+        in="dispR"
+        type="matrix"
+        values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
+        result="chanR"
+      />
+
+      <feDisplacementMap
+        in="frosted"
+        in2="bezelMap"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        scale="19"
+        result="dispG"
+      />
+      <feColorMatrix
+        in="dispG"
+        type="matrix"
+        values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"
+        result="chanG"
+      />
+
+      <feDisplacementMap
+        in="frosted"
+        in2="bezelMap"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        scale="10"
+        result="dispB"
+      />
+      <feColorMatrix
+        in="dispB"
+        type="matrix"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
+        result="chanB"
+      />
+
+      <feBlend in="chanR" in2="chanG" mode="screen" result="rgBlend" />
+      <feBlend in="rgBlend" in2="chanB" mode="screen" result="finalGlass" />
+    </filter>
+  </defs>
+</svg>
+
+<script>
+  // Paint exact smooth toroidal rounded-rectangle normal map (256x256) for crisp bezel refraction
+  const imgEl = document.getElementById('oscar-glass-bezel-img');
+  if (imgEl) {
+    const size = 256;
+    const c = document.createElement('canvas');
+    c.width = size;
+    c.height = size;
+    const ctx = c.getContext('2d');
+    if (ctx) {
+      const imgData = ctx.createImageData(size, size);
+      const data = imgData.data;
+      const half = size / 2;
+      const radius = 34;
+      const bezel = 30;
+
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          const px = Math.abs(x - half) - (half - radius);
+          const py = Math.abs(y - half) - (half - radius);
+          const ox = Math.max(px, 0);
+          const oy = Math.max(py, 0);
+          const outDist = Math.hypot(ox, oy);
+          const inDist = Math.min(Math.max(px, py), 0);
+          // Signed distance inside box edge (> 0 means inside boundary, 0 at perimeter)
+          const distFromEdge = -(outDist + inDist - radius);
+
+          let nx = 0;
+          let ny = 0;
+
+          if (distFromEdge >= 0 && distFromEdge < bezel) {
+            const k = 1 - distFromEdge / bezel;
+            const curve = k * k * (3 - 2 * k); // smoothstep lens bevel
+            if (outDist > 0.001) {
+              nx = ((x < half ? -1 : 1) * ox / outDist) * curve;
+              ny = ((y < half ? -1 : 1) * oy / outDist) * curve;
+            } else if (px > py) {
+              nx = (x < half ? -1 : 1) * curve;
+            } else {
+              ny = (y < half ? -1 : 1) * curve;
+            }
+          }
+
+          const idx = (y * size + x) * 4;
+          data[idx] = Math.round(128 + nx * 124);
+          data[idx + 1] = Math.round(128 + ny * 124);
+          data[idx + 2] = 128;
+          data[idx + 3] = 255;
+        }
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+      const url = c.toDataURL('image/png');
+      imgEl.setAttribute('href', url);
+    }
+  }
+
+  // Setting 4: Pointer-reactive specular caustic highlight on real-glass panels
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.addEventListener('pointermove', (e) => {
+      const target = (e.target as HTMLElement | null)?.closest('.real-glass-dark, .real-glass-light') as HTMLElement | null;
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+      const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+      target.style.setProperty('--gx', `${x.toFixed(1)}%`);
+      target.style.setProperty('--gy', `${y.toFixed(1)}%`);
+    }, { passive: true });
+  }
+</script>

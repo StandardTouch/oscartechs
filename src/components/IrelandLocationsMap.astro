@@ -1,0 +1,445 @@
+---
+// Sticky Scroll-Driven Ireland Locations Map (modeled on gcedu.numair.amlc.in interactive map mechanics)
+// Shows honest city coverage corridors (Dublin, Cork, Galway, Limerick, Waterford) — zero unconfirmed offices.
+
+export interface CityStop {
+  code: string;
+  key: string;
+  name: string;
+  lat: number;
+  lng: number;
+  zoom: number;
+  focus: string;
+  stack: string;
+  href: string;
+  cta: string;
+}
+
+const stops: CityStop[] = [
+  {
+    code: '00 / 05',
+    key: 'all',
+    name: 'Ireland Delivery Network',
+    lat: 53.25,
+    lng: -7.95,
+    zoom: 7,
+    focus: 'Single-partner engineering, web design, ERP integration, AI automation, and technical SEO serving SMEs nationwide.',
+    stack: 'Dublin · Cork · Galway · Limerick · Waterford',
+    href: '/contact/',
+    cta: 'Book Ireland Discovery Call',
+  },
+  {
+    code: '01 / 05',
+    key: 'dublin',
+    name: 'Dublin',
+    lat: 53.3498,
+    lng: -6.2603,
+    zoom: 11,
+    focus: 'Supporting Dublin growth teams and mid-market enterprises with fast web platforms, ERPNext/Odoo APIs, and technical SEO.',
+    stack: 'Web Portals · ERP Integrations · Enterprise SEO',
+    href: '/digital-services-dublin/',
+    cta: 'Explore Dublin Services',
+  },
+  {
+    code: '02 / 05',
+    key: 'cork',
+    name: 'Cork',
+    lat: 51.8985,
+    lng: -8.4756,
+    zoom: 11,
+    focus: 'Partnering with Cork pharma-supply, hospitality, and regional commerce businesses on storefront speed and automation.',
+    stack: 'E-Commerce & VAT · Custom Systems · AI Workflows',
+    href: '/digital-services-cork/',
+    cta: 'Explore Cork Services',
+  },
+  {
+    code: '03 / 05',
+    key: 'galway',
+    name: 'Galway',
+    lat: 53.2707,
+    lng: -9.0568,
+    zoom: 11,
+    focus: 'Enabling West of Ireland manufacturers, clinics, and tourism operators with clear UX and MRP inventory systems.',
+    stack: 'Manufacturing ERP · Mobile UX · Local SEO',
+    href: '/digital-services-galway/',
+    cta: 'Explore Galway Services',
+  },
+  {
+    code: '04 / 05',
+    key: 'limerick',
+    name: 'Limerick',
+    lat: 52.6638,
+    lng: -8.6267,
+    zoom: 11,
+    focus: 'Supporting Mid-West logistics, contracting, and service teams with Flutter apps and connected accounting ledgers.',
+    stack: 'Flutter Field Apps · Logistics Sync · ERPNext',
+    href: '/digital-services-limerick/',
+    cta: 'Explore Limerick Services',
+  },
+  {
+    code: '05 / 05',
+    key: 'waterford',
+    name: 'Waterford',
+    lat: 52.2593,
+    lng: -7.1101,
+    zoom: 11,
+    focus: 'Delivering South-East retail POS bridges, accessible websites, and conversion-tracked Google Ads architectures.',
+    stack: 'Retail POS Bridge · Shopify / Woo · Paid Search',
+    href: '/digital-services-waterford/',
+    cta: 'Explore Waterford Services',
+  },
+];
+---
+
+<section
+  id="locations"
+  aria-label="Ireland regional coverage map"
+  data-stops={JSON.stringify(stops)}
+  class="relative z-[2] bg-[#01031F] text-white min-h-[1950px] lg:min-h-[2550px]"
+>
+  <div class="sticky top-18 h-[calc(100svh-4.5rem)] min-h-[580px] w-full overflow-hidden">
+    <!-- Base Layer: Dark-styled Leaflet Map (OSM with optical dark-indigo inversion) -->
+    <div
+      id="oscar-ireland-map"
+      role="application"
+      aria-label="Interactive map of OscarTechs service hubs across Ireland"
+      class="oscar-map-tiles absolute inset-0 z-0 h-full w-full bg-[#01031F]"
+      style="direction: ltr;"
+    ></div>
+
+    <!-- Contrast Vignette Overlay -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-[#01031F]/80 via-transparent to-[#01031F]/88"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#01031F]/70 via-transparent to-[#01031F]/70"
+    ></div>
+
+    <!-- Overlaid UI Container -->
+    <div class="pointer-events-none relative z-20 mx-auto flex h-full max-w-[1240px] flex-col justify-between px-4 py-5 sm:px-6 lg:px-8 lg:py-8">
+      <!-- Top Header & Mobile Horizontal City Rail -->
+      <div class="space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-[#c4a8f0]">
+              Regional Coverage
+            </p>
+            <h2 class="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Five Cities Across One Irish Network
+            </h2>
+          </div>
+          <p class="hidden md:block text-xs text-[#D6D6E2]">
+            Scroll or pick a city to pan the live map
+          </p>
+        </div>
+
+        <!-- Mobile Quick-Jump Rail (< lg) -->
+        <nav aria-label="Jump to Irish city on mobile" class="pointer-events-auto lg:hidden">
+          <div class="tabs-scroller gap-2 pb-1">
+            {
+              stops.map((st, idx) => (
+                <button
+                  type="button"
+                  data-loc-btn={idx}
+                  aria-current={idx === 0 ? 'true' : undefined}
+                  class:list={[
+                    'shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer border whitespace-nowrap',
+                    idx === 0
+                      ? 'bg-[#7040B6] border-[#9b6ee6] text-white'
+                      : 'real-glass-dark border-white/15 text-[#D6D6E2]',
+                  ]}
+                >
+                  {idx === 0 ? 'Overview' : st.name}
+                </button>
+              ))
+            }
+          </div>
+        </nav>
+      </div>
+
+      <!-- Open viewing window on phone so map coastline + pulsing pin appear unobstructed above the HUD -->
+      <div class="flex-1 lg:hidden min-h-[160px]" aria-hidden="true"></div>
+
+      <!-- Main HUD Row: Desktop Left Rail + Real Glass Info Card -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6">
+        <!-- Desktop Vertical City Rail (left) -->
+        <nav
+          aria-label="Irish delivery cities"
+          class="pointer-events-auto hidden lg:flex flex-col gap-1.5 rounded-2xl real-glass-dark p-2.5 w-60"
+        >
+          {
+            stops.map((st, idx) => (
+              <button
+                type="button"
+                data-loc-btn={idx}
+                aria-current={idx === 0 ? 'true' : undefined}
+                class:list={[
+                  'flex items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold transition-all cursor-pointer relative z-10',
+                  idx === 0
+                    ? 'bg-[#7040B6] text-white shadow-[0_0_20px_rgba(112,64,182,0.45)]'
+                    : 'text-[#D6D6E2] hover:bg-white/10 hover:text-white',
+                ]}
+              >
+                <span>{idx === 0 ? 'All Ireland' : st.name}</span>
+                <span class="font-mono text-[10px] opacity-75">{st.code.split(' / ')[0]}</span>
+              </button>
+            ))
+          }
+        </nav>
+
+        <!-- Real-Glass Floating City Info HUD (right bottom — sits over moving map streets!) -->
+        <div
+          id="loc-info-card"
+          aria-live="polite"
+          class="pointer-events-auto real-glass-dark rounded-3xl p-4 sm:p-7 lg:w-[440px]"
+        >
+          <div class="relative z-10 space-y-2.5 sm:space-y-4">
+            <div class="flex items-center justify-between gap-4">
+              <span
+                id="loc-counter"
+                class="inline-flex items-center rounded-full border border-[#9b6ee6]/40 bg-[#7040B6]/30 px-3 py-1 font-mono text-[11px] font-semibold text-white"
+              >
+                00 / 05
+              </span>
+              <span class="text-[11px] font-medium uppercase tracking-wider text-[#c4a8f0]">
+                en-IE Coverage Hub
+              </span>
+            </div>
+
+            <div>
+              <h3 id="loc-city" class="text-2xl sm:text-3xl font-bold text-white">
+                Ireland Delivery Network
+              </h3>
+              <p id="loc-focus" class="mt-2 text-xs sm:text-sm text-[#D6D6E2] leading-relaxed">
+                Single-partner engineering, web design, ERP integration, AI automation, and technical SEO serving SMEs nationwide.
+              </p>
+            </div>
+
+            <div class="border-t border-white/15 pt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p id="loc-stack" class="text-[11px] font-medium text-[#c4a8f0]">
+                Dublin · Cork · Galway · Limerick · Waterford
+              </p>
+              <a
+                id="loc-cta"
+                href="/contact/"
+                class="inline-flex items-center gap-1.5 rounded-full bg-[#7040B6] px-4 py-2 text-xs font-semibold text-white hover:bg-[#5c329c] transition-colors shrink-0 self-start sm:self-auto"
+              >
+                <span>Book Ireland Discovery Call</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Truthful Disclaimer + OpenStreetMap Attribution -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[11px] text-[#A8A8B5] pt-2">
+        <p>City pins indicate regional service delivery hubs across the Republic of Ireland.</p>
+        <p>
+          Map data &copy;{' '}
+          <a href="https://www.openstreetmap.org/copyright" class="underline hover:text-white pointer-events-auto" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .oscar-city-pin {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background: rgba(6, 9, 38, 0.88);
+    border: 1px solid rgba(155, 110, 230, 0.55);
+    color: #ffffff;
+    font-family: 'Sora', system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 18px rgba(1, 3, 31, 0.65);
+    transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .oscar-city-pin::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: #9b6ee6;
+    box-shadow: 0 0 10px #9b6ee6;
+  }
+
+  .oscar-city-pin.is-active {
+    background: #7040B6;
+    border-color: #ffffff;
+    transform: scale(1.12);
+    box-shadow: 0 0 28px rgba(112, 64, 182, 0.85);
+  }
+
+  .oscar-city-pin.is-active::before {
+    background: #ffffff;
+    box-shadow: 0 0 12px #ffffff;
+  }
+
+  .oscar-map-tiles .leaflet-tile-pane {
+    filter: invert(93%) hue-rotate(205deg) brightness(0.76) contrast(1.18) saturate(0.75);
+  }
+
+  .leaflet-container {
+    background: #01031F;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+</style>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  const section = document.getElementById('locations');
+  const mapEl = document.getElementById('oscar-ireland-map');
+
+  if (section && mapEl) {
+    const stops = JSON.parse(section.getAttribute('data-stops') || '[]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const map = L.map(mapEl, {
+      center: [53.25, -7.95],
+      zoom: 7,
+      zoomControl: false,
+      attributionControl: false,
+      scrollWheelZoom: false,
+      dragging: false,
+      doubleClickZoom: false,
+      boxZoom: false,
+      touchZoom: false,
+      keyboard: false,
+    });
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+    }).addTo(map);
+
+    // Draw regional network links fanning out from Dublin across Ireland
+    const dublinCoord: [number, number] = [53.3498, -6.2603];
+    stops.slice(2).forEach((st: any) => {
+      L.polyline([dublinCoord, [st.lat, st.lng]], {
+        color: '#9b6ee6',
+        weight: 2,
+        opacity: 0.6,
+        dashArray: '6 7',
+      }).addTo(map);
+    });
+
+    stops.slice(1).forEach((st: any) => {
+      const icon = L.divIcon({
+        className: 'oscar-pin-wrapper',
+        html: `<div class="oscar-city-pin" data-pin="${st.key}">${st.name}</div>`,
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
+      });
+      const m = L.marker([st.lat, st.lng], { icon, interactive: true }).addTo(map);
+      m.on('click', () => {
+        const stopIdx = stops.findIndex((s: any) => s.key === st.key);
+        if (stopIdx >= 0) jumpToStop(stopIdx);
+      });
+    });
+
+    const counterEl = document.getElementById('loc-counter');
+    const cityEl = document.getElementById('loc-city');
+    const focusEl = document.getElementById('loc-focus');
+    const stackEl = document.getElementById('loc-stack');
+    const ctaEl = document.getElementById('loc-cta') as HTMLAnchorElement | null;
+    const btns = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-loc-btn]'));
+
+    let currentIdx = -1;
+
+    const applyStop = (idx: number, animateCamera = true) => {
+      const clamped = Math.max(0, Math.min(stops.length - 1, idx));
+      if (clamped === currentIdx) return;
+      currentIdx = clamped;
+
+      const st = stops[clamped];
+      if (!st) return;
+
+      if (counterEl) counterEl.textContent = st.code;
+      if (cityEl) cityEl.textContent = st.name;
+      if (focusEl) focusEl.textContent = st.focus;
+      if (stackEl) stackEl.textContent = st.stack;
+      if (ctaEl) {
+        ctaEl.href = st.href;
+        const span = ctaEl.querySelector('span');
+        if (span) span.textContent = st.cta;
+      }
+
+      btns.forEach((b) => {
+        const bIdx = Number(b.getAttribute('data-loc-btn'));
+        const active = bIdx === clamped;
+        b.setAttribute('aria-current', active ? 'true' : 'false');
+        const isMobileBtn = b.closest('.tabs-scroller') !== null;
+        if (isMobileBtn) {
+          b.className = active
+            ? 'shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer border whitespace-nowrap bg-[#7040B6] border-[#9b6ee6] text-white'
+            : 'shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer border whitespace-nowrap real-glass-dark border-white/15 text-[#D6D6E2]';
+          if (active) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        } else {
+          b.className = active
+            ? 'flex items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold transition-all cursor-pointer relative z-10 bg-[#7040B6] text-white shadow-[0_0_20px_rgba(112,64,182,0.45)]'
+            : 'flex items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold transition-all cursor-pointer relative z-10 text-[#D6D6E2] hover:bg-white/10 hover:text-white';
+        }
+      });
+
+      // Highlight matching Leaflet marker pin
+      document.querySelectorAll('.oscar-city-pin').forEach((pin) => {
+        const match = pin.getAttribute('data-pin') === st.key;
+        pin.classList.toggle('is-active', match);
+      });
+
+      const isPhone = window.innerWidth < 1024;
+      const targetLat = isPhone ? st.lat - (st.zoom <= 8 ? 0.95 : 0.045) : st.lat;
+      const targetLng = isPhone ? st.lng : st.lng + (st.zoom <= 8 ? 1.35 : 0.025);
+
+      if (animateCamera && !reducedMotion) {
+        map.flyTo([targetLat, targetLng], st.zoom, { duration: 0.9, easeLinearity: 0.25 });
+      } else {
+        map.setView([targetLat, targetLng], st.zoom, { animate: false });
+      }
+    };
+
+    const jumpToStop = (idx: number) => {
+      const trackTop = section.offsetTop;
+      const trackHeight = section.offsetHeight - window.innerHeight;
+      if (trackHeight > 0) {
+        const targetRatio = (idx + 0.35) / stops.length;
+        const targetY = trackTop + targetRatio * trackHeight;
+        window.scrollTo({ top: targetY, behavior: reducedMotion ? 'auto' : 'smooth' });
+      }
+      applyStop(idx, true);
+    };
+
+    btns.forEach((b) => {
+      b.addEventListener('click', () => {
+        const idx = Number(b.getAttribute('data-loc-btn') || '0');
+        jumpToStop(idx);
+      });
+    });
+
+    const syncFromScroll = () => {
+      const rect = section.getBoundingClientRect();
+      const totalScrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+      // Wait until sticky frame engages near top
+      const scrolled = Math.min(totalScrollable, Math.max(0, -rect.top + 72));
+      const ratio = scrolled / totalScrollable;
+      const stepIdx = Math.min(stops.length - 1, Math.floor(ratio * stops.length));
+      applyStop(stepIdx, true);
+    };
+
+    window.addEventListener('scroll', syncFromScroll, { passive: true });
+    window.addEventListener('resize', () => map.invalidateSize(), { passive: true });
+
+    applyStop(0, false);
+  }
+</script>

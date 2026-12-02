@@ -1,0 +1,72 @@
+---
+// Privacy-first Irish ePrivacy / DPC Cookie & Consent Banner (non-blocking bottom-left)
+// Blocks non-essential analytics until explicit user consent; allows withdrawal via footer button.
+---
+
+<div
+  id="oscar-cookie-banner"
+  role="region"
+  aria-label="Cookie preferences"
+  hidden
+  class="real-glass-light fixed bottom-20 left-3 right-3 sm:right-auto sm:bottom-4 sm:left-4 z-30 sm:max-w-[300px] rounded-xl p-3 text-[#01031F]"
+>
+  <div class="relative z-10">
+    <p class="text-[11px] font-semibold text-[#01031F]">Privacy &amp; Cookies</p>
+    <p class="mt-0.5 text-[11px] text-[#01031F]/80 leading-snug">
+      Essential storage only by default. Optional analytics stay off unless accepted.
+    </p>
+    <div class="mt-2.5 flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        id="cookie-accept-btn"
+        class="rounded-lg bg-[#7040B6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#5c329c] transition-colors cursor-pointer"
+      >
+        Accept Analytics
+      </button>
+      <button
+        type="button"
+        id="cookie-reject-btn"
+        class="rounded-lg border border-slate-300 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] transition-colors cursor-pointer"
+      >
+        Essential Only
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const CONSENT_KEY = 'oscar_consent_v1';
+  const banner = document.getElementById('oscar-cookie-banner');
+  const acceptBtn = document.getElementById('cookie-accept-btn');
+  const rejectBtn = document.getElementById('cookie-reject-btn');
+  const reopenBtn = document.getElementById('cookie-preferences-trigger');
+
+  const getConsent = () => {
+    try {
+      return localStorage.getItem(CONSENT_KEY);
+    } catch {
+      return null;
+    }
+  };
+
+  const setConsent = (val: 'accepted' | 'essential') => {
+    try {
+      localStorage.setItem(CONSENT_KEY, val);
+    } catch {}
+    if (banner) banner.hidden = true;
+    window.dispatchEvent(new CustomEvent('oscar:consent', { detail: { analytics: val === 'accepted' } }));
+  };
+
+  if (!getConsent() && banner) {
+    banner.hidden = false;
+  }
+
+  acceptBtn?.addEventListener('click', () => setConsent('accepted'));
+  rejectBtn?.addEventListener('click', () => setConsent('essential'));
+  reopenBtn?.addEventListener('click', () => {
+    if (banner) {
+      banner.hidden = false;
+      acceptBtn?.focus();
+    }
+  });
+</script>

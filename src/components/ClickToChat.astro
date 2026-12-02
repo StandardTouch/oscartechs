@@ -1,0 +1,211 @@
+---
+// Mandatory site-wide floating "Chat with OscarTechs" widget (Master Prompt §4)
+// Mode 2.A: Privacy-safe offline enquiry / quick-action fallback drawer until live provider is configured.
+---
+
+<div id="oscar-chat-root" class="fixed bottom-5 right-5 z-40">
+  <!-- Floating Launcher Button -->
+  <button
+    type="button"
+    id="oscar-chat-launcher"
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-controls="oscar-chat-drawer"
+    class="group flex items-center gap-2.5 rounded-full bg-[#7040B6] px-4 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(1,3,31,0.32)] hover:bg-[#5c329c] transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#01031F] focus-visible:ring-offset-2"
+  >
+    <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6 1.6-3.8A8.5 8.5 0 1 1 12 20.5a8.4 8.4 0 0 1-3.8-.9L4 20Z" />
+    </svg>
+    <span>Chat with OscarTechs</span>
+  </button>
+
+  <!-- Accessible Enquiry Drawer -->
+  <section
+    id="oscar-chat-drawer"
+    role="dialog"
+    aria-labelledby="oscar-chat-title"
+    hidden
+    class="fixed bottom-20 right-4 sm:right-5 z-40 w-[calc(100vw-2rem)] max-w-sm rounded-2xl border border-slate-200 bg-white text-[#01031F] shadow-2xl overflow-hidden"
+  >
+    <div class="bg-[#01031F] px-5 py-4 text-white flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <img
+          src="/brand/oscartechs-icon-purple.webp"
+          alt="OscarTechs"
+          width="28"
+          height="22"
+          class="h-6 w-auto rounded"
+        />
+        <div>
+          <h2 id="oscar-chat-title" class="text-sm font-semibold leading-tight">
+            Chat with OscarTechs
+          </h2>
+          <p class="text-[11px] text-[#A8A8B5]">
+            Enquiry Assistant &middot; Offline Fallback
+          </p>
+        </div>
+      </div>
+      <button
+        type="button"
+        id="oscar-chat-close"
+        aria-label="Close chat drawer"
+        class="rounded-lg p-1.5 text-[#A8A8B5] hover:bg-[#30234B] hover:text-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="p-5 space-y-4">
+      <p class="text-xs text-[#01031F]/80 leading-relaxed">
+        Live chat is not connected yet. Choose a topic below to prepare a scoped enquiry for our Ireland team.
+      </p>
+
+      <div>
+        <span class="block text-[11px] font-semibold uppercase tracking-wider text-[#7040B6] mb-2">
+          Select a Topic
+        </span>
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Service topics">
+          {['Website Development', 'SEO', 'AI Transformation', 'ERP', 'Other'].map((topic) => (
+            <button
+              type="button"
+              data-chat-topic={topic}
+              class="chat-topic-btn rounded-lg border border-slate-200 bg-[#F5F5F8] px-2.5 py-1.5 text-xs font-medium text-[#01031F] hover:border-[#7040B6] transition-colors cursor-pointer"
+            >
+              {topic}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <form id="oscar-chat-form" class="space-y-3">
+        <div>
+          <label for="chat-message" class="block text-xs font-medium text-[#01031F] mb-1">
+            Project brief or question
+          </label>
+          <textarea
+            id="chat-message"
+            name="message"
+            rows="3"
+            required
+            placeholder="Tell us what you want to build or improve..."
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-[#01031F] focus:border-[#7040B6] focus:outline-none focus:ring-2 focus:ring-[#7040B6]/30"
+          ></textarea>
+        </div>
+
+        <p class="text-[11px] text-[#01031F]/65 leading-snug">
+          Please do not share payment or sensitive personal data here.
+        </p>
+
+        <div
+          id="oscar-chat-status"
+          role="status"
+          aria-live="polite"
+          class="hidden rounded-xl border border-[#7040B6]/30 bg-[#F5F5F8] p-3 text-xs text-[#01031F]"
+        ></div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button
+            type="submit"
+            class="flex-1 rounded-xl bg-[#7040B6] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#5c329c] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+          >
+            Continue to Enquiry
+          </button>
+          <a
+            href="/contact/"
+            class="rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] transition-colors"
+          >
+            Contact Page
+          </a>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<script>
+  const launcher = document.getElementById('oscar-chat-launcher') as HTMLButtonElement | null;
+  const drawer = document.getElementById('oscar-chat-drawer');
+  const closeBtn = document.getElementById('oscar-chat-close') as HTMLButtonElement | null;
+  const form = document.getElementById('oscar-chat-form') as HTMLFormElement | null;
+  const msgInput = document.getElementById('chat-message') as HTMLTextAreaElement | null;
+  const statusEl = document.getElementById('oscar-chat-status');
+  const topicBtns = document.querySelectorAll<HTMLButtonElement>('[data-chat-topic]');
+
+  let selectedTopic = 'Website Development';
+  let hasStarted = false;
+
+  const track = (eventName: string, params: Record<string, string>) => {
+    window.dispatchEvent(new CustomEvent('oscar:analytics', { detail: { eventName, params } }));
+  };
+
+  const openDrawer = () => {
+    if (!drawer || !launcher) return;
+    drawer.hidden = false;
+    launcher.setAttribute('aria-expanded', 'true');
+    track('chat_open', { mode: 'offline_fallback' });
+    closeBtn?.focus();
+  };
+
+  const closeDrawer = () => {
+    if (!drawer || !launcher) return;
+    drawer.hidden = true;
+    launcher.setAttribute('aria-expanded', 'false');
+    launcher.focus();
+  };
+
+  launcher?.addEventListener('click', () => {
+    if (drawer?.hidden) openDrawer();
+    else closeDrawer();
+  });
+
+  closeBtn?.addEventListener('click', closeDrawer);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer && !drawer.hidden) {
+      closeDrawer();
+    }
+  });
+
+  topicBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedTopic = btn.getAttribute('data-chat-topic') || 'Other';
+      topicBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('bg-[#7040B6]', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border-[#7040B6]', active);
+        b.classList.toggle('bg-[#F5F5F8]', !active);
+        b.classList.toggle('text-[#01031F]', !active);
+      });
+      if (msgInput && !msgInput.value.trim()) {
+        msgInput.value = `Hi OscarTechs, I'd like to discuss ${selectedTopic}.`;
+      }
+      msgInput?.focus();
+    });
+  });
+
+  msgInput?.addEventListener('input', () => {
+    if (!hasStarted && msgInput.value.trim().length > 0) {
+      hasStarted = true;
+      track('chat_start', { service: selectedTopic });
+    }
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!statusEl || !msgInput) return;
+    const text = msgInput.value.trim();
+    if (!text) {
+      statusEl.textContent = 'Please enter a short message before continuing.';
+      statusEl.classList.remove('hidden');
+      track('chat_error', { reason: 'empty_message' });
+      return;
+    }
+    // Truthful offline/draft fallback: never claim a live message was sent without a backend
+    statusEl.innerHTML =
+      '<strong>Offline Draft Mode:</strong> Live routing is pending owner email/endpoint confirmation. Please use the <a href="/contact/" class="underline font-semibold text-[#7040B6]">Contact Page</a> once published, or save your brief for follow-up.';
+    statusEl.classList.remove('hidden');
+  });
+</script>

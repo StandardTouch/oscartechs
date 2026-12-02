@@ -1,0 +1,386 @@
+---
+// Unified Three.js Morphing Particle Stage across #hero and #services
+// Shape 0: @mengto/orbital-sphere (Fibonacci globe + 3 inclined orbital rings + glowing nodes)
+// Shape 1: Web & E-Commerce (3D Responsive Grid Matrix)
+// Shape 2: AI Transformation (Neural Torus-Knot Halo)
+// Shape 3: Custom Software & ERP (Connected Cluster Cubes)
+// Shape 4: SEO & Digital Growth (Ascending Growth Curve Topology)
+---
+
+<div
+  id="orbital-stage-layer"
+  class="pointer-events-none fixed inset-0 z-[1] overflow-hidden transition-opacity duration-300"
+  aria-hidden="true"
+>
+  <canvas id="orbital-stage-canvas" class="w-full h-full block"></canvas>
+</div>
+
+<script>
+  import * as THREE from 'three';
+
+  const layer = document.getElementById('orbital-stage-layer');
+  const canvas = document.getElementById('orbital-stage-canvas') as HTMLCanvasElement | null;
+  const heroEl = document.getElementById('hero');
+  const servicesEl = document.getElementById('services');
+  const stageFrameEl = document.getElementById('service-3d-frame');
+
+  const signalReady = () => window.dispatchEvent(new CustomEvent('app:ready'));
+
+  if (!layer || !canvas) {
+    signalReady();
+  } else {
+    let renderer: THREE.WebGLRenderer | null = null;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance',
+      });
+    } catch {
+      renderer = null;
+    }
+
+    if (!renderer) {
+      layer.style.display = 'none';
+      signalReady();
+    } else {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isCompact = window.innerWidth < 768;
+      const COUNT = isCompact ? 1200 : 2400;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 100);
+      camera.position.z = 6.2;
+
+      const root = new THREE.Group();
+      scene.add(root);
+
+      // Luminous circular particle texture
+      const spriteCanvas = document.createElement('canvas');
+      spriteCanvas.width = 64;
+      spriteCanvas.height = 64;
+      const sctx = spriteCanvas.getContext('2d');
+      if (sctx) {
+        const grad = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+        grad.addColorStop(0, 'rgba(255,255,255,1)');
+        grad.addColorStop(0.28, 'rgba(214,194,245,0.9)');
+        grad.addColorStop(0.65, 'rgba(112,64,182,0.35)');
+        grad.addColorStop(1, 'rgba(112,64,182,0)');
+        sctx.fillStyle = grad;
+        sctx.fillRect(0, 0, 64, 64);
+      }
+      const spriteTex = new THREE.CanvasTexture(spriteCanvas);
+
+      // Build 5 procedural morph targets (Float32Array of COUNT * 3)
+      const shapes: Float32Array[] = [
+        new Float32Array(COUNT * 3), // 0: Orbital Sphere
+        new Float32Array(COUNT * 3), // 1: Web & E-Commerce Grid Matrix
+        new Float32Array(COUNT * 3), // 2: AI Synaptic Torus-Knot
+        new Float32Array(COUNT * 3), // 3: Software & ERP Cluster Cubes
+        new Float32Array(COUNT * 3), // 4: SEO Growth Arc & Nodes
+      ];
+
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < COUNT; i++) {
+        const t = i / (COUNT - 1);
+
+        // 0: Fibonacci Sphere
+        const y0 = 1 - t * 2;
+        const r0 = Math.sqrt(Math.max(0, 1 - y0 * y0));
+        const th0 = goldenAngle * i;
+        const j0 = 1 + Math.sin(i * 19.31) * 0.04;
+        shapes[0][i * 3] = Math.cos(th0) * r0 * 1.62 * j0;
+        shapes[0][i * 3 + 1] = y0 * 1.62 * j0;
+        shapes[0][i * 3 + 2] = Math.sin(th0) * r0 * 1.62 * j0;
+
+        // 1: Responsive Viewport & Frame Matrix (desktop + mobile layered cards)
+        const layerIdx = i % 3;
+        const cols = 28;
+        const local = Math.floor(i / 3);
+        const gx = ((local % cols) / (cols - 1) - 0.5) * 2.6;
+        const gy = (Math.floor(local / cols) / Math.max(1, Math.floor(COUNT / 3 / cols)) - 0.5) * 1.85;
+        const gz = (layerIdx - 1) * 0.45 + Math.sin(gx * 2.2) * 0.08;
+        shapes[1][i * 3] = gx + (layerIdx === 2 ? 0.55 : 0);
+        shapes[1][i * 3 + 1] = gy + (layerIdx === 2 ? -0.15 : 0);
+        shapes[1][i * 3 + 2] = gz;
+
+        // 2: Neural Torus-Knot (p=2, q=3)
+        const u = t * Math.PI * 2 * 3;
+        const p = 2, q = 3;
+        const c = 1.15 + 0.42 * Math.cos(q * u);
+        const spread = (i % 7 - 3) * 0.055;
+        shapes[2][i * 3] = c * Math.cos(p * u) + spread;
+        shapes[2][i * 3 + 1] = 0.55 * Math.sin(q * u) + spread;
+        shapes[2][i * 3 + 2] = c * Math.sin(p * u) + spread;
+
+        // 3: Connected Modular Cluster Cubes (4 ERP modules linked in 3D)
+        const cluster = i % 4;
+        const centers = [
+          [-0.85, 0.65, 0.25],
+          [0.85, 0.65, -0.25],
+          [-0.85, -0.65, -0.25],
+          [0.85, -0.65, 0.25],
+        ];
+        const cx = centers[cluster][0];
+        const cy = centers[cluster][1];
+        const cz = centers[cluster][2];
+        const s = 0.55;
+        const rx = ((Math.sin(i * 12.989) * 43758.5453) % 1 + 1) % 1 - 0.5;
+        const ry = ((Math.sin(i * 78.233) * 43758.5453) % 1 + 1) % 1 - 0.5;
+        const rz = ((Math.sin(i * 37.719) * 43758.5453) % 1 + 1) % 1 - 0.5;
+        // Pull 25% of points into bridge paths between cubes
+        if (i % 4 === 0 && i % 8 === 0) {
+          const bt = (i / COUNT) * 2 - 1;
+          shapes[3][i * 3] = bt * 0.9;
+          shapes[3][i * 3 + 1] = Math.sin(bt * Math.PI) * 0.2;
+          shapes[3][i * 3 + 2] = 0;
+        } else {
+          shapes[3][i * 3] = cx + rx * s * 1.5;
+          shapes[3][i * 3 + 1] = cy + ry * s * 1.5;
+          shapes[3][i * 3 + 2] = cz + rz * s * 1.5;
+        }
+
+        // 4: Ascending Search Growth Topology + Orbital Pillars
+        const gx4 = (t - 0.5) * 2.45;
+        const gy4 = (Math.pow(t, 1.8) - 0.36) * 1.38 + Math.sin(i * 5.7) * 0.09;
+        const gz4 = Math.cos(t * Math.PI * 3) * 0.38 + (i % 5 - 2) * 0.05;
+        shapes[4][i * 3] = gx4;
+        shapes[4][i * 3 + 1] = gy4;
+        shapes[4][i * 3 + 2] = gz4;
+      }
+
+      const currentPos = new Float32Array(shapes[0]);
+      const colors = new Float32Array(COUNT * 3);
+      const cPurple = new THREE.Color('#7040B6');
+      const cLavender = new THREE.Color('#b697ed');
+      const cWhite = new THREE.Color('#ffffff');
+
+      for (let i = 0; i < COUNT; i++) {
+        const mod = (i % 13) / 13;
+        const col = mod > 0.84 ? cWhite : mod > 0.36 ? cLavender : cPurple;
+        colors[i * 3] = col.r;
+        colors[i * 3 + 1] = col.g;
+        colors[i * 3 + 2] = col.b;
+      }
+
+      const geo = new THREE.BufferGeometry();
+      const posAttr = new THREE.BufferAttribute(currentPos, 3);
+      geo.setAttribute('position', posAttr);
+      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+      const mat = new THREE.PointsMaterial({
+        size: isCompact ? 0.068 : 0.056,
+        map: spriteTex,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.92,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      });
+
+      const cloud = new THREE.Points(geo, mat);
+      root.add(cloud);
+
+      // Subtle core halo (visible in hero sphere mode)
+      const coreMat = new THREE.MeshBasicMaterial({
+        color: 0x30234b,
+        transparent: true,
+        opacity: 0.44,
+      });
+      const coreMesh = new THREE.Mesh(new THREE.SphereGeometry(1.22, 32, 32), coreMat);
+      root.add(coreMesh);
+
+      // 3 Inclined Orbital Rings + Nodes (signatures for Hero Sphere)
+      const ringsGroup = new THREE.Group();
+      const createRing = (rx: number, tiltX: number, tiltZ: number, colorHex: number, opacity: number, angles: number[]) => {
+        const g = new THREE.Group();
+        g.rotation.x = tiltX;
+        g.rotation.z = tiltZ;
+        const torus = new THREE.TorusGeometry(rx, 0.011, 10, 140);
+        torus.rotateX(Math.PI / 2);
+        g.add(new THREE.Mesh(torus, new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity })));
+
+        const nGeo = new THREE.SphereGeometry(0.052, 12, 12);
+        const nMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        for (const a of angles) {
+          const m = new THREE.Mesh(nGeo, nMat);
+          m.position.set(Math.cos(a) * rx, 0, Math.sin(a) * rx);
+          g.add(m);
+        }
+        return g;
+      };
+      const ringA = createRing(2.35, 1.18, -0.42, 0x9b6ee6, 0.82, [0.4, 2.5, 4.7]);
+      const ringB = createRing(2.02, -1.04, 0.34, 0x7040b6, 0.5, [1.2, 4.1]);
+      const ringC = createRing(2.68, 1.4, 0.18, 0xd6c2f5, 0.25, [0.9, 3.8]);
+      ringsGroup.add(ringA, ringB, ringC);
+      root.add(ringsGroup);
+
+      // State targets driven by scroll + service selection events
+      let targetShape = 0;
+      let targetPosX = 0;
+      let targetPosY = 0;
+      let targetRootScale = 1;
+      let targetRingScale = 1;
+      let stageActive = true;
+      let pointerX = 0;
+      let pointerY = 0;
+
+      const updateViewport = () => {
+        const w = window.innerWidth;
+        const h = Math.max(1, window.innerHeight);
+        renderer!.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer!.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        syncScrollState();
+      };
+
+      const syncScrollState = () => {
+        const sy = window.scrollY;
+        const heroH = heroEl?.offsetHeight || 720;
+        const servTop = servicesEl?.offsetTop ?? heroH;
+        const servBottom = servTop + (servicesEl?.offsetHeight || 900);
+        const isDesktop = window.innerWidth >= 1024;
+
+        const fadeStart = servBottom - window.innerHeight * (isDesktop ? 0.38 : 0.48);
+        const fadeRange = 280;
+        const pastDarkZones = sy > fadeStart;
+        let fadeOut = sy <= fadeStart ? 1 : Math.max(0, 1 - (sy - fadeStart) / fadeRange);
+
+        if (sy < Math.max(220, heroH * 0.42)) {
+          layer.style.zIndex = '1';
+          layer.style.clipPath = 'none';
+          layer.style.opacity = '1';
+          stageActive = true;
+          targetShape = 0;
+          targetPosX = 0;
+          targetPosY = isDesktop ? 0.08 : 0.30;
+          targetRootScale = 1;
+          targetRingScale = isDesktop ? 1 : 0.78;
+          return;
+        }
+
+        const activeSvc = Number(servicesEl?.getAttribute('data-active-service') || '0');
+        targetShape = Math.min(4, Math.max(1, activeSvc + 1));
+        targetRootScale = isDesktop ? 0.50 : 0.38;
+        targetRingScale = 0.001;
+
+        if (stageFrameEl) {
+          const rect = stageFrameEl.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const vHeight = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+            const vWidth = vHeight * camera.aspect;
+            const cx = rect.left + rect.width * 0.5;
+            const cy = rect.top + rect.height * (isDesktop ? 0.44 : 0.46);
+            const ndcX = (cx / Math.max(1, window.innerWidth)) * 2 - 1;
+            const ndcY = -(cy / Math.max(1, window.innerHeight)) * 2 + 1;
+            targetPosX = (ndcX * vWidth) / 2;
+            targetPosY = (ndcY * vHeight) / 2;
+
+            // Above sticky header / mobile backdrop inside #services, clipped neatly to stage window once entered
+            layer.style.zIndex = '25';
+            if (sy > servTop - window.innerHeight * 0.35 && rect.top < window.innerHeight) {
+              const t = Math.max(0, Math.round(rect.top));
+              const r = Math.max(0, Math.round(window.innerWidth - rect.right));
+              const b = Math.max(0, Math.round(window.innerHeight - rect.bottom));
+              const l = Math.max(0, Math.round(rect.left));
+              layer.style.clipPath = `inset(${t}px ${r}px ${b}px ${l}px round 16px)`;
+              if (rect.bottom <= 76) fadeOut = 0;
+            } else {
+              layer.style.clipPath = 'none';
+            }
+          }
+        } else {
+          layer.style.zIndex = '1';
+          layer.style.clipPath = 'none';
+          targetPosX = isDesktop ? -1.85 : 0;
+          targetPosY = -0.35;
+        }
+
+        if (pastDarkZones && fadeOut <= 0.02) {
+          layer.style.zIndex = '1';
+          layer.style.clipPath = 'none';
+        }
+        layer.style.opacity = fadeOut.toFixed(3);
+        stageActive = fadeOut > 0.02;
+      };
+
+      updateViewport();
+      window.addEventListener('resize', updateViewport, { passive: true });
+
+      const handleMotionAwareSync = () => {
+        syncScrollState();
+        if (reducedMotion && stageActive) {
+          tick(performance.now());
+        }
+      };
+
+      window.addEventListener('scroll', handleMotionAwareSync, { passive: true });
+      window.addEventListener('oscar:service-change', ((e: CustomEvent) => {
+        const idx = Number(e.detail?.index ?? 0);
+        if (servicesEl) servicesEl.setAttribute('data-active-service', String(idx));
+        handleMotionAwareSync();
+      }) as EventListener);
+
+      if (!reducedMotion && window.matchMedia('(hover: hover)').matches) {
+        window.addEventListener('mousemove', (e) => {
+          pointerX = (e.clientX / window.innerWidth - 0.5) * 0.28;
+          pointerY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 0.18;
+        }, { passive: true });
+      }
+
+      syncScrollState();
+
+      let lastTime = performance.now();
+      let rafId = 0;
+
+      const tick = (now: number) => {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        syncScrollState();
+
+        if (stageActive) {
+          const dest = shapes[targetShape];
+          const lerpFactor = reducedMotion ? 1 : Math.min(1, dt * 4.5);
+          for (let i = 0; i < COUNT * 3; i++) {
+            currentPos[i] += (dest[i] - currentPos[i]) * lerpFactor;
+          }
+          posAttr.needsUpdate = true;
+
+          root.position.x += (targetPosX - root.position.x) * Math.min(1, dt * 8.0);
+          root.position.y += (targetPosY - root.position.y) * Math.min(1, dt * 8.0);
+          const curScale = root.scale.x + (targetRootScale - root.scale.x) * Math.min(1, dt * 8.0);
+          root.scale.setScalar(curScale);
+          const s = ringsGroup.scale.x + (targetRingScale - ringsGroup.scale.x) * Math.min(1, dt * 8.0);
+          ringsGroup.scale.setScalar(s);
+          ringsGroup.visible = s > 0.02;
+          coreMesh.visible = targetShape === 0;
+
+          if (!reducedMotion) {
+            cloud.rotation.y += dt * (targetShape === 0 ? 0.13 : 0.22);
+            ringA.rotation.y += dt * 0.24;
+            ringB.rotation.y -= dt * 0.18;
+            ringC.rotation.y += dt * 0.11;
+            root.rotation.y += (pointerX - root.rotation.y) * 0.05;
+            root.rotation.x += (pointerY - root.rotation.x) * 0.05;
+          }
+
+          renderer!.render(scene, camera);
+        }
+
+        if (!reducedMotion) {
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+
+      tick(performance.now());
+      signalReady();
+      if (!reducedMotion) {
+        rafId = requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('pagehide', () => cancelAnimationFrame(rafId));
+    }
+  }
+</script>
