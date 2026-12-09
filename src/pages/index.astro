@@ -1,7 +1,42 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OrbitalStage from '../components/OrbitalStage.astro';
+import PillarVisualStage from '../components/PillarVisualStage.astro';
 import IrelandLocationsMap from '../components/IrelandLocationsMap.astro';
+import HardHat from '@lucide/astro/icons/hard-hat';
+import ShoppingBag from '@lucide/astro/icons/shopping-bag';
+import Factory from '@lucide/astro/icons/factory';
+import BedDouble from '@lucide/astro/icons/bed-double';
+import GraduationCap from '@lucide/astro/icons/graduation-cap';
+import Stethoscope from '@lucide/astro/icons/stethoscope';
+import Truck from '@lucide/astro/icons/truck';
+import Building from '@lucide/astro/icons/building';
+import Briefcase from '@lucide/astro/icons/briefcase';
+import HeartHandshake from '@lucide/astro/icons/heart-handshake';
+import Users from '@lucide/astro/icons/users';
+import Calculator from '@lucide/astro/icons/calculator';
+import Boxes from '@lucide/astro/icons/boxes';
+import ScanBarcode from '@lucide/astro/icons/scan-barcode';
+import Receipt from '@lucide/astro/icons/receipt';
+import ClipboardList from '@lucide/astro/icons/clipboard-list';
+import Cog from '@lucide/astro/icons/cog';
+import Kanban from '@lucide/astro/icons/kanban';
+import IdCard from '@lucide/astro/icons/id-card';
+import Wallet from '@lucide/astro/icons/wallet';
+import LifeBuoy from '@lucide/astro/icons/life-buoy';
+import Workflow from '@lucide/astro/icons/workflow';
+
+// Lane icons (Lucide, ISC licence; rendered to inline SVG at build time)
+const sectorIcons: Record<string, any> = {
+  construction: HardHat, retail: ShoppingBag, manufacturing: Factory, hospitality: BedDouble,
+  education: GraduationCap, healthcare: Stethoscope, logistics: Truck, property: Building,
+  professional: Briefcase, nonprofits: HeartHandshake,
+};
+const moduleIcons: Record<string, any> = {
+  crm: Users, accounting: Calculator, inventory: Boxes, pos: ScanBarcode, sales: Receipt,
+  purchase: ClipboardList, mrp: Cog, projects: Kanban, hr: IdCard, payroll: Wallet,
+  helpdesk: LifeBuoy, workflow: Workflow,
+};
 
 const schema = [
   {
@@ -376,42 +411,41 @@ const faqs = [
     <!-- BAND 1: Cosmic Midnight Navy (#01031F) Hero + Orbital Sphere + Capability Marquee -->
     <section
       id="hero"
+      data-loop-section
       class="relative z-[2] min-h-[max(620px,calc(100svh-4.5rem))] flex flex-col justify-between overflow-hidden bg-transparent text-white"
     >
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute -top-32 -left-32 h-[38rem] w-[46rem] rotate-[-24deg] bg-gradient-to-br from-[#7040B6]/40 via-[#7040B6]/10 to-transparent blur-3xl"
+        class="pointer-events-none absolute -top-32 -left-32 h-[34rem] w-[42rem] rotate-[-24deg] bg-gradient-to-br from-[#7040B6]/25 via-[#7040B6]/5 to-transparent blur-3xl"
       ></div>
 
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden select-none"
-      >
-        <span class="font-display font-extrabold text-[16vw] lg:text-[13vw] leading-none tracking-tight text-white/[0.045] whitespace-nowrap">
-          OSCARTECHS
-        </span>
-      </div>
+        class="hero-scrim pointer-events-none absolute inset-0 z-[5]"
+        style="background: radial-gradient(ellipse 82% 62% at 50% 44%, rgba(1, 3, 31, 0.88) 0%, rgba(1, 3, 31, 0.58) 58%, rgba(1, 3, 31, 0.22) 100%);"
+      ></div>
 
-      <div class="relative z-10 max-w-[1240px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-10 lg:pt-14 flex-1 flex flex-col justify-center items-center text-center gap-5 sm:gap-6">
-        <h1 class="animate-hero-1 max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[4.15rem] leading-[1.05] drop-shadow-[0_4px_32px_rgba(1,3,31,0.92)]">
+      <div class="relative z-10 max-w-[1240px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-10 lg:pt-14 pb-4 flex-1 flex flex-col justify-center items-center text-center gap-5 sm:gap-6">
+        <h1 class="animate-hero-1 max-w-4xl text-[2.15rem] font-bold tracking-tight text-white sm:text-5xl lg:text-[3.75rem] leading-[1.08] drop-shadow-[0_4px_24px_rgba(1,3,31,0.9)]">
           Digital Solutions, Software Engineering &amp; AI Transformation in Ireland
         </h1>
-        <p class="animate-hero-2 max-w-2xl text-sm sm:text-base text-[#D6D6E2] leading-relaxed drop-shadow-[0_2px_16px_rgba(1,3,31,0.95)]">
+        <p class="animate-hero-2 max-w-xl text-sm sm:text-base text-[#E2E2EC] leading-relaxed">
           Web design, e-commerce, custom software, ERP integrations, AI automation, and technical SEO under one Ireland delivery team.
         </p>
-        <div class="animate-hero-3 flex flex-wrap items-center justify-center gap-3 pt-1">
+        <div class="animate-hero-3 w-full max-w-xs sm:w-auto sm:max-w-none flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
           <a
             href="/contact/"
-            class="inline-flex items-center gap-2 rounded-full bg-[#7040B6] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_32px_rgba(112,64,182,0.55)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-3.5 min-h-[48px] text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.55)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <span>Request a Proposal</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
           <a
             href="#services"
-            class="real-glass-dark inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1033]/95 border border-white/30 px-6 py-3.5 min-h-[48px] text-sm font-semibold text-white hover:bg-[#141b4d] hover:border-white/55 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            <span class="relative z-10">Explore Services</span>
+            <span>Explore Services</span>
+            <span aria-hidden="true">&darr;</span>
           </a>
         </div>
       </div>
@@ -421,8 +455,8 @@ const faqs = [
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10 pt-5">
             <div class="grid grid-cols-3 gap-6 sm:gap-12 text-left">
               <div>
-                <p class="font-display text-base sm:text-lg font-bold text-white">en-IE</p>
-                <p class="mt-0.5 text-[11px] sm:text-xs text-[#A8A8B5]">Republic of Ireland</p>
+                <p class="font-display text-base sm:text-lg font-bold text-white">One Team</p>
+                <p class="mt-0.5 text-[11px] sm:text-xs text-[#A8A8B5]">Design to handover</p>
               </div>
               <div>
                 <p class="font-display text-base sm:text-lg font-bold text-white">4 Pillars</p>
@@ -469,7 +503,7 @@ const faqs = [
                 Four Pillars, One Engineering Standard
               </h2>
               <p class="hidden lg:block mt-3 text-base text-[#A8A8B5] leading-relaxed">
-                Every core discipline engineered under one roof—scroll or select a pillar to inspect live 3D system topology and deliverables.
+                Every core discipline engineered under one roof—scroll or select a pillar to inspect live system architecture and deliverables.
               </p>
             </div>
 
@@ -494,18 +528,8 @@ const faqs = [
               }
             </div>
 
-            <!-- Optical Real-Glass 3D Morphing Window -->
-            <div
-              id="service-3d-frame"
-              class="real-glass-dark flex h-36 sm:h-44 lg:h-72 items-end rounded-2xl p-3.5 lg:p-5"
-            >
-              <div class="relative z-10 flex items-center justify-between w-full text-[11px] lg:text-xs text-[#D6D6E2]">
-                <span id="service-3d-label" class="font-mono uppercase tracking-wider text-white">
-                  01 / 04 · Web &amp; E-Commerce
-                </span>
-                <span class="text-[#c4a8f0]">Live 3D Stage</span>
-              </div>
-            </div>
+            <!-- Understandable Interactive Pillar System Stage -->
+            <PillarVisualStage />
           </div>
 
           <!-- Scrolling Service Deck -->
@@ -607,9 +631,10 @@ const faqs = [
   <!-- BAND 3: Cloud White (#F5F5F8) Framed 3D Perspective Coverflow Stage (auto-scrolling + interactive wings) -->
   <section
     id="blueprint"
+    data-loop-section
     aria-roledescription="carousel"
     aria-label="End-to-end connected architecture blueprint"
-    class="relative z-[2] py-20 lg:py-28 bg-[#F5F5F8] text-[#01031F] border-b border-slate-200 overflow-hidden"
+    class="relative z-[2] py-16 lg:py-24 bg-[#F5F5F8] text-[#01031F] border-b border-slate-200 overflow-hidden"
   >
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -683,7 +708,7 @@ const faqs = [
                 }
                 class="bp-card !w-[78vw] sm:!w-[540px] lg:!w-[760px] select-none"
               >
-                <div class="real-glass-dark !bg-[#060926] rounded-3xl overflow-hidden shadow-2xl grid lg:grid-cols-12 items-stretch">
+                <div class="bg-[#060926] border border-[#30234B] rounded-3xl overflow-hidden shadow-2xl grid lg:grid-cols-12 items-stretch">
                   <div class="relative z-10 lg:col-span-6 p-3.5 sm:p-5 bg-[#060926] flex flex-col justify-between gap-2.5 sm:gap-4">
                     <div class="flex items-center justify-between text-[11px] font-mono text-[#c4a8f0]">
                       <span>{slide.step}</span>
@@ -756,88 +781,63 @@ const faqs = [
   </section>
 
   <!-- BAND 4: Pure White (#FFFFFF) Interactive Vendor Comparison Workbench + Benchmark Strip (NO repeated card grids!) -->
-  <section id="why-integrated" class="relative z-[2] py-20 lg:py-28 bg-white text-[#01031F] border-b border-slate-200">
+  <section id="why-integrated" class="relative z-[2] py-16 lg:py-24 bg-white text-[#01031F] border-b border-slate-200">
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div class="max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-widest text-[#7040B6]">
-            Delivery Architecture Advantage
-          </p>
-          <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
-            Why Integrated Engineering Outperforms Fragmented Agencies
-          </h2>
-        </div>
-
-        <!-- Interactive Mode Toggle (Replaces repetitive 2-column grid with focused interactive switch) -->
-        <div role="tablist" aria-label="Compare delivery models" class="inline-flex rounded-full border border-slate-200 bg-[#F5F5F8] p-1 self-start">
-          <button
-            type="button"
-            role="tab"
-            aria-selected="true"
-            data-cmp-tab="unified"
-            class="rounded-full bg-[#7040B6] px-4 py-2 text-xs font-semibold text-white transition-colors cursor-pointer"
-          >
-            OscarTechs Unified
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            data-cmp-tab="fragmented"
-            class="rounded-full px-4 py-2 text-xs font-semibold text-[#01031F] hover:text-[#7040B6] transition-colors cursor-pointer"
-          >
-            Fragmented Vendors
-          </button>
-        </div>
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#7040B6]">
+          Delivery Architecture Advantage
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          Why Integrated Engineering Outperforms Fragmented Agencies
+        </h2>
       </div>
 
-      <!-- Focused Comparison Table Shell -->
-      <div class="mt-10 rounded-3xl border border-slate-200 bg-[#F5F5F8] overflow-hidden shadow-xs">
-        <div id="cmp-panel-unified" role="tabpanel">
-          <div class="p-6 sm:p-10 animate-panel-reveal space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-5">
-              <h3 class="text-xl sm:text-2xl font-bold text-[#01031F]">{compareModes.unified.headline}</h3>
-              <span class="inline-flex items-center rounded-full bg-[#7040B6] px-3 py-1 text-xs font-semibold text-white self-start">
-                Single Team Standard
-              </span>
-            </div>
-            <div class="divide-y divide-slate-200">
-              {
-                compareModes.unified.rows.map((r) => (
-                  <div class="py-4 flex flex-col md:flex-row md:items-center justify-between gap-2">
-                    <span class="font-display text-sm font-bold text-[#7040B6] md:w-56 shrink-0">{r.area}</span>
-                    <span class="text-sm text-[#01031F]/85 flex-1">{r.detail}</span>
-                  </div>
-                ))
-              }
-            </div>
+      <!-- Side-by-side contrast: both delivery models visible at once (problem left, answer right) -->
+      <div class="mt-10 grid gap-5 lg:grid-cols-2 items-stretch">
+        <div class="rounded-3xl border border-slate-200 bg-[#F5F5F8] p-6 sm:p-8">
+          <div class="flex items-center justify-between gap-3">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-[#01031F]/55">{compareModes.fragmented.label}</p>
+            <span class="inline-flex items-center rounded-full border border-slate-300 bg-white px-3 py-1 text-[11px] font-semibold text-[#01031F]/65">
+              Typical Silo Risk
+            </span>
           </div>
+          <h3 class="mt-3 text-xl sm:text-2xl font-bold text-[#01031F]/80">{compareModes.fragmented.headline}</h3>
+          <dl class="mt-6 divide-y divide-slate-200 border-t border-slate-200">
+            {
+              compareModes.fragmented.rows.map((r) => (
+                <div class="py-4 grid gap-1.5 sm:grid-cols-[10.5rem_1fr] sm:gap-5">
+                  <dt class="font-display text-sm font-bold text-[#01031F]/55">{r.area}</dt>
+                  <dd class="text-sm text-[#01031F]/70 leading-relaxed">{r.detail}</dd>
+                </div>
+              ))
+            }
+          </dl>
         </div>
 
-        <div id="cmp-panel-fragmented" role="tabpanel" hidden="until-found">
-          <div class="p-6 sm:p-10 bg-white animate-panel-reveal space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-5">
-              <h3 class="text-xl sm:text-2xl font-bold text-[#01031F]">{compareModes.fragmented.headline}</h3>
-              <span class="inline-flex items-center rounded-full border border-slate-300 bg-[#F5F5F8] px-3 py-1 text-xs font-semibold text-[#01031F]/70 self-start">
-                Typical Silo Risk
-              </span>
-            </div>
-            <div class="divide-y divide-slate-200">
-              {
-                compareModes.fragmented.rows.map((r) => (
-                  <div class="py-4 flex flex-col md:flex-row md:items-center justify-between gap-2">
-                    <span class="font-display text-sm font-bold text-[#01031F]/65 md:w-56 shrink-0">{r.area}</span>
-                    <span class="text-sm text-[#01031F]/75 flex-1">{r.detail}</span>
-                  </div>
-                ))
-              }
-            </div>
+        <div class="relative overflow-hidden rounded-3xl border border-[#9b6ee6]/50 bg-gradient-to-br from-[#7040B6] via-[#4b2a86] to-[#01031F] p-6 sm:p-8 text-white shadow-[0_24px_60px_rgba(112,64,182,0.28)]">
+          <div class="bg-dots-purple pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-25" aria-hidden="true"></div>
+          <div class="relative flex items-center justify-between gap-3">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-[#e4d6fa]">{compareModes.unified.label}</p>
+            <span class="inline-flex items-center rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-[#7040B6]">
+              Single Team Standard
+            </span>
           </div>
+          <h3 class="relative mt-3 text-xl sm:text-2xl font-bold text-white">{compareModes.unified.headline}</h3>
+          <dl class="relative mt-6 divide-y divide-white/15 border-t border-white/15">
+            {
+              compareModes.unified.rows.map((r) => (
+                <div class="py-4 grid gap-1.5 sm:grid-cols-[10.5rem_1fr] sm:gap-5">
+                  <dt class="font-display text-sm font-bold text-[#e4d6fa]">{r.area}</dt>
+                  <dd class="text-sm text-white/90 leading-relaxed">{r.detail}</dd>
+                </div>
+              ))
+            }
+          </dl>
         </div>
       </div>
 
       <!-- Horizontal Pre-Release QA Benchmarks Ribbon + CTA -->
-      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#30234B] bg-[#01031F] px-6 py-5 text-white">
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#30234B] bg-[#01031F] px-6 py-5 text-white">
         <div class="flex flex-wrap items-center gap-2.5">
           <span class="text-[11px] font-bold uppercase tracking-wider text-[#c4a8f0] mr-2">QA Targets:</span>
           {
@@ -861,8 +861,9 @@ const faqs = [
   <!-- BAND 5: Midnight Navy (#01031F) Dual Opposite Auto-Scrolling Real-Glass Lanes (10 Sectors Right -> | 12 ERP Modules Left <-) -->
   <section
     id="solutions"
+    data-loop-section
     aria-label="Irish sectors and ERP modules"
-    class="relative z-[2] py-20 lg:py-28 bg-[#01031F] text-white border-b border-[#30234B] overflow-hidden"
+    class="relative z-[2] py-16 lg:py-24 bg-[#01031F] text-white border-b border-[#30234B] overflow-hidden"
   >
     <!-- Ambient light orbs behind both lanes so Real Glass refraction & rainbow bezel catch optical light -->
     <div aria-hidden="true" class="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-[#7040B6]/30 blur-[130px]"></div>
@@ -879,7 +880,7 @@ const faqs = [
             10 Irish Sectors &amp; 12 Business Software Modules
           </h2>
           <p class="mt-3 text-[#A8A8B5]">
-            Continuous dual-stream showcase: ten regulated Irish sectors flowing right above twelve connected ERP modules flowing left. Hover or pause to inspect any module.
+            Ten Irish sectors flow right above twelve connected ERP modules flowing left. Hover or pause to inspect any card.
           </p>
         </div>
 
@@ -895,7 +896,7 @@ const faqs = [
       </div>
     </div>
 
-    <!-- Lane 1: 10 Irish Sectors -> Auto-scrolling Rightward -->
+    <!-- Lane 1: 10 Irish Sectors -> Auto-scrolling Rightward (large icon cards) -->
     <div class="mt-10 relative z-10">
       <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 mb-3 flex items-center justify-between text-xs font-mono text-[#c4a8f0]">
         <span>01 &middot; 10 Irish Sectors</span>
@@ -906,62 +907,78 @@ const faqs = [
         <div class="animate-lane-right">
           <div class="flex gap-5 pr-5 shrink-0">
             {
-              industries.map((ind, idx) => (
-                <article class="w-[270px] sm:w-[315px] shrink-0">
-                  <div class="real-glass-dark h-full rounded-3xl p-6 flex flex-col justify-between gap-5">
-                    <div class="relative z-10">
-                      <span class="font-mono text-[11px] text-[#c4a8f0]">{idx < 9 ? `0${idx + 1}` : idx + 1}</span>
-                      <h3 class="mt-1.5 text-lg font-bold text-white">{ind.name}</h3>
-                      <p class="mt-2 text-xs sm:text-sm text-[#D6D6E2]/90 leading-relaxed">{ind.focus}</p>
+              industries.map((ind, idx) => {
+                const Icon = sectorIcons[ind.id];
+                return (
+                  <article class="w-[270px] sm:w-[315px] shrink-0">
+                    <div class="lane-card h-full rounded-3xl p-6 flex flex-col justify-between gap-5">
+                      <div>
+                        <div class="flex items-center justify-between">
+                          <span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#9b6ee6]/40 bg-[#7040B6]/25 text-[#d6c2f5]">
+                            <Icon size={20} stroke-width={1.75} aria-hidden="true" />
+                          </span>
+                          <span class="font-mono text-[11px] text-[#c4a8f0]">{idx < 9 ? `0${idx + 1}` : idx + 1}</span>
+                        </div>
+                        <h3 class="mt-4 text-lg font-bold text-white">{ind.name}</h3>
+                        <p class="mt-2 text-xs sm:text-sm text-[#D6D6E2]/90 leading-relaxed">{ind.focus}</p>
+                      </div>
+                      <div class="pt-4 border-t border-white/15">
+                        <p class="text-[11px] font-medium text-[#c4a8f0]">{ind.stack}</p>
+                        <a
+                          href={`/contact/?sector=${ind.id}`}
+                          class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-[#c4a8f0]"
+                        >
+                          <span>{ind.id === 'property' ? 'Scope Property' : ind.id === 'professional' ? 'Scope Advisory' : `Scope ${ind.name.split(' ')[0]}`}</span>
+                          <span aria-hidden="true">&rarr;</span>
+                        </a>
+                      </div>
                     </div>
-                    <div class="relative z-10 pt-4 border-t border-white/15">
-                      <p class="text-[11px] font-medium text-[#c4a8f0]">{ind.stack}</p>
-                      <a
-                        href={`/contact/?sector=${ind.id}`}
-                        class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-[#c4a8f0]"
-                      >
-                        <span>{ind.id === 'property' ? 'Scope Property' : ind.id === 'professional' ? 'Scope Advisory' : `Scope ${ind.name.split(' ')[0]}`}</span>
-                        <span aria-hidden="true">&rarr;</span>
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              ))
+                  </article>
+                );
+              })
             }
           </div>
 
           <div class="flex gap-5 pr-5 shrink-0" aria-hidden="true" data-marquee-dup="true">
             {
-              industries.map((ind, idx) => (
-                <div class="w-[270px] sm:w-[315px] shrink-0">
-                  <div class="real-glass-dark h-full rounded-3xl p-6 flex flex-col justify-between gap-5">
-                    <div class="relative z-10">
-                      <span class="font-mono text-[11px] text-[#c4a8f0]">{idx < 9 ? `0${idx + 1}` : idx + 1}</span>
-                      <p class="mt-1.5 text-lg font-bold text-white">{ind.name}</p>
-                      <p class="mt-2 text-xs sm:text-sm text-[#D6D6E2]/90 leading-relaxed">{ind.focus}</p>
-                    </div>
-                    <div class="relative z-10 pt-4 border-t border-white/15">
-                      <p class="text-[11px] font-medium text-[#c4a8f0]">{ind.stack}</p>
-                      <a
-                        href={`/contact/?sector=${ind.id}`}
+              industries.map((ind, idx) => {
+                const Icon = sectorIcons[ind.id];
+                return (
+                  <div class="w-[270px] sm:w-[315px] shrink-0">
+                    <div class="lane-card h-full rounded-3xl p-6 flex flex-col justify-between gap-5">
+                      <div>
+                        <div class="flex items-center justify-between">
+                          <span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#9b6ee6]/40 bg-[#7040B6]/25 text-[#d6c2f5]">
+                            <Icon size={20} stroke-width={1.75} aria-hidden="true" />
+                          </span>
+                          <span class="font-mono text-[11px] text-[#c4a8f0]">{idx < 9 ? `0${idx + 1}` : idx + 1}</span>
+                        </div>
+                        <p class="mt-4 text-lg font-bold text-white">{ind.name}</p>
+                        <p class="mt-2 text-xs sm:text-sm text-[#D6D6E2]/90 leading-relaxed">{ind.focus}</p>
+                      </div>
+                      <div class="pt-4 border-t border-white/15">
+                        <p class="text-[11px] font-medium text-[#c4a8f0]">{ind.stack}</p>
+                        <a
+                          href={`/contact/?sector=${ind.id}`}
                         tabindex="-1"
-                        class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-[#c4a8f0]"
-                      >
-                        <span>{ind.id === 'property' ? 'Scope Property' : ind.id === 'professional' ? 'Scope Advisory' : `Scope ${ind.name.split(' ')[0]}`}</span>
-                        <span>&rarr;</span>
-                      </a>
+                          class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-[#c4a8f0]"
+                        >
+                          <span>{ind.id === 'property' ? 'Scope Property' : ind.id === 'professional' ? 'Scope Advisory' : `Scope ${ind.name.split(' ')[0]}`}</span>
+                          <span aria-hidden="true">&rarr;</span>
+                        </a>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))
+                );
+              })
             }
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Lane 2: 12 Business & ERP Modules -> Auto-scrolling Leftward -->
-    <div class="mt-10 relative z-10">
+    <!-- Lane 2: 12 Business & ERP Modules -> Auto-scrolling Leftward (compact horizontal chips) -->
+    <div class="mt-8 relative z-10">
       <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 mb-3 flex items-center justify-between text-xs font-mono text-[#c4a8f0]">
         <span>02 &middot; 12 Business &amp; ERP Modules</span>
         <span aria-hidden="true">&larr; Flowing Left</span>
@@ -969,56 +986,60 @@ const faqs = [
 
       <div class="lane-viewport py-2" role="region" aria-label="12 Business and ERP Modules auto-scrolling leftward">
         <div class="animate-lane-left">
-          <div class="flex gap-5 pr-5 shrink-0">
+          <div class="flex gap-4 pr-4 shrink-0">
             {
-              modules.map((mod, idx) => (
-                <article class="w-[270px] sm:w-[315px] shrink-0">
-                  <div class="real-glass-dark h-full rounded-3xl p-6 flex flex-col justify-between gap-5">
-                    <div class="relative z-10">
-                      <span class="font-mono text-[11px] text-[#c4a8f0]">{idx < 9 ? `0${idx + 1}` : idx + 1}</span>
-                      <h3 class="mt-1.5 text-lg font-bold text-white">{mod.name}</h3>
-                      <p class="mt-2 text-xs sm:text-sm text-[#D6D6E2]/90 leading-relaxed">{mod.focus}</p>
+              modules.map((mod) => {
+                const Icon = moduleIcons[mod.id];
+                return (
+                  <article class="w-[300px] sm:w-[360px] shrink-0">
+                    <div class="lane-chip h-full rounded-2xl p-4 sm:p-5 flex gap-4">
+                      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#7040B6]">
+                        <Icon size={19} stroke-width={1.9} aria-hidden="true" />
+                      </span>
+                      <div class="min-w-0">
+                        <h3 class="text-[15px] font-bold text-white">{mod.name}</h3>
+                        <p class="mt-1 text-xs text-[#D6D6E2]/85 leading-relaxed">{mod.focus}</p>
+                        <a
+                          href={`/contact/?module=${mod.id}`}
+                          class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#c4a8f0] hover:text-white"
+                        >
+                          <span>Enquire Module</span>
+                          <span aria-hidden="true">&rarr;</span>
+                        </a>
+                      </div>
                     </div>
-                    <div class="relative z-10 pt-4 border-t border-white/15">
-                      <p class="text-[11px] font-medium text-[#c4a8f0]">{mod.stack}</p>
-                      <a
-                        href={`/contact/?module=${mod.id}`}
-                        class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-[#c4a8f0]"
-                      >
-                        <span>Enquire Module</span>
-                        <span aria-hidden="true">&rarr;</span>
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              ))
+                  </article>
+                );
+              })
             }
           </div>
 
-          <div class="flex gap-5 pr-5 shrink-0" aria-hidden="true" data-marquee-dup="true">
+          <div class="flex gap-4 pr-4 shrink-0" aria-hidden="true" data-marquee-dup="true">
             {
-              modules.map((mod, idx) => (
-                <div class="w-[270px] sm:w-[315px] shrink-0">
-                  <div class="real-glass-dark h-full rounded-3xl p-6 flex flex-col justify-between gap-5">
-                    <div class="relative z-10">
-                      <span class="font-mono text-[11px] text-[#c4a8f0]">{idx < 9 ? `0${idx + 1}` : idx + 1}</span>
-                      <p class="mt-1.5 text-lg font-bold text-white">{mod.name}</p>
-                      <p class="mt-2 text-xs sm:text-sm text-[#D6D6E2]/90 leading-relaxed">{mod.focus}</p>
-                    </div>
-                    <div class="relative z-10 pt-4 border-t border-white/15">
-                      <p class="text-[11px] font-medium text-[#c4a8f0]">{mod.stack}</p>
-                      <a
-                        href={`/contact/?module=${mod.id}`}
+              modules.map((mod) => {
+                const Icon = moduleIcons[mod.id];
+                return (
+                  <div class="w-[300px] sm:w-[360px] shrink-0">
+                    <div class="lane-chip h-full rounded-2xl p-4 sm:p-5 flex gap-4">
+                      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#7040B6]">
+                        <Icon size={19} stroke-width={1.9} aria-hidden="true" />
+                      </span>
+                      <div class="min-w-0">
+                        <p class="text-[15px] font-bold text-white">{mod.name}</p>
+                        <p class="mt-1 text-xs text-[#D6D6E2]/85 leading-relaxed">{mod.focus}</p>
+                        <a
+                          href={`/contact/?module=${mod.id}`}
                         tabindex="-1"
-                        class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-[#c4a8f0]"
-                      >
-                        <span>Enquire Module</span>
-                        <span>&rarr;</span>
-                      </a>
+                          class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#c4a8f0] hover:text-white"
+                        >
+                          <span>Enquire Module</span>
+                          <span aria-hidden="true">&rarr;</span>
+                        </a>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))
+                );
+              })
             }
           </div>
         </div>
@@ -1027,7 +1048,7 @@ const faqs = [
   </section>
 
   <!-- BAND 6: Pure White (#FFFFFF) Platform & Cost Clarity Interactive Decision Workbench -->
-  <section id="guides" class="relative z-[2] py-20 lg:py-28 bg-white text-[#01031F] border-b border-slate-200">
+  <section id="guides" class="relative z-[2] py-16 lg:py-24 bg-white text-[#01031F] border-b border-slate-200">
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl">
         <p class="text-xs font-semibold uppercase tracking-widest text-[#7040B6]">
@@ -1117,7 +1138,7 @@ const faqs = [
   </section>
 
   <!-- BAND 7: Cloud White (#F5F5F8) Connected Milestone Stepper Timeline (#process) -->
-  <section id="process" class="relative z-[2] py-20 lg:py-24 bg-[#F5F5F8] text-[#01031F]">
+  <section id="process" class="relative z-[2] py-16 lg:py-20 bg-[#F5F5F8] text-[#01031F]">
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl">
         <p class="text-xs font-semibold uppercase tracking-widest text-[#7040B6]">
@@ -1154,7 +1175,7 @@ const faqs = [
   <IrelandLocationsMap />
 
   <!-- BAND 9: Cloud White (#F5F5F8) Editorial Split FAQ -->
-  <section id="faq" class="relative z-[2] py-20 lg:py-24 bg-[#F5F5F8] text-[#01031F]">
+  <section id="faq" class="relative z-[2] py-16 lg:py-20 bg-[#F5F5F8] text-[#01031F]">
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-start">
       <div class="lg:col-span-4">
         <p class="text-xs font-semibold uppercase tracking-widest text-[#7040B6]">
@@ -1206,7 +1227,7 @@ const faqs = [
   </section>
 
   <!-- BAND 10: Pure White (#FFFFFF) Framing a Volumetric Real-Glass CTA -->
-  <section id="final-cta" class="relative z-[2] py-20 lg:py-24 bg-white">
+  <section id="final-cta" class="relative z-[2] py-16 lg:py-20 bg-white">
     <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="relative overflow-hidden rounded-3xl bg-[#01031F] px-8 py-14 sm:px-14 sm:py-20 text-white shadow-2xl">
         <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#7040B6]/45 blur-3xl"></div>
@@ -1239,6 +1260,7 @@ const faqs = [
   <script>
     import gsap from 'gsap';
     import { ScrollTrigger } from 'gsap/ScrollTrigger';
+    import { scrollChipIntoRow } from '../scripts/scroll-chip';
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -1265,9 +1287,7 @@ const faqs = [
         btn.className = active
           ? 'tab-underline shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer border whitespace-nowrap bg-[#7040B6] border-[#7040B6] text-white shadow-[0_0_20px_rgba(112,64,182,0.45)]'
           : 'tab-underline shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer border whitespace-nowrap real-glass-dark border-[#30234B] text-[#D6D6E2] hover:text-white';
-        if (active) {
-          btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-        }
+        if (active) scrollChipIntoRow(btn);
       });
 
       serviceCards.forEach((card, i) => {
@@ -1286,8 +1306,7 @@ const faqs = [
         const card = serviceCards[idx];
         if (card) {
           const offset = window.innerWidth < 1024 ? 330 : 112;
-          const top = card.getBoundingClientRect().top + window.scrollY - offset;
-          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          window.oscarScrollTo?.(card, -offset);
         }
       });
     });
@@ -1369,15 +1388,16 @@ const faqs = [
             z = isMobile ? -240 : isTablet ? -270 : -310;
             rot = -d * (isMobile ? 30 : isTablet ? 34 : 36);
             scale = isMobile ? 0.84 : isTablet ? 0.86 : 0.85;
-            opacity = isMobile ? 0.56 : 0.58;
+            // Opaque but dimmed: semi-transparent wings let the card behind show through as ghost text
+            opacity = 1;
             zIdx = 20;
-            filterStr = isMobile ? 'brightness(0.58)' : 'brightness(0.66)';
+            filterStr = isMobile ? 'brightness(0.4)' : 'brightness(0.45)';
           } else if (Math.abs(d) >= 2) {
             x = d * (isMobile ? 160 : isTablet ? 250 : 380);
             z = isMobile ? -460 : isTablet ? -520 : -560;
             rot = -d * (isMobile ? 48 : isTablet ? 50 : 52);
             scale = isMobile ? 0.68 : isTablet ? 0.74 : 0.74;
-            opacity = isMobile ? 0 : isTablet ? 0.22 : 0.28;
+            opacity = 0;
             zIdx = 10;
             filterStr = 'brightness(0.45)';
           }
@@ -1507,31 +1527,6 @@ const faqs = [
       syncBpTimer();
     }
 
-    // 3. Vendor Comparison Workbench Toggle (#why-integrated)
-    const cmpBtns = document.querySelectorAll<HTMLButtonElement>('[data-cmp-tab]');
-    const cmpUnified = document.getElementById('cmp-panel-unified');
-    const cmpFrag = document.getElementById('cmp-panel-fragmented');
-
-    const switchCmp = (mode: string) => {
-      cmpBtns.forEach((b) => {
-        const active = b.getAttribute('data-cmp-tab') === mode;
-        b.setAttribute('aria-selected', active ? 'true' : 'false');
-        b.className = active
-          ? 'rounded-full bg-[#7040B6] px-4 py-2 text-xs font-semibold text-white transition-colors cursor-pointer'
-          : 'rounded-full px-4 py-2 text-xs font-semibold text-[#01031F] hover:text-[#7040B6] transition-colors cursor-pointer';
-      });
-      if (mode === 'unified') {
-        cmpUnified?.removeAttribute('hidden');
-        cmpFrag?.setAttribute('hidden', 'until-found');
-      } else {
-        cmpFrag?.removeAttribute('hidden');
-        cmpUnified?.setAttribute('hidden', 'until-found');
-      }
-    };
-    cmpBtns.forEach((b) => b.addEventListener('click', () => switchCmp(b.getAttribute('data-cmp-tab') || 'unified')));
-    cmpUnified?.addEventListener('beforematch', () => switchCmp('unified'));
-    cmpFrag?.addEventListener('beforematch', () => switchCmp('fragmented'));
-
     // 4. Dual Opposite Auto-Scroll Lanes Pause/Play Control (#solutions)
     const solSection = document.getElementById('solutions');
     const solAutoplayBtn = document.getElementById('sol-autoplay-btn');
@@ -1549,6 +1544,14 @@ const faqs = [
       }
     }
 
+    // 4b. Pause looping animations (marquee, lanes, flow wires) while their section is off-screen
+    if ('IntersectionObserver' in window) {
+      const loopIo = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => entry.target.classList.toggle('is-offscreen', !entry.isIntersecting));
+      }, { rootMargin: '120px 0px' });
+      document.querySelectorAll('[data-loop-section]').forEach((el) => loopIo.observe(el));
+    }
+
     // 5. Buyer Decision Workbench Tabs (#guides)
     const guideTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-guide-tab]'));
     const guidePanels = Array.from(document.querySelectorAll<HTMLElement>('[data-guide-panel]'));
@@ -1560,7 +1563,7 @@ const faqs = [
         b.className = active
           ? 'tab-underline shrink-0 rounded-2xl px-4 py-3.5 text-left text-xs sm:text-sm font-semibold transition-all cursor-pointer border whitespace-nowrap lg:whitespace-normal bg-[#7040B6] border-[#7040B6] text-white shadow-sm'
           : 'tab-underline shrink-0 rounded-2xl px-4 py-3.5 text-left text-xs sm:text-sm font-semibold transition-all cursor-pointer border whitespace-nowrap lg:whitespace-normal bg-[#F5F5F8] border-slate-200 text-[#01031F] hover:border-[#7040B6]';
-        if (active) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        if (active) scrollChipIntoRow(b);
       });
       guidePanels.forEach((p) => {
         if (p.getAttribute('data-guide-panel') === targetId) p.removeAttribute('hidden');

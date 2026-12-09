@@ -86,7 +86,7 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 48s linear infinite;
 }
 
 .animate-marquee:hover {
@@ -225,14 +225,17 @@
     position: relative;
     --gx: 24%;
     --gy: 14%;
-    backdrop-filter: blur(8px) saturate(1.45);
-    -webkit-backdrop-filter: blur(8px) saturate(1.45);
+    transform: translateZ(0);
+    backdrop-filter: blur(12px) saturate(1.45);
+    -webkit-backdrop-filter: blur(12px) saturate(1.45);
   }
 
-  @supports (backdrop-filter: url(#oscar-real-glass)) {
-    .real-glass-dark,
-    .real-glass-light {
-      backdrop-filter: url(#oscar-real-glass) saturate(1.55);
+  @media (min-width: 1024px) and (hover: hover) {
+    @supports (backdrop-filter: url(#oscar-real-glass)) {
+      .real-glass-dark,
+      .real-glass-light {
+        backdrop-filter: url(#oscar-real-glass) saturate(1.55);
+      }
     }
   }
 
@@ -354,14 +357,14 @@
   .animate-lane-left {
     display: flex;
     width: max-content;
-    animation: marquee-left-lane 46s linear infinite;
+    animation: marquee-left-lane 92s linear infinite;
     will-change: transform;
   }
 
   .animate-lane-right {
     display: flex;
     width: max-content;
-    animation: marquee-right-lane 42s linear infinite;
+    animation: marquee-right-lane 86s linear infinite;
     will-change: transform;
   }
 

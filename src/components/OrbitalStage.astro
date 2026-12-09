@@ -30,11 +30,13 @@
     signalReady();
   } else {
     let renderer: THREE.WebGLRenderer | null = null;
+    const isTouchOrSmall = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 1023px)').matches;
     try {
       renderer = new THREE.WebGLRenderer({
         canvas,
         alpha: true,
-        antialias: true,
+        // Points + thin rings: MSAA costs a lot of fill-rate on phones for little gain
+        antialias: !isTouchOrSmall,
         powerPreference: 'high-performance',
       });
     } catch {
@@ -170,11 +172,11 @@
       geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
       const mat = new THREE.PointsMaterial({
-        size: isCompact ? 0.068 : 0.056,
+        size: isCompact ? 0.058 : 0.052,
         map: spriteTex,
         vertexColors: true,
         transparent: true,
-        opacity: 0.92,
+        opacity: 0.68,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
       });
@@ -186,7 +188,7 @@
       const coreMat = new THREE.MeshBasicMaterial({
         color: 0x30234b,
         transparent: true,
-        opacity: 0.44,
+        opacity: 0.34,
       });
       const coreMesh = new THREE.Mesh(new THREE.SphereGeometry(1.22, 32, 32), coreMat);
       root.add(coreMesh);
@@ -197,12 +199,12 @@
         const g = new THREE.Group();
         g.rotation.x = tiltX;
         g.rotation.z = tiltZ;
-        const torus = new THREE.TorusGeometry(rx, 0.011, 10, 140);
+        const torus = new THREE.TorusGeometry(rx, 0.009, 10, 140);
         torus.rotateX(Math.PI / 2);
         g.add(new THREE.Mesh(torus, new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity })));
 
-        const nGeo = new THREE.SphereGeometry(0.052, 12, 12);
-        const nMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        const nGeo = new THREE.SphereGeometry(0.03, 12, 12);
+        const nMat = new THREE.MeshBasicMaterial({ color: 0xd6c2f5, transparent: true, opacity: 0.65 });
         for (const a of angles) {
           const m = new THREE.Mesh(nGeo, nMat);
           m.position.set(Math.cos(a) * rx, 0, Math.sin(a) * rx);
@@ -210,9 +212,10 @@
         }
         return g;
       };
-      const ringA = createRing(2.35, 1.18, -0.42, 0x9b6ee6, 0.82, [0.4, 2.5, 4.7]);
-      const ringB = createRing(2.02, -1.04, 0.34, 0x7040b6, 0.5, [1.2, 4.1]);
-      const ringC = createRing(2.68, 1.4, 0.18, 0xd6c2f5, 0.25, [0.9, 3.8]);
+      // Rings sit behind the hero headline, kept subtle so text and CTAs stay crisp
+      const ringA = createRing(2.35, 1.18, -0.42, 0x9b6ee6, 0.26, [0.4, 2.5, 4.7]);
+      const ringB = createRing(2.02, -1.04, 0.34, 0x7040b6, 0.18, [1.2, 4.1]);
+      const ringC = createRing(2.68, 1.4, 0.18, 0xd6c2f5, 0.08, [0.9, 3.8]);
       ringsGroup.add(ringA, ringB, ringC);
       root.add(ringsGroup);
 
@@ -226,84 +229,69 @@
       let pointerX = 0;
       let pointerY = 0;
 
+      let cachedHeroH = 720;
+      let cachedServTop = 720;
+      let cachedServBottom = 1620;
+      let cachedWindowW = typeof window !== 'undefined' ? window.innerWidth : 1200;
+      let cachedWindowH = typeof window !== 'undefined' ? window.innerHeight : 800;
+
+      const updateLayoutMetrics = () => {
+        cachedHeroH = heroEl?.offsetHeight || 720;
+        cachedServTop = servicesEl?.offsetTop ?? cachedHeroH;
+        cachedServBottom = cachedServTop + (servicesEl?.offsetHeight || 900);
+        cachedWindowW = window.innerWidth;
+        cachedWindowH = Math.max(1, window.innerHeight);
+      };
+
       const updateViewport = () => {
-        const w = window.innerWidth;
-        const h = Math.max(1, window.innerHeight);
-        renderer!.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        updateLayoutMetrics();
+        const w = cachedWindowW;
+        const h = cachedWindowH;
+        const maxDpr = w < 1024 ? 1.25 : 2;
+        renderer!.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
         renderer!.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         syncScrollState();
       };
 
+      let lastClipPath = '';
+      let lastZIndex = '';
+      let lastOpacity = '';
+
       const syncScrollState = () => {
         const sy = window.scrollY;
-        const heroH = heroEl?.offsetHeight || 720;
-        const servTop = servicesEl?.offsetTop ?? heroH;
-        const servBottom = servTop + (servicesEl?.offsetHeight || 900);
-        const isDesktop = window.innerWidth >= 1024;
+        const isDesktop = cachedWindowW >= 1024;
 
-        const fadeStart = servBottom - window.innerHeight * (isDesktop ? 0.38 : 0.48);
-        const fadeRange = 280;
-        const pastDarkZones = sy > fadeStart;
-        let fadeOut = sy <= fadeStart ? 1 : Math.max(0, 1 - (sy - fadeStart) / fadeRange);
+        // Hero-only orbital sphere: fades out cleanly as user scrolls into #services
+        const fadeStart = Math.max(160, cachedHeroH * 0.45);
+        const fadeRange = Math.max(220, cachedHeroH * 0.45);
+        const fadeOut = sy <= fadeStart ? 1 : Math.max(0, 1 - (sy - fadeStart) / fadeRange);
 
-        if (sy < Math.max(220, heroH * 0.42)) {
-          layer.style.zIndex = '1';
-          layer.style.clipPath = 'none';
-          layer.style.opacity = '1';
-          stageActive = true;
-          targetShape = 0;
-          targetPosX = 0;
-          targetPosY = isDesktop ? 0.08 : 0.30;
-          targetRootScale = 1;
-          targetRingScale = isDesktop ? 1 : 0.78;
-          return;
+        if (lastZIndex !== '1') { layer.style.zIndex = '1'; lastZIndex = '1'; }
+        if (lastClipPath !== 'none') { layer.style.clipPath = 'none'; lastClipPath = 'none'; }
+
+        targetShape = 0;
+        targetPosX = 0;
+        targetPosY = isDesktop ? 0.08 : 0.22;
+        targetRootScale = isDesktop ? 1 : 0.88;
+        targetRingScale = isDesktop ? 1 : 0.72;
+
+        const opacityStr = fadeOut.toFixed(3);
+        if (lastOpacity !== opacityStr) {
+          layer.style.opacity = opacityStr;
+          lastOpacity = opacityStr;
         }
 
-        const activeSvc = Number(servicesEl?.getAttribute('data-active-service') || '0');
-        targetShape = Math.min(4, Math.max(1, activeSvc + 1));
-        targetRootScale = isDesktop ? 0.50 : 0.38;
-        targetRingScale = 0.001;
-
-        if (stageFrameEl) {
-          const rect = stageFrameEl.getBoundingClientRect();
-          if (rect.width > 0 && rect.height > 0) {
-            const vHeight = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
-            const vWidth = vHeight * camera.aspect;
-            const cx = rect.left + rect.width * 0.5;
-            const cy = rect.top + rect.height * (isDesktop ? 0.44 : 0.46);
-            const ndcX = (cx / Math.max(1, window.innerWidth)) * 2 - 1;
-            const ndcY = -(cy / Math.max(1, window.innerHeight)) * 2 + 1;
-            targetPosX = (ndcX * vWidth) / 2;
-            targetPosY = (ndcY * vHeight) / 2;
-
-            // Above sticky header / mobile backdrop inside #services, clipped neatly to stage window once entered
-            layer.style.zIndex = '25';
-            if (sy > servTop - window.innerHeight * 0.35 && rect.top < window.innerHeight) {
-              const t = Math.max(0, Math.round(rect.top));
-              const r = Math.max(0, Math.round(window.innerWidth - rect.right));
-              const b = Math.max(0, Math.round(window.innerHeight - rect.bottom));
-              const l = Math.max(0, Math.round(rect.left));
-              layer.style.clipPath = `inset(${t}px ${r}px ${b}px ${l}px round 16px)`;
-              if (rect.bottom <= 76) fadeOut = 0;
-            } else {
-              layer.style.clipPath = 'none';
-            }
+        const nextActive = fadeOut > 0.01;
+        if (nextActive !== stageActive) {
+          stageActive = nextActive;
+          if (stageActive) {
+            startLoop();
+          } else {
+            stopLoop();
           }
-        } else {
-          layer.style.zIndex = '1';
-          layer.style.clipPath = 'none';
-          targetPosX = isDesktop ? -1.85 : 0;
-          targetPosY = -0.35;
         }
-
-        if (pastDarkZones && fadeOut <= 0.02) {
-          layer.style.zIndex = '1';
-          layer.style.clipPath = 'none';
-        }
-        layer.style.opacity = fadeOut.toFixed(3);
-        stageActive = fadeOut > 0.02;
       };
 
       updateViewport();
@@ -316,6 +304,8 @@
         }
       };
 
+      // Scroll events are frame-aligned (and Lenis emits them inside its own frame), so syncing
+      // here keeps the stage clip locked to the scroll position with no one-frame lag.
       window.addEventListener('scroll', handleMotionAwareSync, { passive: true });
       window.addEventListener('oscar:service-change', ((e: CustomEvent) => {
         const idx = Number(e.detail?.index ?? 0);
@@ -325,62 +315,88 @@
 
       if (!reducedMotion && window.matchMedia('(hover: hover)').matches) {
         window.addEventListener('mousemove', (e) => {
-          pointerX = (e.clientX / window.innerWidth - 0.5) * 0.28;
-          pointerY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 0.18;
+          pointerX = (e.clientX / cachedWindowW - 0.5) * 0.28;
+          pointerY = (e.clientY / cachedWindowH - 0.5) * 0.18;
         }, { passive: true });
       }
 
-      syncScrollState();
-
       let lastTime = performance.now();
       let rafId = 0;
+      let rafRunning = false;
+      let settledShape = -1;
+
+      const startLoop = () => {
+        if (rafRunning || reducedMotion) return;
+        rafRunning = true;
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      };
+
+      const stopLoop = () => {
+        if (!rafRunning) return;
+        cancelAnimationFrame(rafId);
+        rafRunning = false;
+      };
 
       const tick = (now: number) => {
-        const dt = Math.min(0.05, (now - lastTime) / 1000);
-        lastTime = now;
-        syncScrollState();
-
-        if (stageActive) {
-          const dest = shapes[targetShape];
-          const lerpFactor = reducedMotion ? 1 : Math.min(1, dt * 4.5);
-          for (let i = 0; i < COUNT * 3; i++) {
-            currentPos[i] += (dest[i] - currentPos[i]) * lerpFactor;
-          }
-          posAttr.needsUpdate = true;
-
-          root.position.x += (targetPosX - root.position.x) * Math.min(1, dt * 8.0);
-          root.position.y += (targetPosY - root.position.y) * Math.min(1, dt * 8.0);
-          const curScale = root.scale.x + (targetRootScale - root.scale.x) * Math.min(1, dt * 8.0);
-          root.scale.setScalar(curScale);
-          const s = ringsGroup.scale.x + (targetRingScale - ringsGroup.scale.x) * Math.min(1, dt * 8.0);
-          ringsGroup.scale.setScalar(s);
-          ringsGroup.visible = s > 0.02;
-          coreMesh.visible = targetShape === 0;
-
-          if (!reducedMotion) {
-            cloud.rotation.y += dt * (targetShape === 0 ? 0.13 : 0.22);
-            ringA.rotation.y += dt * 0.24;
-            ringB.rotation.y -= dt * 0.18;
-            ringC.rotation.y += dt * 0.11;
-            root.rotation.y += (pointerX - root.rotation.y) * 0.05;
-            root.rotation.x += (pointerY - root.rotation.x) * 0.05;
-          }
-
-          renderer!.render(scene, camera);
+        if (!stageActive) {
+          rafRunning = false;
+          return;
         }
 
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (targetShape !== settledShape) {
+          const dest = shapes[targetShape];
+          const lerpFactor = reducedMotion ? 1 : Math.min(1, dt * 4.5);
+          let maxDelta = 0;
+          for (let i = 0; i < COUNT * 3; i++) {
+            const d = (dest[i] - currentPos[i]) * lerpFactor;
+            currentPos[i] += d;
+            const ad = d < 0 ? -d : d;
+            if (ad > maxDelta) maxDelta = ad;
+          }
+          posAttr.needsUpdate = true;
+          // Shape reached: stop recomputing 3–7k floats every frame until the target changes
+          if (maxDelta < 0.0004) settledShape = targetShape;
+        }
+
+        root.position.x += (targetPosX - root.position.x) * Math.min(1, dt * 8.0);
+        root.position.y += (targetPosY - root.position.y) * Math.min(1, dt * 8.0);
+        const curScale = root.scale.x + (targetRootScale - root.scale.x) * Math.min(1, dt * 8.0);
+        root.scale.setScalar(curScale);
+        const s = ringsGroup.scale.x + (targetRingScale - ringsGroup.scale.x) * Math.min(1, dt * 8.0);
+        ringsGroup.scale.setScalar(s);
+        ringsGroup.visible = s > 0.02;
+        coreMesh.visible = targetShape === 0;
+
         if (!reducedMotion) {
+          cloud.rotation.y += dt * (targetShape === 0 ? 0.13 : 0.22);
+          ringA.rotation.y += dt * 0.24;
+          ringB.rotation.y -= dt * 0.18;
+          ringC.rotation.y += dt * 0.11;
+          root.rotation.y += (pointerX - root.rotation.y) * 0.05;
+          root.rotation.x += (pointerY - root.rotation.x) * 0.05;
+        }
+
+        renderer!.render(scene, camera);
+
+        if (!reducedMotion && stageActive) {
           rafId = requestAnimationFrame(tick);
+        } else {
+          rafRunning = false;
         }
       };
 
+      syncScrollState();
       tick(performance.now());
       signalReady();
-      if (!reducedMotion) {
-        rafId = requestAnimationFrame(tick);
+      if (!reducedMotion && stageActive) {
+        startLoop();
       }
 
-      window.addEventListener('pagehide', () => cancelAnimationFrame(rafId));
+      window.addEventListener('pagehide', stopLoop);
     }
   }
 </script>

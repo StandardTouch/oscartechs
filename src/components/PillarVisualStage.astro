@@ -1,0 +1,170 @@
+---
+---
+
+<div
+  id="service-3d-frame"
+  class="real-glass-dark relative flex flex-col justify-between h-44 sm:h-52 lg:h-72 rounded-2xl p-3.5 sm:p-4 lg:p-5 overflow-hidden"
+>
+  <!-- Subtle architectural grid backdrop -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 opacity-25"
+    style="background-image: radial-gradient(circle at 50% 0%, rgba(155, 110, 230, 0.25), transparent 70%), linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 100% 100%, 24px 24px, 24px 24px;"
+  ></div>
+
+  <!-- Visual Stage Panels (one clear, domain-authentic diagram per pillar) -->
+  <div class="relative z-10 flex-1 min-h-0 flex items-center justify-center">
+    <!-- 01: Web Design & E-Commerce -->
+    <div
+      data-pillar-visual="0"
+      class="pillar-visual-panel w-full h-full flex items-center justify-center transition-all duration-300 opacity-100 translate-y-0"
+    >
+      <div class="w-full max-w-[340px] rounded-xl border border-white/15 bg-[#060926]/90 p-2.5 sm:p-3 shadow-lg">
+        <div class="flex items-center justify-between border-b border-white/10 pb-2 mb-2.5">
+          <div class="flex items-center gap-1.5">
+            <span class="h-2 w-2 rounded-full bg-rose-400/80"></span>
+            <span class="h-2 w-2 rounded-full bg-amber-400/80"></span>
+            <span class="h-2 w-2 rounded-full bg-emerald-400/80"></span>
+            <span class="ml-1.5 font-mono text-[10px] text-[#A8A8B5]">storefront.ie</span>
+          </div>
+          <span class="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 font-mono text-[9px] font-semibold text-emerald-300">
+            CWV 99/100
+          </span>
+        </div>
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <div class="col-span-7 space-y-1.5">
+            <div class="h-2.5 w-4/5 rounded bg-white/85"></div>
+            <div class="h-2 w-full rounded bg-white/25"></div>
+            <div class="h-2 w-3/4 rounded bg-white/20"></div>
+            <div class="pt-1 flex gap-1.5">
+              <span class="h-5 px-2 rounded-md bg-[#7040B6] text-[9px] font-semibold text-white inline-flex items-center">Checkout</span>
+              <span class="h-5 px-2 rounded-md border border-white/15 text-[9px] text-[#D6D6E2] inline-flex items-center">POS Sync</span>
+            </div>
+          </div>
+          <div class="col-span-5 rounded-lg border border-[#9b6ee6]/35 bg-[#7040B6]/20 p-2 flex flex-col items-center justify-center text-center">
+            <span class="font-display text-base sm:text-lg font-bold text-white leading-none">&lt;0.8s</span>
+            <span class="mt-1 text-[9px] uppercase tracking-wider text-[#c4a8f0]">LCP Load</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02: AI Transformation -->
+    <div
+      data-pillar-visual="1"
+      class="pillar-visual-panel hidden w-full h-full items-center justify-center transition-all duration-300 opacity-0 translate-y-2"
+    >
+      <div class="w-full max-w-[360px] flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-1.5 sm:gap-2">
+          <div class="flex-1 rounded-xl border border-white/15 bg-[#060926]/90 px-2.5 py-2 text-center">
+            <span class="block font-mono text-[9px] text-[#c4a8f0]">INPUT</span>
+            <span class="block text-[11px] font-semibold text-white mt-0.5">Lead / Ticket</span>
+          </div>
+          <span class="text-[#9b6ee6] text-xs font-bold" aria-hidden="true">&rarr;</span>
+          <div class="flex-1 rounded-xl border border-[#9b6ee6]/60 bg-[#7040B6]/35 px-2.5 py-2 text-center shadow-[0_0_20px_rgba(112,64,182,0.3)]">
+            <span class="block font-mono text-[9px] text-white/80">AI AGENT</span>
+            <span class="block text-[11px] font-semibold text-white mt-0.5">RAG &amp; Triage</span>
+          </div>
+          <span class="text-[#9b6ee6] text-xs font-bold" aria-hidden="true">&rarr;</span>
+          <div class="flex-1 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-2.5 py-2 text-center">
+            <span class="block font-mono text-[9px] text-emerald-300">GUARDRAIL</span>
+            <span class="block text-[11px] font-semibold text-white mt-0.5">Human Gate</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between rounded-lg border border-white/10 bg-[#060926]/75 px-3 py-1.5 text-[10px] text-[#D6D6E2]">
+          <span>CRM &amp; ERP Action Sync</span>
+          <span class="font-mono text-emerald-300">EU / GDPR Safe</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03: Custom Software & ERP -->
+    <div
+      data-pillar-visual="2"
+      class="pillar-visual-panel hidden w-full h-full items-center justify-center transition-all duration-300 opacity-0 translate-y-2"
+    >
+      <div class="w-full max-w-[350px] grid grid-cols-3 gap-2 items-center">
+        <div class="space-y-1.5">
+          <div class="rounded-lg border border-white/15 bg-[#060926]/90 px-2 py-1.5 text-center">
+            <span class="block text-[10px] font-semibold text-white">Web Portal</span>
+          </div>
+          <div class="rounded-lg border border-white/15 bg-[#060926]/90 px-2 py-1.5 text-center">
+            <span class="block text-[10px] font-semibold text-white">Flutter App</span>
+          </div>
+        </div>
+        <div class="rounded-xl border border-[#9b6ee6]/65 bg-[#7040B6]/35 px-2 py-3 text-center shadow-[0_0_24px_rgba(112,64,182,0.35)]">
+          <span class="block font-mono text-[9px] text-[#e2d4fa]">REST / API</span>
+          <span class="block text-xs font-bold text-white mt-0.5">Live Sync</span>
+          <span class="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        </div>
+        <div class="space-y-1.5">
+          <div class="rounded-lg border border-white/15 bg-[#060926]/90 px-2 py-1.5 text-center">
+            <span class="block text-[10px] font-semibold text-white">ERPNext / Odoo</span>
+          </div>
+          <div class="rounded-lg border border-white/15 bg-[#060926]/90 px-2 py-1.5 text-center">
+            <span class="block text-[10px] font-semibold text-white">Stock &amp; Tax</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04: Technical SEO & Growth -->
+    <div
+      data-pillar-visual="3"
+      class="pillar-visual-panel hidden w-full h-full items-center justify-center transition-all duration-300 opacity-0 translate-y-2"
+    >
+      <div class="w-full max-w-[340px] rounded-xl border border-white/15 bg-[#060926]/90 p-3">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-mono text-[10px] text-[#c4a8f0]">ORGANIC &amp; SCHEMA TELEMETRY</span>
+          <span class="rounded-full bg-[#7040B6]/40 border border-[#9b6ee6]/40 px-2 py-0.5 font-mono text-[9px] text-white">en-IE</span>
+        </div>
+        <svg viewBox="0 0 240 54" class="w-full h-11 overflow-visible" aria-hidden="true">
+          <defs>
+            <linearGradient id="seo-area" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9b6ee6" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#9b6ee6" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M4,46 C44,44 74,34 114,28 C154,22 184,12 236,6 L236,52 L4,52 Z" fill="url(#seo-area)" />
+          <path d="M4,46 C44,44 74,34 114,28 C154,22 184,12 236,6" fill="none" stroke="#c4a8f0" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="236" cy="6" r="3.5" fill="#ffffff" stroke="#9b6ee6" stroke-width="2" />
+        </svg>
+        <div class="mt-2 flex flex-wrap gap-1.5 text-[9px] font-mono text-[#D6D6E2]">
+          <span class="rounded bg-white/10 px-2 py-0.5">JSON-LD</span>
+          <span class="rounded bg-white/10 px-2 py-0.5">Core Web Vitals</span>
+          <span class="rounded bg-white/10 px-2 py-0.5">GA4 Attribution</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Label Row -->
+  <div class="relative z-10 flex items-center justify-between w-full pt-2 border-t border-white/10 text-[11px] lg:text-xs text-[#D6D6E2]">
+    <span id="service-3d-label" class="font-mono uppercase tracking-wider text-white">
+      01 / 04 · Web &amp; E-Commerce
+    </span>
+    <span class="text-[#c4a8f0]">System View</span>
+  </div>
+</div>
+
+<script>
+  const visualPanels = document.querySelectorAll<HTMLElement>('[data-pillar-visual]');
+
+  const updatePillarVisual = (idx: number) => {
+    visualPanels.forEach((panel, i) => {
+      const active = i === idx;
+      if (active) {
+        panel.classList.remove('hidden', 'opacity-0', 'translate-y-2');
+        panel.classList.add('flex', 'opacity-100', 'translate-y-0');
+      } else {
+        panel.classList.remove('flex', 'opacity-100', 'translate-y-0');
+        panel.classList.add('hidden', 'opacity-0', 'translate-y-2');
+      }
+    });
+  };
+
+  window.addEventListener('oscar:service-change', ((e: CustomEvent) => {
+    const idx = Number(e.detail?.index ?? 0);
+    updatePillarVisual(idx);
+  }) as EventListener);
+</script>

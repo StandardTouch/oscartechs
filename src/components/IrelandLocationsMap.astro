@@ -95,9 +95,9 @@ const stops: CityStop[] = [
   id="locations"
   aria-label="Ireland regional coverage map"
   data-stops={JSON.stringify(stops)}
-  class="relative z-[2] bg-[#01031F] text-white min-h-[1950px] lg:min-h-[2550px]"
+  class="relative z-[2] bg-[#01031F] text-white min-h-[2150px] lg:min-h-[2550px]"
 >
-  <div class="sticky top-18 h-[calc(100svh-4.5rem)] min-h-[580px] w-full overflow-hidden">
+  <div class="sticky top-18 h-[max(680px,calc(100svh-4.5rem))] lg:h-[calc(100svh-4.5rem)] min-h-[680px] lg:min-h-[580px] w-full overflow-hidden">
     <!-- Base Layer: Dark-styled Leaflet Map (OSM with optical dark-indigo inversion) -->
     <div
       id="oscar-ireland-map"
@@ -159,8 +159,8 @@ const stops: CityStop[] = [
         </nav>
       </div>
 
-      <!-- Open viewing window on phone so map coastline + pulsing pin appear unobstructed above the HUD -->
-      <div class="flex-1 lg:hidden min-h-[160px]" aria-hidden="true"></div>
+      <!-- Open viewing window on phone so map coastline + pulsing pin appear generously above the HUD -->
+      <div class="flex-1 lg:hidden min-h-[270px] sm:min-h-[300px]" aria-hidden="true"></div>
 
       <!-- Main HUD Row: Desktop Left Rail + Real Glass Info Card -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6">
@@ -298,6 +298,7 @@ const stops: CityStop[] = [
 <script>
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
+  import { scrollChipIntoRow } from '../scripts/scroll-chip';
 
   const section = document.getElementById('locations');
   const mapEl = document.getElementById('oscar-ireland-map');
@@ -317,10 +318,15 @@ const stops: CityStop[] = [
       boxZoom: false,
       touchZoom: false,
       keyboard: false,
+      // Tiles appear only when the whole view is ready (see switchCamera), so per-tile fades
+      // would just show a patchwork of half-faded squares.
+      fadeAnimation: false,
+      zoomAnimation: false,
     });
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
+      keepBuffer: 4,
     }).addTo(map);
 
     // Draw regional network links fanning out from Dublin across Ireland
@@ -357,6 +363,26 @@ const stops: CityStop[] = [
 
     let currentIdx = -1;
 
+    // City change: fade the map out, jump without the zoom animation (which showed stretched,
+    // half-loaded tiles), then fade back in when the new tiles are loaded (capped at 1.5s).
+    let switchToken = 0;
+    const switchCamera = (center: [number, number], zoom: number) => {
+      const token = ++switchToken;
+      mapEl.classList.add('is-switching');
+      window.setTimeout(() => {
+        if (token !== switchToken) return;
+        let revealed = false;
+        const reveal = () => {
+          if (revealed || token !== switchToken) return;
+          revealed = true;
+          mapEl.classList.remove('is-switching');
+        };
+        tiles.once('load', reveal);
+        map.setView(center, zoom, { animate: false });
+        window.setTimeout(reveal, 1500);
+      }, 220);
+    };
+
     const applyStop = (idx: number, animateCamera = true) => {
       const clamped = Math.max(0, Math.min(stops.length - 1, idx));
       if (clamped === currentIdx) return;
@@ -384,7 +410,7 @@ const stops: CityStop[] = [
           b.className = active
             ? 'shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer border whitespace-nowrap bg-[#7040B6] border-[#9b6ee6] text-white'
             : 'shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer border whitespace-nowrap real-glass-dark border-white/15 text-[#D6D6E2]';
-          if (active) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          if (active) scrollChipIntoRow(b);
         } else {
           b.className = active
             ? 'flex items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold transition-all cursor-pointer relative z-10 bg-[#7040B6] text-white shadow-[0_0_20px_rgba(112,64,182,0.45)]'
@@ -403,7 +429,7 @@ const stops: CityStop[] = [
       const targetLng = isPhone ? st.lng : st.lng + (st.zoom <= 8 ? 1.35 : 0.025);
 
       if (animateCamera && !reducedMotion) {
-        map.flyTo([targetLat, targetLng], st.zoom, { duration: 0.9, easeLinearity: 0.25 });
+        switchCamera([targetLat, targetLng], st.zoom);
       } else {
         map.setView([targetLat, targetLng], st.zoom, { animate: false });
       }
@@ -415,7 +441,8 @@ const stops: CityStop[] = [
       if (trackHeight > 0) {
         const targetRatio = (idx + 0.35) / stops.length;
         const targetY = trackTop + targetRatio * trackHeight;
-        window.scrollTo({ top: targetY, behavior: reducedMotion ? 'auto' : 'smooth' });
+        if (window.oscarScrollTo) window.oscarScrollTo(targetY);
+        else window.scrollTo({ top: targetY, behavior: reducedMotion ? 'auto' : 'smooth' });
       }
       applyStop(idx, true);
     };
