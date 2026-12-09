@@ -172,11 +172,11 @@
       geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
       const mat = new THREE.PointsMaterial({
-        size: isCompact ? 0.058 : 0.052,
+        size: isCompact ? 0.068 : 0.058,
         map: spriteTex,
         vertexColors: true,
         transparent: true,
-        opacity: 0.68,
+        opacity: 0.9,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
       });
@@ -188,7 +188,7 @@
       const coreMat = new THREE.MeshBasicMaterial({
         color: 0x30234b,
         transparent: true,
-        opacity: 0.34,
+        opacity: 0.42,
       });
       const coreMesh = new THREE.Mesh(new THREE.SphereGeometry(1.22, 32, 32), coreMat);
       root.add(coreMesh);
@@ -199,12 +199,12 @@
         const g = new THREE.Group();
         g.rotation.x = tiltX;
         g.rotation.z = tiltZ;
-        const torus = new THREE.TorusGeometry(rx, 0.009, 10, 140);
+        const torus = new THREE.TorusGeometry(rx, 0.011, 10, 140);
         torus.rotateX(Math.PI / 2);
         g.add(new THREE.Mesh(torus, new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity })));
 
-        const nGeo = new THREE.SphereGeometry(0.03, 12, 12);
-        const nMat = new THREE.MeshBasicMaterial({ color: 0xd6c2f5, transparent: true, opacity: 0.65 });
+        const nGeo = new THREE.SphereGeometry(0.036, 12, 12);
+        const nMat = new THREE.MeshBasicMaterial({ color: 0xd6c2f5, transparent: true, opacity: 0.85 });
         for (const a of angles) {
           const m = new THREE.Mesh(nGeo, nMat);
           m.position.set(Math.cos(a) * rx, 0, Math.sin(a) * rx);
@@ -212,10 +212,9 @@
         }
         return g;
       };
-      // Rings sit behind the hero headline, kept subtle so text and CTAs stay crisp
-      const ringA = createRing(2.35, 1.18, -0.42, 0x9b6ee6, 0.26, [0.4, 2.5, 4.7]);
-      const ringB = createRing(2.02, -1.04, 0.34, 0x7040b6, 0.18, [1.2, 4.1]);
-      const ringC = createRing(2.68, 1.4, 0.18, 0xd6c2f5, 0.08, [0.9, 3.8]);
+      const ringA = createRing(2.35, 1.18, -0.42, 0x9b6ee6, 0.48, [0.4, 2.5, 4.7]);
+      const ringB = createRing(2.02, -1.04, 0.34, 0x7040b6, 0.34, [1.2, 4.1]);
+      const ringC = createRing(2.68, 1.4, 0.18, 0xd6c2f5, 0.16, [0.9, 3.8]);
       ringsGroup.add(ringA, ringB, ringC);
       root.add(ringsGroup);
 
@@ -263,19 +262,78 @@
         const sy = window.scrollY;
         const isDesktop = cachedWindowW >= 1024;
 
-        // Hero-only orbital sphere: fades out cleanly as user scrolls into #services
-        const fadeStart = Math.max(160, cachedHeroH * 0.45);
-        const fadeRange = Math.max(220, cachedHeroH * 0.45);
-        const fadeOut = sy <= fadeStart ? 1 : Math.max(0, 1 - (sy - fadeStart) / fadeRange);
+        const fadeStart = cachedServBottom - cachedWindowH * (isDesktop ? 0.38 : 0.48);
+        const fadeRange = 280;
+        const pastDarkZones = sy > fadeStart;
+        let fadeOut = sy <= fadeStart ? 1 : Math.max(0, 1 - (sy - fadeStart) / fadeRange);
 
-        if (lastZIndex !== '1') { layer.style.zIndex = '1'; lastZIndex = '1'; }
-        if (lastClipPath !== 'none') { layer.style.clipPath = 'none'; lastClipPath = 'none'; }
+        if (sy < Math.max(220, cachedHeroH * 0.42)) {
+          if (lastZIndex !== '1') { layer.style.zIndex = '1'; lastZIndex = '1'; }
+          if (lastClipPath !== 'none') { layer.style.clipPath = 'none'; lastClipPath = 'none'; }
+          if (lastOpacity !== '1') { layer.style.opacity = '1'; lastOpacity = '1'; }
+          const wasActive = stageActive;
+          stageActive = true;
+          targetShape = 0;
+          targetPosX = 0;
+          targetPosY = isDesktop ? 0.08 : 0.24;
+          targetRootScale = isDesktop ? 1.08 : 0.98;
+          targetRingScale = isDesktop ? 1.04 : 0.84;
+          if (!wasActive && !reducedMotion) startLoop();
+          return;
+        }
 
-        targetShape = 0;
-        targetPosX = 0;
-        targetPosY = isDesktop ? 0.08 : 0.22;
-        targetRootScale = isDesktop ? 1 : 0.88;
-        targetRingScale = isDesktop ? 1 : 0.72;
+        const activeSvc = Number(servicesEl?.getAttribute('data-active-service') || '0');
+        // Pillar 03 (index 2: Custom Software & ERP) renders a dedicated system diagram instead of 3D particles
+        const isCustomSoftwareDiagram = activeSvc === 2;
+        if (isCustomSoftwareDiagram) {
+          fadeOut = 0;
+        }
+
+        targetShape = Math.min(4, Math.max(1, activeSvc + 1));
+        targetRootScale = isDesktop ? 0.50 : 0.38;
+        targetRingScale = 0.001;
+
+        if (!isCustomSoftwareDiagram && stageFrameEl && (!pastDarkZones || fadeOut > 0.02)) {
+          const rect = stageFrameEl.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const vHeight = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+            const vWidth = vHeight * camera.aspect;
+            const cx = rect.left + rect.width * 0.5;
+            const cy = rect.top + rect.height * (isDesktop ? 0.44 : 0.46);
+            const ndcX = (cx / cachedWindowW) * 2 - 1;
+            const ndcY = -(cy / cachedWindowH) * 2 + 1;
+            targetPosX = (ndcX * vWidth) / 2;
+            targetPosY = (ndcY * vHeight) / 2;
+
+            // Above sticky header / mobile backdrop inside #services, clipped neatly to stage window once entered
+            if (lastZIndex !== '25') { layer.style.zIndex = '25'; lastZIndex = '25'; }
+            if (sy > cachedServTop - cachedWindowH * 0.35 && rect.top < cachedWindowH) {
+              const t = Math.max(0, Math.round(rect.top));
+              const r = Math.max(0, Math.round(cachedWindowW - rect.right));
+              const b = Math.max(0, Math.round(cachedWindowH - rect.bottom));
+              const l = Math.max(0, Math.round(rect.left));
+              const nextClip = `inset(${t}px ${r}px ${b}px ${l}px round 16px)`;
+              if (lastClipPath !== nextClip) {
+                layer.style.clipPath = nextClip;
+                lastClipPath = nextClip;
+              }
+              if (rect.bottom <= 76) fadeOut = 0;
+            } else if (lastClipPath !== 'none') {
+              layer.style.clipPath = 'none';
+              lastClipPath = 'none';
+            }
+          }
+        } else {
+          if (lastZIndex !== '1') { layer.style.zIndex = '1'; lastZIndex = '1'; }
+          if (lastClipPath !== 'none') { layer.style.clipPath = 'none'; lastClipPath = 'none'; }
+          targetPosX = isDesktop ? -1.85 : 0;
+          targetPosY = -0.35;
+        }
+
+        if (pastDarkZones && fadeOut <= 0.02) {
+          if (lastZIndex !== '1') { layer.style.zIndex = '1'; lastZIndex = '1'; }
+          if (lastClipPath !== 'none') { layer.style.clipPath = 'none'; lastClipPath = 'none'; }
+        }
 
         const opacityStr = fadeOut.toFixed(3);
         if (lastOpacity !== opacityStr) {
