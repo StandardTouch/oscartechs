@@ -1,0 +1,616 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import Cog from '@lucide/astro/icons/cog';
+import Layers from '@lucide/astro/icons/layers';
+import Compass from '@lucide/astro/icons/compass';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'About OscarTechs Ireland',
+    url: 'https://oscartechs.com/about/',
+    inLanguage: 'en-IE',
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'OscarTechs Ireland',
+      url: 'https://oscartechs.com/',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'OscarTechs',
+    url: 'https://oscartechs.com/',
+    logo: 'https://oscartechs.com/brand/oscartechs-logo-light.webp',
+    areaServed: {
+      '@type': 'Country',
+      name: 'Ireland',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://oscartechs.com/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'About OscarTechs',
+        item: 'https://oscartechs.com/about/',
+      },
+    ],
+  },
+];
+
+const commitments = [
+  'Single accountable team from discovery to handover',
+  'Full client ownership of code, domains, and analytics',
+  'Staging-first QA, WCAG keyboard access & Core Web Vitals focus',
+  'Consent-aware Irish DPC privacy & human-gated AI workflows',
+];
+
+const principles = [
+  {
+    num: '01',
+    icon: Compass,
+    title: 'Scope Before Code',
+    detail:
+      'Every engagement starts by mapping workflows, integration boundaries, and commercial priorities so teams know what is being built and why before development begins.',
+  },
+  {
+    num: '02',
+    icon: Layers,
+    title: 'One Connected Stack',
+    detail:
+      'Websites, e-commerce checkouts, custom portals, ERP systems, AI workflows, and technical SEO are architected together rather than split across disconnected vendors.',
+  },
+  {
+    num: '03',
+    icon: Cog,
+    title: 'Clean Ownership & Portability',
+    detail:
+      'Projects are delivered with readable codebases, documented configurations, and clear handover so your business retains full control over its digital infrastructure.',
+  },
+  {
+    num: '04',
+    icon: ShieldCheck,
+    title: 'Measured Governance & QA',
+    detail:
+      'Staging-first testing, accessibility checks, and human-in-the-loop approval gates for AI and automation keep production releases predictable.',
+  },
+];
+
+const disciplines = [
+  {
+    num: '01',
+    title: 'Web & E-Commerce',
+    href: '/web-design-ireland/',
+    image: '/images/home/web-ecommerce-showcase.webp',
+    alt: 'Responsive desktop and mobile e-commerce website wireframe showcase',
+    imgTitle: 'OscarTechs Web Design and E-Commerce Engineering',
+    summary:
+      'Mobile-first websites, WordPress builds, and Shopify or WooCommerce stores engineered for Irish VAT, shipping rules, and reliable checkout.',
+    tags: ['Astro', 'WordPress', 'Shopify', 'WooCommerce'],
+  },
+  {
+    num: '02',
+    title: 'AI Transformation & Automation',
+    href: '/ai-transformation-ireland/',
+    image: '/images/home/ai-transformation-workflow.webp',
+    alt: 'AI workflow automation pipeline with human-in-the-loop governance shield',
+    imgTitle: 'OscarTechs AI Transformation and Governance',
+    summary:
+      'Practical AI readiness roadmaps, workflow automation with human approval gates, and retrieval-grounded chatbots with clear data boundaries.',
+    tags: ['AI Readiness', 'RAG Chatbots', 'Human Gates'],
+  },
+  {
+    num: '03',
+    title: 'Custom Software & ERP',
+    href: '/custom-software-development-ireland/',
+    image: '/images/home/software-erp-integration.webp',
+    alt: 'Isometric API bridge connecting custom web portals, databases, and ERP inventory systems',
+    imgTitle: 'OscarTechs Custom Software and ERP Integrations',
+    summary:
+      'Bespoke web portals, Flutter mobile apps, ERPNext and Odoo implementations, and resilient APIs keeping stock and accounts aligned.',
+    tags: ['Custom APIs', 'Flutter', 'ERPNext', 'Odoo'],
+  },
+  {
+    num: '04',
+    title: 'SEO & Digital Growth',
+    href: '/seo-services-ireland/',
+    image: '/images/home/seo-growth-analytics.webp',
+    alt: 'Technical SEO site architecture and organic search growth structure illustration',
+    imgTitle: 'OscarTechs Technical SEO and Digital Growth',
+    summary:
+      'Search-first site architecture, technical SEO fixes shipped directly by engineers, Google Ads management, and GA4 conversion tracking.',
+    tags: ['Technical SEO', 'Schema', 'Google Ads', 'GA4'],
+  },
+];
+
+const deliveryStages = [
+  {
+    step: '01',
+    title: 'Discovery & Technical Fit',
+    detail:
+      'We evaluate whether your goals are best served by configuring proven platforms (WordPress, Shopify, WooCommerce, ERPNext, Odoo) or building bespoke software.',
+  },
+  {
+    step: '02',
+    title: 'Architecture & Milestone Build',
+    detail:
+      'Interfaces, APIs, and data flows are built in reviewable stages with clear documentation and responsive layouts across desktop and mobile.',
+  },
+  {
+    step: '03',
+    title: 'Pre-Launch QA & SEO Checks',
+    detail:
+      'Before any release goes live, we verify Core Web Vitals fundamentals, metadata, canonical structure, keyboard accessibility, and form or checkout paths.',
+  },
+  {
+    step: '04',
+    title: 'Handover & Ongoing Care',
+    detail:
+      'Structured team onboarding, version-controlled deployments, and ongoing technical maintenance to keep your systems secure and up to date.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'How does OscarTechs work with businesses across Ireland?',
+    a: 'OscarTechs partners with SMEs and growing organisations across the Republic of Ireland—including Dublin, Cork, Galway, Limerick, and Waterford—delivering integrated web, software, ERP, AI, and SEO projects through structured milestones.',
+  },
+  {
+    q: 'Why combine web development, software/ERP, AI, and SEO in one partner?',
+    a: 'When separate vendors handle design, backend integrations, and SEO, technical fixes stall and data breaks between systems. Having one engineering-led team eliminates handoff friction and keeps performance, security, and search architecture aligned.',
+  },
+  {
+    q: 'How does OscarTechs decide between bespoke software and off-the-shelf platforms?',
+    a: 'During discovery we compare build-versus-configure trade-offs objectively. Where WordPress, Shopify, WooCommerce, ERPNext, or Odoo already solves core requirements cleanly, we configure and integrate rather than over-engineering custom code.',
+  },
+  {
+    q: 'What standards do you follow for data privacy, accessibility, and AI?',
+    a: 'We build with semantic, keyboard-accessible HTML, staging-first QA, consent-aware analytics, and clear data boundaries with human oversight on AI workflows—referring specialist legal or tax matters to qualified Irish advisers.',
+  },
+];
+---
+
+<BaseLayout
+  title="About OscarTechs | Digital, Software & AI Partner in Ireland"
+  description="Learn how OscarTechs delivers integrated web design, e-commerce, custom software, ERP integrations, AI transformation, and technical SEO across Ireland."
+  canonicalPath="/about/"
+  schema={schema}
+>
+  <!-- SECTION 1: Asymmetric 2-Column Midnight Navy About Hero -->
+  <section class="relative overflow-hidden bg-[#01031F] text-white">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-grid-navy [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_82%)]"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-36 right-10 h-[28rem] w-[28rem] rounded-full bg-[#7040B6]/25 blur-[120px]"
+    ></div>
+
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative grid gap-12 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7">
+        <nav aria-label="Breadcrumb" class="animate-hero-1 text-xs text-[#A8A8B5] mb-5">
+          <ol class="flex items-center gap-2">
+            <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-white font-medium">About OscarTechs</li>
+          </ol>
+        </nav>
+
+        <p class="animate-hero-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+          About OscarTechs &middot; Republic of Ireland
+        </p>
+
+        <h1 class="animate-hero-2 mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] leading-[1.08]">
+          One Accountable Team for Web, Software, AI &amp; Growth in Ireland
+        </h1>
+
+        <p class="animate-hero-3 mt-6 text-base sm:text-lg text-[#A8A8B5] leading-relaxed max-w-2xl">
+          OscarTechs was built around a simple observation: Irish businesses waste time and budget when web design, custom software, ERP integrations, and SEO are split across disconnected contractors.
+        </p>
+
+        <div class="animate-hero-4 mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.5)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request a Proposal</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="#our-ethos"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1033]/95 border border-white/25 px-6 py-3.5 text-sm font-semibold text-white hover:border-white/55 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Our Ethos</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Real-Glass Operating Snapshot Card -->
+      <div class="lg:col-span-5 animate-hero-3">
+        <div class="real-glass rounded-3xl border border-[#30234B] p-6 space-y-5 shadow-2xl">
+          <div class="overflow-hidden rounded-2xl border border-white/10 bg-[#01031F]">
+            <img
+              src="/images/home/hero-digital-architecture.webp"
+              alt="Connected modular digital architecture uniting web, software, ERP, and AI systems"
+              title="OscarTechs Ireland — Integrated Digital Systems Architecture"
+              width="1280"
+              height="714"
+              class="w-full h-48 object-cover"
+            />
+          </div>
+
+          <div class="space-y-3">
+            <p class="text-xs font-mono uppercase tracking-widest text-[#9b6ee6]">
+              Operating Snapshot
+            </p>
+            <ul class="space-y-2.5">
+              {
+                commitments.map((item) => (
+                  <li class="flex items-start gap-2.5 text-sm text-[#D6D6E2]">
+                    <ShieldCheck class="h-4 w-4 shrink-0 text-[#9b6ee6] mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#A8A8B5]">
+            <span>Dublin &middot; Cork &middot; Galway &middot; Limerick &middot; Waterford</span>
+            <a href="/services/" class="font-semibold text-white hover:text-[#9b6ee6] transition-colors shrink-0">
+              Services &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Cloud White (#F5F5F8) Editorial Ethos + 4 Principles + CTA after Section 2 -->
+  <section id="our-ethos" class="py-16 lg:py-24 bg-[#F5F5F8] bg-grid-cloud border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12 items-start">
+        <div class="lg:col-span-5 reveal-card">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#7040B6]">
+            Why We Exist
+          </p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-[2.25rem] leading-[1.15]">
+            Engineering Discipline From First Sketch to Live Production
+          </h2>
+          <p class="mt-4 text-base text-[#01031F]/75 leading-relaxed">
+            When marketing websites, e-commerce stores, internal ERP tools, and search optimisation are built by separate vendors, businesses end up paying twice—once for the build and again to fix broken handoffs.
+          </p>
+          <p class="mt-3 text-base text-[#01031F]/75 leading-relaxed">
+            OscarTechs keeps architecture, interface quality, integrations, and technical SEO in one team so every layer works cleanly together.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid gap-5 sm:grid-cols-2">
+          {
+            principles.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <article
+                  class="reveal-card bento-card rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:border-[#7040B6]/45"
+                  style={`transition-delay: ${idx * 140}ms;`}
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-mono font-semibold text-[#7040B6]">{item.num}</span>
+                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5F5F8] text-[#7040B6]">
+                      <Icon class="h-5 w-5" />
+                    </span>
+                  </div>
+                  <h3 class="mt-4 text-lg font-bold text-[#01031F]">{item.title}</h3>
+                  <p class="mt-2 text-sm text-[#01031F]/75 leading-relaxed">{item.detail}</p>
+                </article>
+              );
+            })
+          }
+        </div>
+      </div>
+
+      <!-- CTA Button after Section 2 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-white px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div>
+          <p class="text-base font-semibold text-[#01031F]">Want to review your current website, ERP, or automation roadmap?</p>
+          <p class="text-sm text-[#01031F]/70 mt-0.5">Share your goals and our team will scope the right technical path.</p>
+        </div>
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Request a Proposal</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Midnight Navy (#01031F) Four Core Disciplines with 4 WebP Visuals -->
+  <section class="bg-[#01031F] text-white py-16 lg:py-24 relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-grid-navy opacity-60"></div>
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="reveal-card flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="reveal-card max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#A8A8B5]">
+            Core Capabilities
+          </p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Four Disciplines Under One Roof
+          </h2>
+        </div>
+        <a
+          href="/services/"
+          class="inline-flex items-center gap-2 rounded-full border border-[#30234B] bg-[#30234B]/40 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:border-[#7040B6] transition-colors shrink-0"
+        >
+          Explore All Services &rarr;
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        {
+          disciplines.map((item, idx) => (
+            <article
+              class="reveal-card real-glass group rounded-2xl border border-[#30234B]/90 p-6 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#7040B6]/70 transition-colors"
+              style={`transition-delay: ${idx * 150}ms;`}
+            >
+              <div>
+                <div class="overflow-hidden rounded-xl border border-white/10 mb-5 bg-[#01031F]">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    title={item.imgTitle}
+                    width="1280"
+                    height="714"
+                    loading="lazy"
+                    class="w-full h-44 object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <span class="text-xs font-mono tracking-widest text-[#9b6ee6]">
+                  {item.num} &middot; DISCIPLINE
+                </span>
+                <h3 class="mt-2 text-xl sm:text-2xl font-bold text-white">{item.title}</h3>
+                <p class="mt-2.5 text-sm text-[#D6D6E2] leading-relaxed">{item.summary}</p>
+              </div>
+
+              <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-1.5">
+                  {item.tags.map((tag) => (
+                    <span class="rounded-md border border-[#7040B6]/35 bg-[#30234B]/50 px-2.5 py-1 text-[11px] font-medium text-white">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <a href={item.href} class="text-xs font-semibold text-white hover:text-[#9b6ee6] transition-colors shrink-0">
+                  Learn more &rarr;
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Pure White (#FFFFFF) 4-Stage Governance & Ireland Coverage + CTA after Section 4 -->
+  <section class="py-16 lg:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#7040B6]">
+          Delivery Governance
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          How Every Project Moves From Discovery to Handover
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          deliveryStages.map((item, idx) => (
+            <div
+              class="reveal-card bento-card rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 hover:border-[#7040B6]/50"
+              style={`transition-delay: ${idx * 140}ms;`}
+            >
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#7040B6] text-sm font-bold text-white">
+                  {item.step}
+                </span>
+                <span class="h-px flex-1 ml-4 bg-gradient-to-r from-[#7040B6]/60 to-transparent" />
+              </div>
+              <h3 class="mt-5 text-lg font-semibold text-[#01031F]">{item.title}</h3>
+              <p class="mt-2.5 text-sm text-[#01031F]/75 leading-relaxed">{item.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Compact Ireland Coverage + CTA after Section 4 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#7040B6]">
+            Ireland-Wide Delivery
+          </p>
+          <p class="text-base font-semibold text-[#01031F]">
+            Serving businesses across Dublin, Cork, Galway, Limerick, and Waterford
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="/digital-services-dublin/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Dublin</a>
+            <a href="/digital-services-cork/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Cork</a>
+            <a href="/digital-services-galway/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Galway</a>
+            <a href="/digital-services-limerick/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Limerick</a>
+            <a href="/digital-services-waterford/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Waterford</a>
+          </div>
+        </div>
+
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(112,64,182,0.35)] hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Start a Discovery Call</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Cloud White (#F5F5F8) Editorial Split FAQ -->
+  <section class="py-16 lg:py-20 bg-[#F5F5F8] text-[#01031F]">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="reveal-card lg:col-span-4">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#7040B6]">
+          Common Questions
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F]">
+          Frequently Asked Questions
+        </h2>
+        <p class="mt-3 text-sm text-[#01031F]/70 leading-relaxed">
+          Clear answers on how OscarTechs scopes, builds, and hands over projects across Ireland.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 space-y-3">
+        {
+          faqs.map((faq, idx) => (
+            <details
+              class="reveal-card group rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:shadow-md hover:border-[#7040B6]/40"
+              style={`transition-delay: ${idx * 120}ms;`}
+            >
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#01031F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6] rounded">
+                <span>{faq.q}</span>
+                <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F5F5F8] text-[#7040B6] text-lg leading-none group-open:rotate-45 transition-transform">
+                  +
+                </span>
+              </summary>
+              <p class="mt-4 text-sm text-[#01031F]/75 leading-relaxed">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Final Midnight Navy CTA -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card relative overflow-hidden rounded-3xl bg-[#01031F] px-8 py-12 sm:px-12 sm:py-16 text-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#7040B6]/35 blur-3xl"></div>
+        <div class="max-w-2xl relative">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+            Ready to Work With OscarTechs?
+          </h2>
+          <p class="mt-3 text-[#A8A8B5]">
+            Tell us about your website, custom software, ERP, or AI goals and start a practical project discussion.
+          </p>
+        </div>
+        <div class="shrink-0 relative">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-4 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.45)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request a Proposal</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    @keyframes about-fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-hero-1 { animation: about-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+    .animate-hero-2 { animation: about-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both; }
+    .animate-hero-3 { animation: about-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.48s both; }
+    .animate-hero-4 { animation: about-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both; }
+
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(26px);
+      transition:
+        opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-hero-1,
+      .animate-hero-2,
+      .animate-hero-3,
+      .animate-hero-4 {
+        animation: none !important;
+      }
+      .reveal-card {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      const revealEls = Array.from(document.querySelectorAll('.reveal-card'));
+      if (revealEls.length > 0) {
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
+          );
+
+          revealEls.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.92) {
+              el.classList.add('is-visible');
+            } else {
+              io.observe(el);
+            }
+          });
+        } else {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
+      }
+
+      const bentoCards = document.querySelectorAll('.bento-card');
+      bentoCards.forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,899 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Layers from '@lucide/astro/icons/layers';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import Compass from '@lucide/astro/icons/compass';
+import Cpu from '@lucide/astro/icons/cpu';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+
+const siteUrl = 'https://oscartechs.com';
+
+const categories = [
+  { id: 'all', label: 'All Blueprints' },
+  { id: 'web-ecommerce', label: 'Web & E-Commerce' },
+  { id: 'software-erp', label: 'Software & ERP' },
+  { id: 'ai-automation', label: 'AI & Automation' },
+  { id: 'seo-growth', label: 'SEO & Growth' },
+];
+
+const blueprints = [
+  {
+    id: 'blueprint-web',
+    category: 'web-ecommerce',
+    categoryLabel: 'Web & E-Commerce',
+    badge: 'REFERENCE BLUEPRINT 01',
+    title: 'High-Speed Corporate Web & E-Commerce Storefront Architecture',
+    image: '/images/portfolio/blueprint-web-ecommerce.webp',
+    alt: 'Responsive corporate website and e-commerce storefront UI architecture showcase',
+    imgTitle: 'OscarTechs Reference Blueprint — Web & E-Commerce Storefront',
+    challenge:
+      'Replace slow, plugin-heavy websites and fragmented checkout flows with a fast, accessible storefront built for Irish and EU buyers.',
+    architecture:
+      'Modular component design system, structured product taxonomy, server-rendered landing pages, and clean checkout integration.',
+    stack: ['Astro / WordPress', 'Shopify / WooCommerce', 'WebP Media Pipeline', 'Structured Schema'],
+    qaFocus: 'Mobile responsiveness, clean semantic HTML, Core Web Vitals readiness, and zero-bloat asset delivery.',
+    links: [
+      { label: 'Web Design Ireland', href: '/web-design-ireland/' },
+      { label: 'E-Commerce Development', href: '/ecommerce-development-ireland/' },
+    ],
+  },
+  {
+    id: 'blueprint-erp',
+    category: 'software-erp',
+    categoryLabel: 'Software & ERP',
+    badge: 'REFERENCE BLUEPRINT 02',
+    title: 'Unified Custom Portal & ERPNext / Odoo Operations Sync',
+    image: '/images/portfolio/blueprint-erp-software.webp',
+    alt: 'Enterprise ERP and custom software integration architecture dashboard',
+    imgTitle: 'OscarTechs Reference Blueprint — Custom Software & ERP Sync',
+    challenge:
+      'Eliminate manual CSV imports and disconnected spreadsheets between customer portals, stock levels, invoicing, and fulfilment.',
+    architecture:
+      'Idempotent REST/webhook integration layer connecting web orders and custom client portals directly with ERPNext or Odoo modules.',
+    stack: ['ERPNext / Odoo', 'Custom Web Portal', 'REST & Webhook APIs', 'Role-Based Access'],
+    qaFocus: 'Data validation gates, retry-safe sync queues, audit logging, and clean client repository handover.',
+    links: [
+      { label: 'Custom Software', href: '/custom-software-development-ireland/' },
+      { label: 'ERP Integrations', href: '/erp-integrations-ireland/' },
+    ],
+  },
+  {
+    id: 'blueprint-ai',
+    category: 'ai-automation',
+    categoryLabel: 'AI & Automation',
+    badge: 'REFERENCE BLUEPRINT 03',
+    title: 'Human-in-the-Loop Document Intake & AI Workflow Triage',
+    image: '/images/portfolio/blueprint-ai-automation.webp',
+    alt: 'AI workflow automation pipeline connecting intake, triage, and human review cards',
+    imgTitle: 'OscarTechs Reference Blueprint — AI Workflow Automation',
+    challenge:
+      'Reduce repetitive manual triage of inbound enquiries, support tickets, and operational documents without risking unchecked AI outputs.',
+    architecture:
+      'Structured intake pipeline with knowledge-grounded classification, CRM/helpdesk routing, and mandatory human approval before external actions.',
+    stack: ['Workflow Orchestration', 'Knowledge Retrieval', 'Helpdesk Routing', 'Human Review Gate'],
+    qaFocus: 'Deterministic fallbacks, explicit escalation paths, and clear audit trails on every automated step.',
+    links: [
+      { label: 'AI Automation', href: '/ai-automation-ireland/' },
+      { label: 'AI Chatbot Development', href: '/ai-chatbot-development-ireland/' },
+    ],
+  },
+  {
+    id: 'blueprint-seo',
+    category: 'seo-growth',
+    categoryLabel: 'SEO & Growth',
+    badge: 'REFERENCE BLUEPRINT 04',
+    title: 'Technical Search Architecture & Multi-City Irish SEO Framework',
+    image: '/images/portfolio/blueprint-seo-growth.webp',
+    alt: 'Technical SEO performance curves, Core Web Vitals gauges, and structured data graph',
+    imgTitle: 'OscarTechs Reference Blueprint — Technical SEO & Growth',
+    challenge:
+      'Fix crawl waste, duplicate city pages, and weak internal linking so service pages rank cleanly across Ireland.',
+    architecture:
+      'Flat URL hierarchy, canonical governance, JSON-LD entity mapping, and intent-matched landing templates across national and regional routes.',
+    stack: ['Technical SEO Audit', 'JSON-LD Schema', 'Internal Link Graph', 'Conversion Tracking'],
+    qaFocus: 'Zero broken links, clean indexability, unique regional value per route, and measurable enquiry tracking.',
+    links: [
+      { label: 'SEO Services Ireland', href: '/seo-services-ireland/' },
+      { label: 'Digital Marketing', href: '/digital-marketing-ireland/' },
+    ],
+  },
+];
+
+const engineeringStandards = [
+  {
+    num: '01',
+    title: 'Full Code & Data Ownership',
+    detail: 'Repositories, hosting environments, domains, and ERP data stay under your organisation’s direct control.',
+    icon: ShieldCheck,
+  },
+  {
+    num: '02',
+    title: 'Architecture Before Aesthetics',
+    detail: 'Every build starts with data flows, URL structure, and integration contracts before visual polish.',
+    icon: Layers,
+  },
+  {
+    num: '03',
+    title: 'Verified Integrations & Fallbacks',
+    detail: 'APIs, webhooks, and AI workflows are engineered with explicit error handling and human oversight.',
+    icon: Cpu,
+  },
+  {
+    num: '04',
+    title: 'Staged QA & Clean Handover',
+    detail: 'Cross-device testing, accessibility checks, and clear operational documentation precede every launch.',
+    icon: Compass,
+  },
+];
+
+const industryPathways = [
+  {
+    title: 'Construction & Contracting',
+    summary: 'Project portals, tender workflows, and regional service visibility.',
+    href: '/construction-digital-solutions-ireland/',
+  },
+  {
+    title: 'Retail & E-Commerce',
+    summary: 'Shopify/WooCommerce storefronts synced with live stock and POS.',
+    href: '/retail-ecommerce-solutions-ireland/',
+  },
+  {
+    title: 'Education & Training',
+    summary: 'Course directories, enrolment portals, and automated student intake.',
+    href: '/education-technology-solutions-ireland/',
+  },
+  {
+    title: 'Manufacturing & ERP',
+    summary: 'ERPNext and Odoo production, inventory, and supplier workflows.',
+    href: '/manufacturing-erp-solutions-ireland/',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Why are these presented as Reference Architectures & Solution Blueprints?',
+    a: 'We never publish unpermissioned client work or fabricated case-study numbers. These blueprints show the exact technical patterns, stacks, and QA standards our team uses across Irish builds.',
+  },
+  {
+    q: 'Can we walk through live architecture demos during a discovery call?',
+    a: 'Yes. During a scoped discovery call we can demonstrate relevant storefront, ERP integration, and workflow automation patterns tailored to your sector.',
+  },
+  {
+    q: 'How do you adapt a blueprint to our existing systems?',
+    a: 'We start by auditing your current website, CMS, ERP, or CRM setup, then map which components can be retained, migrated, or replaced cleanly.',
+  },
+  {
+    q: 'Do you support projects across all of Ireland?',
+    a: 'Yes. We work with organisations across Dublin, Cork, Galway, Limerick, Waterford, and nationwide.',
+  },
+];
+
+const portfolioSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${siteUrl}/portfolio/#webpage`,
+  url: `${siteUrl}/portfolio/`,
+  name: 'Portfolio & Reference Architectures | OscarTechs Ireland',
+  description:
+    'Explore OscarTechs reference architectures and solution blueprints across web, e-commerce, custom software, ERP, AI automation, and technical SEO in Ireland.',
+  isPartOf: { '@id': `${siteUrl}/#website` },
+  about: { '@id': `${siteUrl}/#organization` },
+  inLanguage: 'en-IE',
+};
+---
+
+<BaseLayout
+  title="Portfolio & Reference Architectures | OscarTechs Ireland"
+  description="Explore OscarTechs reference architectures and technical blueprints for web design, e-commerce, custom software, ERPNext, Odoo, AI automation, and SEO in Ireland."
+  canonicalUrl={`${siteUrl}/portfolio/`}
+  jsonLd={portfolioSchema}
+>
+  <!-- SECTION 1: Midnight Navy (#01031F) Portfolio & Blueprints Hero -->
+  <section class="relative overflow-hidden bg-[#01031F] text-white border-b border-[#30234B]/70">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-grid-navy opacity-75"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-36 right-8 h-[28rem] w-[28rem] rounded-full bg-[#7040B6]/25 blur-[120px]"
+    ></div>
+
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative grid gap-12 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7">
+        <nav aria-label="Breadcrumb" class="animate-hero-1 text-xs text-[#A8A8B5] mb-5">
+          <ol class="flex items-center gap-2">
+            <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-white font-medium">Portfolio</li>
+          </ol>
+        </nav>
+
+        <p class="animate-hero-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+          Portfolio &amp; Solution Blueprints &middot; Republic of Ireland
+        </p>
+
+        <h1 class="animate-hero-2 mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] leading-[1.08]">
+          Reference Architectures &amp; Technical Blueprints
+        </h1>
+
+        <p class="animate-hero-3 mt-6 text-base sm:text-lg text-[#A8A8B5] leading-relaxed max-w-2xl">
+          Inspect how OscarTechs structures websites, e-commerce storefronts, custom ERP integrations, AI workflows, and technical SEO—showing the exact engineering role, stack, and QA behind every build.
+        </p>
+
+        <div class="animate-hero-4 mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.5)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request a Proposal</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="#blueprints"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1033]/95 border border-white/25 px-6 py-3.5 text-sm font-semibold text-white hover:border-white/55 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Explore Blueprints</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 animate-hero-3">
+        <div class="real-glass bento-card rounded-[28px] border border-[#30234B] p-6 sm:p-7 space-y-5 shadow-[0_24px_70px_rgba(0,0,0,0.5)]">
+          <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#01031F]">
+            <img
+              src="/images/portfolio/portfolio-hero-systems.webp"
+              alt="OscarTechs modular digital product interfaces and connected system blueprints"
+              title="OscarTechs Ireland — Reference Architectures & Solution Blueprints"
+              width="1344"
+              height="756"
+              class="w-full h-52 object-cover"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#01031F]/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-white/90">
+              <span class="rounded-md bg-[#01031F]/80 backdrop-blur-sm border border-white/10 px-2.5 py-1">4 CORE DISCIPLINES</span>
+              <span class="rounded-md bg-[#7040B6]/80 backdrop-blur-sm border border-[#9b6ee6]/40 px-2.5 py-1">IRELAND-WIDE</span>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <p class="text-xs font-mono uppercase tracking-widest text-[#9b6ee6]">
+              What Each Blueprint Covers
+            </p>
+            <ul class="space-y-2.5 text-sm text-[#D6D6E2]">
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Clear business problem &amp; system boundary</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Exact technical stack &amp; integration role</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Staged QA checks &amp; handover safeguards</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Cloud White (#F5F5F8) Filterable Reference Blueprints + CTA after Section 2 -->
+  <section id="blueprints" class="py-16 lg:py-24 bg-[#F5F5F8] bg-grid-cloud border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+            Solution Blueprints
+          </p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+            How OscarTechs Builds Across Four Core Disciplines
+          </h2>
+          <p class="mt-3 text-base text-[#01031F]/75 leading-relaxed">
+            Filter by discipline to inspect the architecture, technology stack, and verification checks behind our builds.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter blueprints by category">
+          {
+            categories.map((cat, idx) => (
+              <button
+                type="button"
+                data-blueprint-filter={cat.id}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class={
+                  idx === 0
+                    ? 'blueprint-filter-btn rounded-full border border-[#7040B6] bg-[#7040B6] px-4 py-2 text-xs font-semibold text-white transition-all cursor-pointer aria-[pressed=false]:hover:border-[#7040B6] aria-[pressed=false]:hover:text-[#7040B6]'
+                    : 'blueprint-filter-btn rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-[#01031F] aria-[pressed=false]:hover:border-[#7040B6] aria-[pressed=false]:hover:text-[#7040B6] transition-all cursor-pointer'
+                }
+              >
+                {cat.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          blueprints.map((bp, idx) => (
+            <article
+              id={bp.id}
+              data-blueprint-category={bp.category}
+              class="reveal-card flex flex-col items-center"
+              style={`transition-delay: ${idx * 120}ms;`}
+            >
+              <button
+                type="button"
+                data-open-dossier={bp.id}
+                aria-label={`Open File 0${idx + 1}: ${bp.title}`}
+                class="folder-file-trigger group relative block w-full max-w-[260px] cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6] rounded-2xl"
+                style="perspective: 1100px;"
+              >
+                <div class="folder-tilt relative h-[336px] w-full transition-transform duration-300 ease-out" style="transform-style: preserve-3d;">
+                  <div
+                    aria-hidden="true"
+                    class="absolute inset-x-3 -top-2 bottom-2 rounded-xl bg-slate-200/90 shadow-sm transition-transform duration-500 ease-out group-hover:-translate-y-1.5"
+                    style="transform: rotate(-1.8deg);"
+                  ></div>
+                  <div
+                    aria-hidden="true"
+                    class="absolute inset-x-2 -top-1 bottom-1 rounded-xl bg-white shadow-sm border border-slate-200 transition-transform duration-500 ease-out group-hover:-translate-y-2.5"
+                    style="transform: rotate(1.2deg);"
+                  ></div>
+
+                  <div class="absolute inset-x-3.5 top-2 bottom-3 rounded-xl overflow-hidden border border-slate-200 bg-white shadow-md transition-transform duration-500 ease-out group-hover:-translate-y-4" style="transform: rotate(-0.6deg);">
+                    <img
+                      src={bp.image}
+                      alt={bp.alt}
+                      title={bp.imgTitle}
+                      width="1344"
+                      height="756"
+                      loading="lazy"
+                      class="w-full h-32 object-cover"
+                    />
+                  </div>
+
+                  <div
+                    class="relative h-full w-full rounded-2xl border border-white/25 p-5 flex flex-col justify-between overflow-hidden shadow-[0_20px_45px_rgba(1,3,31,0.28)]"
+                    style="
+                      background: linear-gradient(145deg, rgba(112, 64, 182, 0.72) 0%, rgba(48, 35, 75, 0.86) 55%, rgba(1, 3, 31, 0.94) 100%);
+                      backdrop-filter: blur(12px);
+                      -webkit-backdrop-filter: blur(12px);
+                    "
+                  >
+                    <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-3.5 border-r border-white/15 bg-gradient-to-r from-white/15 to-transparent"></div>
+                    <div
+                      aria-hidden="true"
+                      class="folder-sheen pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                      style="background: radial-gradient(220px circle at var(--sheen-x, 50%) var(--sheen-y, 35%), rgba(255,255,255,0.28), transparent 68%);"
+                    ></div>
+
+                    <div aria-hidden="true" class="pointer-events-none absolute top-2.5 left-5 h-8 w-3 rounded-full border-2 border-white/65">
+                      <div class="mx-auto mt-1 h-4 w-1 rounded-full border border-white/50"></div>
+                    </div>
+
+                    <div class="relative pt-9 pl-1.5 space-y-2">
+                      <p class="font-mono text-[11px] font-semibold tracking-[0.2em] text-white/95">
+                        FILE 0{idx + 1}
+                      </p>
+                      <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D8C6F7]">
+                        {bp.categoryLabel}
+                      </p>
+                      <h3 class="text-sm font-bold leading-snug text-white pt-1">
+                        {bp.title}
+                      </h3>
+                    </div>
+
+                    <div class="relative pl-1.5 flex items-end justify-between gap-2">
+                      <span class="font-mono text-[9px] uppercase tracking-[0.16em] text-white/65">
+                        HANDLE WITH CARE
+                      </span>
+                      <span class="font-['Sora'] text-xs font-extrabold tracking-tight text-white/90">
+                        Folio
+                      </span>
+                    </div>
+                  </div>
+
+                  <div aria-hidden="true" class="pointer-events-none absolute right-[-10px] top-[42%] z-20 flex items-center transition-transform duration-300 group-hover:translate-x-1">
+                    <div class="h-4 w-3.5 rounded-l-full border-2 border-r-0 border-white/75"></div>
+                    <div class="h-6 w-3.5 rounded-r-md bg-[#0B1033] border border-white/30 shadow-md"></div>
+                  </div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                data-open-dossier={bp.id}
+                class="mt-4 inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors cursor-pointer"
+              >
+                <span class="h-1.5 w-1.5 rounded-full bg-[#7040B6]"></span>
+                <span>Open File</span>
+              </button>
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- Interactive Project Dossier Modal (opens when clicking any File) -->
+      <div
+        id="project-dossier-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dossier-modal-title"
+        class="hidden fixed inset-0 z-50 items-center justify-center bg-[#01031F]/80 backdrop-blur-md p-4 sm:p-6 overflow-y-auto"
+      >
+        <div class="relative w-full max-w-4xl rounded-[28px] border border-[#30234B] bg-white p-6 sm:p-8 lg:p-10 shadow-[0_30px_90px_rgba(0,0,0,0.55)] my-auto">
+          <div class="flex items-start justify-between gap-4 pb-5 border-b border-slate-200">
+            <div>
+              <p id="dossier-modal-badge" class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]"></p>
+              <h3 id="dossier-modal-title" class="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-[#01031F]"></h3>
+            </div>
+            <button
+              id="dossier-modal-close"
+              type="button"
+              aria-label="Close project file"
+              class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-[#F5F5F8] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors cursor-pointer shrink-0"
+            >
+              <span>Close File</span>
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+
+          <div class="mt-6 grid gap-7 lg:grid-cols-12 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="overflow-hidden rounded-2xl border border-slate-200 bg-[#01031F]">
+                <img
+                  id="dossier-modal-img"
+                  src="/images/portfolio/portfolio-hero-systems.webp"
+                  alt="Project blueprint preview"
+                  title="OscarTechs Reference Architecture Preview"
+                  width="1344"
+                  height="756"
+                  class="w-full h-52 object-cover"
+                />
+              </div>
+              <div id="dossier-modal-stack" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-4">
+              <div class="rounded-2xl border border-slate-200 bg-[#F5F5F8] p-4">
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#7040B6]">Challenge</p>
+                <p id="dossier-modal-challenge" class="mt-1.5 text-sm text-[#01031F]/80 leading-relaxed"></p>
+              </div>
+              <div class="rounded-2xl border border-slate-200 bg-[#F5F5F8] p-4">
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#7040B6]">Architecture &amp; Role</p>
+                <p id="dossier-modal-arch" class="mt-1.5 text-sm text-[#01031F]/80 leading-relaxed"></p>
+              </div>
+              <div class="rounded-2xl border border-[#7040B6]/20 bg-[#7040B6]/[0.05] p-4">
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#7040B6]">QA &amp; Verification Focus</p>
+                <p id="dossier-modal-qa" class="mt-1.5 text-sm text-[#01031F]/80 leading-relaxed"></p>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+                <div id="dossier-modal-links" class="flex flex-wrap items-center gap-4"></div>
+                <a
+                  href="/contact/"
+                  class="inline-flex items-center gap-2 rounded-full bg-[#7040B6] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#5c329c] transition-colors"
+                >
+                  <span>Request Similar Scope</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script id="oscar-blueprint-data" type="application/json" set:html={JSON.stringify(blueprints)}></script>
+
+      <!-- CTA Button after Section 2 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-white px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div>
+          <p class="text-base font-semibold text-[#01031F]">Want to walk through a blueprint tailored to your stack?</p>
+          <p class="text-sm text-[#01031F]/70 mt-0.5">Share your goals and we will map the right architecture and scope.</p>
+        </div>
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Request a Proposal</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Midnight Navy (#01031F) Engineering & QA Standards -->
+  <section class="bg-[#01031F] text-white py-16 lg:py-24 relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-grid-navy opacity-60"></div>
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="reveal-card flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+            Delivery Standards
+          </p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            What Every OscarTechs Build Guarantees
+          </h2>
+        </div>
+        <a
+          href="/services/"
+          class="inline-flex items-center gap-2 rounded-full border border-[#30234B] bg-[#30234B]/40 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:border-[#7040B6] transition-colors shrink-0"
+        >
+          Explore Services &rarr;
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-12">
+        {
+          engineeringStandards.map((item, idx) => {
+            const Icon = item.icon;
+            const spanClass = idx === 0 || idx === 3 ? 'md:col-span-7' : 'md:col-span-5';
+            return (
+              <article
+                class={`reveal-card real-glass bento-card relative rounded-[24px] border border-[#30234B]/90 p-7 sm:p-8 flex flex-col justify-between gap-5 hover:border-[#7040B6]/80 ${spanClass}`}
+                style={`transition-delay: ${idx * 120}ms;`}
+              >
+                <span aria-hidden="true" class="pointer-events-none select-none absolute right-6 top-4 font-['Sora'] text-5xl font-extrabold tracking-tight text-white/[0.04]">
+                  {item.num}
+                </span>
+                <div class="relative">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#30234B]/80 border border-[#7040B6]/40 text-[#9b6ee6]">
+                      <Icon class="h-5 w-5" />
+                    </span>
+                    <span class="text-xs font-mono font-semibold tracking-widest text-[#9b6ee6]">
+                      STANDARD {item.num}
+                    </span>
+                  </div>
+                  <h3 class="mt-5 text-xl font-bold text-white">{item.title}</h3>
+                  <p class="mt-2.5 text-sm sm:text-base text-[#D6D6E2] leading-relaxed">{item.detail}</p>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Pure White (#FFFFFF) Industry Pathways & Ireland Coverage + CTA after Section 4 -->
+  <section class="py-16 lg:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Sector Solutions
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          Blueprints Applied Across Irish Industries
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          industryPathways.map((sector, idx) => (
+            <a
+              href={sector.href}
+              class="reveal-card bento-card group rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 flex flex-col justify-between gap-4 hover:border-[#7040B6]/60 hover:bg-white"
+              style={`transition-delay: ${idx * 120}ms;`}
+            >
+              <div>
+                <h3 class="text-lg font-semibold text-[#01031F] group-hover:text-[#7040B6] transition-colors">
+                  {sector.title}
+                </h3>
+                <p class="mt-2 text-sm text-[#01031F]/75 leading-relaxed">{sector.summary}</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7040B6]">
+                <span>View sector page</span>
+                <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+              </span>
+            </a>
+          ))
+        }
+      </div>
+
+      <!-- Compact Ireland Coverage + CTA after Section 4 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+            Ireland-Wide Delivery
+          </p>
+          <p class="text-base font-semibold text-[#01031F]">
+            Serving businesses across Dublin, Cork, Galway, Limerick, and Waterford
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="/digital-services-dublin/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Dublin</a>
+            <a href="/digital-services-cork/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Cork</a>
+            <a href="/digital-services-galway/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Galway</a>
+            <a href="/digital-services-limerick/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Limerick</a>
+            <a href="/digital-services-waterford/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Waterford</a>
+          </div>
+        </div>
+
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(112,64,182,0.35)] hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Start a Discovery Call</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Cloud White (#F5F5F8) Portfolio FAQ -->
+  <section class="py-16 lg:py-20 bg-[#F5F5F8] text-[#01031F]">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="reveal-card lg:col-span-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Common Questions
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F]">
+          Portfolio &amp; Blueprints FAQ
+        </h2>
+        <p class="mt-3 text-sm text-[#01031F]/70 leading-relaxed">
+          How our reference architectures translate into scoped production builds.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 space-y-3">
+        {
+          faqs.map((faq, idx) => (
+            <details
+              class="reveal-card group rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:shadow-md hover:border-[#7040B6]/40"
+              style={`transition-delay: ${idx * 110}ms;`}
+            >
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#01031F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6] rounded">
+                <span>{faq.q}</span>
+                <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F5F5F8] text-[#7040B6] text-lg leading-none group-open:rotate-45 transition-transform">
+                  +
+                </span>
+              </summary>
+              <p class="mt-4 text-sm text-[#01031F]/75 leading-relaxed">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Final Midnight Navy CTA -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card relative overflow-hidden rounded-3xl bg-[#01031F] px-8 py-12 sm:px-12 sm:py-16 text-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#7040B6]/35 blur-3xl"></div>
+        <div class="max-w-2xl relative">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+            Want a Custom Architecture Scope for Your Business?
+          </h2>
+          <p class="mt-3 text-[#A8A8B5]">
+            Tell us about your current website, software, ERP, or AI goals and request a practical build plan.
+          </p>
+        </div>
+        <div class="shrink-0 relative">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-4 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.45)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request a Proposal</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    @keyframes portfolio-fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-hero-1 { animation: portfolio-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+    .animate-hero-2 { animation: portfolio-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both; }
+    .animate-hero-3 { animation: portfolio-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.48s both; }
+    .animate-hero-4 { animation: portfolio-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both; }
+
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(26px);
+      transition:
+        opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.28s ease,
+        box-shadow 0.28s ease,
+        background-color 0.28s ease;
+    }
+
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-hero-1,
+      .animate-hero-2,
+      .animate-hero-3,
+      .animate-hero-4 {
+        animation: none !important;
+      }
+      .reveal-card {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      // Blueprint category filter interaction
+      const filterBtns = Array.from(document.querySelectorAll('.blueprint-filter-btn'));
+      const blueprintCards = Array.from(document.querySelectorAll('[data-blueprint-category]'));
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-blueprint-filter') || 'all';
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-[#7040B6]', active);
+            b.classList.toggle('border-[#7040B6]', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('bg-white', !active);
+            b.classList.toggle('border-slate-300', !active);
+            b.classList.toggle('text-[#01031F]', !active);
+          });
+
+          blueprintCards.forEach((card) => {
+            const cat = card.getAttribute('data-blueprint-category');
+            const show = target === 'all' || target === cat;
+            card.classList.toggle('hidden', !show);
+            if (show) {
+              card.classList.remove('is-visible');
+              requestAnimationFrame(() => card.classList.add('is-visible'));
+            }
+          });
+        });
+      });
+
+      // Scroll-triggered entrance reveals
+      const revealEls = Array.from(document.querySelectorAll('.reveal-card'));
+      if (revealEls.length > 0) {
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
+          );
+
+          revealEls.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.92) {
+              el.classList.add('is-visible');
+            } else {
+              io.observe(el);
+            }
+          });
+        } else {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
+      }
+
+      // Frosted folder 3D tilt, sheen, and dossier modal
+      const dataEl = document.getElementById('oscar-blueprint-data');
+      const blueprintsData = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+      const modal = document.getElementById('project-dossier-modal');
+      const closeBtn = document.getElementById('dossier-modal-close');
+      const modalBadge = document.getElementById('dossier-modal-badge');
+      const modalTitle = document.getElementById('dossier-modal-title');
+      const modalImg = document.getElementById('dossier-modal-img');
+      const modalStack = document.getElementById('dossier-modal-stack');
+      const modalChallenge = document.getElementById('dossier-modal-challenge');
+      const modalArch = document.getElementById('dossier-modal-arch');
+      const modalQa = document.getElementById('dossier-modal-qa');
+      const modalLinks = document.getElementById('dossier-modal-links');
+
+      const openDossier = (id) => {
+        const bp = blueprintsData.find((b) => b.id === id);
+        if (!bp || !modal) return;
+        if (modalBadge) modalBadge.textContent = `${bp.badge} · ${bp.categoryLabel}`;
+        if (modalTitle) modalTitle.textContent = bp.title;
+        if (modalImg) {
+          modalImg.setAttribute('src', bp.image);
+          modalImg.setAttribute('alt', bp.alt);
+          modalImg.setAttribute('title', bp.imgTitle);
+        }
+        if (modalChallenge) modalChallenge.textContent = bp.challenge;
+        if (modalArch) modalArch.textContent = bp.architecture;
+        if (modalQa) modalQa.textContent = bp.qaFocus;
+        if (modalStack) {
+          modalStack.innerHTML = bp.stack
+            .map((t) => `<span class="rounded-lg border border-slate-200 bg-[#F5F5F8] px-3 py-1 text-[11px] font-semibold text-[#01031F]">${t}</span>`)
+            .join('');
+        }
+        if (modalLinks) {
+          modalLinks.innerHTML = bp.links
+            .map((l) => `<a href="${l.href}" class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#7040B6] hover:text-[#5c329c] transition-colors">${l.label} &rarr;</a>`)
+            .join('');
+        }
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeDossier = () => {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      };
+
+      document.querySelectorAll('[data-open-dossier]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-open-dossier');
+          if (id) openDossier(id);
+        });
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeDossier);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeDossier();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+          closeDossier();
+        }
+      });
+
+      document.querySelectorAll('.folder-file-trigger').forEach((trigger) => {
+        const tilt = trigger.querySelector('.folder-tilt');
+        const sheen = trigger.querySelector('.folder-sheen');
+        if (!tilt) return;
+        trigger.addEventListener('pointermove', (e) => {
+          const rect = trigger.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          const rx = (0.5 - py) * 12;
+          const ry = (px - 0.5) * 14;
+          tilt.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+          if (sheen) {
+            sheen.style.setProperty('--sheen-x', `${(px * 100).toFixed(1)}%`);
+            sheen.style.setProperty('--sheen-y', `${(py * 100).toFixed(1)}%`);
+          }
+        });
+        trigger.addEventListener('pointerleave', () => {
+          tilt.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      });
+
+      // Bento card pointer spotlight
+      const bentoCards = document.querySelectorAll('.bento-card');
+      bentoCards.forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

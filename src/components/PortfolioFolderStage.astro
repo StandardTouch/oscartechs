@@ -1,0 +1,325 @@
+---
+export interface FolderSheet {
+  id: string;
+  image: string;
+  alt: string;
+  imgTitle: string;
+  code: string;
+  title: string;
+  detail: string;
+  href: string;
+}
+
+interface Props {
+  sheets: FolderSheet[];
+}
+
+const { sheets } = Astro.props;
+---
+
+<div
+  id="oscar-folder-stage"
+  class="relative w-full overflow-hidden rounded-[28px] border border-[#30234B] bg-[#01031F] px-4 py-10 sm:px-8 sm:py-14 select-none shadow-[0_24px_80px_rgba(0,0,0,0.6)]"
+  data-open="false"
+>
+  <!-- Subtle radial table spotlight matching OscarTechs Midnight Navy + Royal Purple -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0"
+    style="background: radial-gradient(62% 58% at 50% 48%, rgba(112, 64, 182, 0.24) 0%, rgba(48, 35, 75, 0.18) 42%, rgba(1, 3, 31, 0) 76%);"
+  ></div>
+
+  <!-- Stage container -->
+  <div class="relative mx-auto flex flex-col items-center justify-center min-h-[420px] sm:min-h-[470px]">
+    <!-- CLOSED / OPENING FOLDER ASSEMBLY -->
+    <div
+      id="oscar-folder-wrap"
+      class="relative z-20 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+      style="perspective: 1200px;"
+    >
+      <button
+        id="oscar-folder-trigger"
+        type="button"
+        aria-expanded="false"
+        aria-controls="oscar-folder-spread"
+        class="group relative block cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9b6ee6] rounded-2xl"
+      >
+        <!-- 3D tilted folder body -->
+        <div
+          id="oscar-folder-tilt"
+          class="relative w-[250px] h-[330px] sm:w-[276px] sm:h-[364px] transition-transform duration-300 ease-out"
+          style="transform-style: preserve-3d;"
+        >
+          <!-- Back paper stack peeking out -->
+          <div
+            aria-hidden="true"
+            class="absolute inset-x-3 -top-2 bottom-2 rounded-xl bg-white/90 shadow-md transition-transform duration-500 ease-out group-hover:-translate-y-1.5"
+            style="transform: rotate(-1.6deg);"
+          ></div>
+          <div
+            aria-hidden="true"
+            class="absolute inset-x-2 -top-1 bottom-1 rounded-xl bg-[#F5F5F8]/95 shadow-md transition-transform duration-500 ease-out group-hover:-translate-y-2.5"
+            style="transform: rotate(1.1deg);"
+          ></div>
+
+          <!-- Inner preview sheet peeking on hover -->
+          <div
+            aria-hidden="true"
+            class="folder-inner-peek absolute inset-x-4 top-2 bottom-3 rounded-xl overflow-hidden border border-slate-200 bg-white shadow-lg transition-transform duration-500 ease-out group-hover:-translate-y-4"
+            style="transform: rotate(-0.6deg);"
+          >
+            <img
+              src="/images/portfolio/portfolio-hero-systems.webp"
+              alt="OscarTechs Reference Architecture dossier preview sheet"
+              title="OscarTechs Architecture Dossier Preview"
+              width="1344"
+              height="756"
+              class="w-full h-32 object-cover opacity-90"
+            />
+            <div class="p-3 space-y-1.5">
+              <div class="h-2 w-16 rounded bg-[#7040B6]/30"></div>
+              <div class="h-2 w-28 rounded bg-slate-200"></div>
+              <div class="h-2 w-20 rounded bg-slate-200"></div>
+            </div>
+          </div>
+
+          <!-- Frosted Translucent Folder Cover -->
+          <div
+            id="oscar-folder-cover"
+            class="relative h-full w-full rounded-2xl border border-white/25 p-6 flex flex-col justify-between overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] origin-left shadow-[0_22px_50px_rgba(0,0,0,0.55)]"
+            style="
+              background: linear-gradient(145deg, rgba(112, 64, 182, 0.48) 0%, rgba(48, 35, 75, 0.72) 55%, rgba(11, 16, 51, 0.85) 100%);
+              backdrop-filter: blur(14px);
+              -webkit-backdrop-filter: blur(14px);
+            "
+          >
+            <!-- Spine crease -->
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-y-0 left-0 w-4 border-r border-white/15 bg-gradient-to-r from-white/15 to-transparent"
+            ></div>
+
+            <!-- Dynamic pointer sheen -->
+            <div
+              id="oscar-folder-sheen"
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              style="background: radial-gradient(240px circle at var(--sheen-x, 50%) var(--sheen-y, 35%), rgba(255,255,255,0.28), transparent 68%);"
+            ></div>
+
+            <!-- Top-left metallic paperclip -->
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute top-2.5 left-6 h-9 w-3.5 rounded-full border-2 border-white/65 shadow-sm"
+            >
+              <div class="mx-auto mt-1 h-5 w-1.5 rounded-full border border-white/50"></div>
+            </div>
+
+            <!-- Cover text content -->
+            <div class="relative pt-10 pl-2 space-y-2.5">
+              <p class="font-mono text-xs font-semibold tracking-[0.2em] text-white/95">
+                FILE 01
+              </p>
+              <p class="font-mono text-[11px] uppercase leading-relaxed tracking-[0.14em] text-white/80">
+                REFERENCE ARCHITECTURES<br />
+                SOLUTION BLUEPRINTS<br />
+                IRELAND &middot; 4 DISCIPLINES
+              </p>
+            </div>
+
+            <div class="relative pl-2 flex items-end justify-between gap-2">
+              <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/65">
+                HANDLE WITH CARE
+              </span>
+              <span class="font-['Sora'] text-sm font-extrabold tracking-tight text-white/90">
+                Folio
+              </span>
+            </div>
+          </div>
+
+          <!-- Right-edge binder clip -->
+          <div
+            id="oscar-binder-clip"
+            aria-hidden="true"
+            class="pointer-events-none absolute right-[-11px] top-[42%] z-30 flex items-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          >
+            <div class="h-5 w-4 rounded-l-full border-2 border-r-0 border-white/70"></div>
+            <div class="h-7 w-4 rounded-r-md bg-[#0B1033] border border-white/30 shadow-md"></div>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <!-- FANNED-OUT BLUEPRINT SHEETS (shown when OPEN FILE is active) -->
+    <div
+      id="oscar-folder-spread"
+      class="hidden relative z-10 w-full max-w-[1120px] grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 pt-2 pb-4"
+      aria-hidden="true"
+    >
+      {
+        sheets.map((sheet, idx) => (
+          <a
+            href={sheet.href}
+            class="folder-sheet-card group rounded-2xl border border-white/15 bg-white p-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-3 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:border-[#9b6ee6]"
+            style={`--sheet-rot: ${idx % 2 === 0 ? '-1.4deg' : '1.4deg'}; transition-delay: ${idx * 70}ms;`}
+          >
+            <div>
+              <div class="overflow-hidden rounded-xl border border-slate-200 bg-[#01031F]">
+                <img
+                  src={sheet.image}
+                  alt={sheet.alt}
+                  title={sheet.imgTitle}
+                  width="1344"
+                  height="756"
+                  loading="lazy"
+                  class="w-full h-36 object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div class="mt-3 px-1">
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7040B6]">
+                  {sheet.code}
+                </p>
+                <h3 class="mt-1 text-sm font-bold text-[#01031F] group-hover:text-[#7040B6] transition-colors">
+                  {sheet.title}
+                </h3>
+                <p class="mt-1 text-xs text-[#01031F]/70 leading-relaxed">
+                  {sheet.detail}
+                </p>
+              </div>
+            </div>
+            <div class="px-1 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-[#7040B6]">
+              <span>Inspect Blueprint</span>
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <!-- Bottom OPEN FILE / CLOSE FILE toggle button -->
+    <button
+      id="oscar-folder-toggle-btn"
+      type="button"
+      class="mt-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2 font-mono text-[11px] uppercase tracking-[0.22em] text-white/85 hover:border-[#9b6ee6] hover:text-white transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9b6ee6]"
+    >
+      <span id="oscar-folder-dot" class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6]"></span>
+      <span id="oscar-folder-label">Open File</span>
+    </button>
+  </div>
+</div>
+
+<style>
+  .folder-sheet-card {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94) rotate(0deg);
+  }
+
+  #oscar-folder-stage[data-open='true'] .folder-sheet-card {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(var(--sheet-rot, 0deg));
+  }
+
+  #oscar-folder-stage[data-open='true'] .folder-sheet-card:hover {
+    transform: translateY(-8px) scale(1.02) rotate(0deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #oscar-folder-tilt,
+    #oscar-folder-cover,
+    #oscar-binder-clip,
+    .folder-sheet-card {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const stage = document.getElementById('oscar-folder-stage');
+    const wrap = document.getElementById('oscar-folder-wrap');
+    const trigger = document.getElementById('oscar-folder-trigger');
+    const tilt = document.getElementById('oscar-folder-tilt');
+    const sheen = document.getElementById('oscar-folder-sheen');
+    const clip = document.getElementById('oscar-binder-clip');
+    const cover = document.getElementById('oscar-folder-cover');
+    const spread = document.getElementById('oscar-folder-spread');
+    const toggleBtn = document.getElementById('oscar-folder-toggle-btn');
+    const label = document.getElementById('oscar-folder-label');
+    const dot = document.getElementById('oscar-folder-dot');
+
+    if (!stage || !wrap || !trigger || !tilt || !spread || !toggleBtn || !label) return;
+
+    let isOpen = false;
+
+    const setFolderOpen = (nextOpen) => {
+      isOpen = nextOpen;
+      trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      spread.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+      label.textContent = isOpen ? 'Close File' : 'Open File';
+      if (dot) {
+        dot.classList.toggle('bg-emerald-400', isOpen);
+        dot.classList.toggle('bg-[#9b6ee6]', !isOpen);
+      }
+
+      if (isOpen) {
+        if (clip) {
+          clip.style.transform = 'translate(42px, -18px) rotate(18deg)';
+          clip.style.opacity = '0';
+        }
+        if (cover) {
+          cover.style.transform = 'rotateY(-115deg)';
+          cover.style.opacity = '0';
+        }
+        setTimeout(() => {
+          if (!isOpen) return;
+          wrap.classList.add('hidden');
+          spread.classList.remove('hidden');
+          spread.classList.add('grid');
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              stage.setAttribute('data-open', 'true');
+            });
+          });
+        }, 280);
+      } else {
+        stage.setAttribute('data-open', 'false');
+        spread.classList.add('hidden');
+        spread.classList.remove('grid');
+        wrap.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          if (cover) {
+            cover.style.transform = 'rotateY(0deg)';
+            cover.style.opacity = '1';
+          }
+          if (clip) {
+            clip.style.transform = 'translate(0, 0) rotate(0deg)';
+            clip.style.opacity = '1';
+          }
+        });
+      }
+    };
+
+    trigger.addEventListener('click', () => setFolderOpen(true));
+    toggleBtn.addEventListener('click', () => setFolderOpen(!isOpen));
+
+    // 3D pointer tilt & sheen on the frosted folder
+    trigger.addEventListener('pointermove', (e) => {
+      if (isOpen) return;
+      const rect = trigger.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const rx = (0.5 - py) * 12;
+      const ry = (px - 0.5) * 14;
+      tilt.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      if (sheen) {
+        sheen.style.setProperty('--sheen-x', `${(px * 100).toFixed(1)}%`);
+        sheen.style.setProperty('--sheen-y', `${(py * 100).toFixed(1)}%`);
+      }
+    });
+
+    trigger.addEventListener('pointerleave', () => {
+      tilt.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+  })();
+</script>
