@@ -1,0 +1,701 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import RefreshCw from '@lucide/astro/icons/refresh-cw';
+import Layers from '@lucide/astro/icons/layers';
+import Activity from '@lucide/astro/icons/activity';
+import Compass from '@lucide/astro/icons/compass';
+import HardDrive from '@lucide/astro/icons/hard-drive';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+
+const siteUrl = 'https://oscartechs.com';
+
+const maintenancePillars = [
+  {
+    num: '01',
+    name: 'Staging-Tested Updates',
+    summary:
+      'Core, theme, and plugin updates are applied to a staging copy first and checked visually before touching your live Irish website.',
+    image: '/images/maintenance/maintenance-staging-updates.webp',
+    alt: 'Staging-first website update pipeline showing visual verification checks',
+    imgTitle: 'OscarTechs Ireland — Staging-Tested Website Updates',
+    icon: RefreshCw,
+    links: [
+      { label: 'WordPress Development', href: '/wordpress-development-ireland/' },
+      { label: 'Web Design Ireland', href: '/web-design-ireland/' },
+    ],
+  },
+  {
+    num: '02',
+    name: 'Security Hardening & Malware Checks',
+    summary:
+      'Firewall rules, vulnerability scanning, login protection, and SSL/header checks to reduce attack surface across CMS and custom apps.',
+    image: '/images/maintenance/maintenance-security-shield.webp',
+    alt: 'Website security firewall shield blocking threat vectors',
+    imgTitle: 'OscarTechs Ireland — Website Security Hardening & Monitoring',
+    icon: ShieldCheck,
+    links: [
+      { label: 'Custom Software', href: '/custom-software-development-ireland/' },
+      { label: 'Contact Support Team', href: '/contact/' },
+    ],
+  },
+  {
+    num: '03',
+    name: 'Independent Off-Site Backups',
+    summary:
+      'Automated database and file snapshots stored separately from your primary web server so clean restoration is always available.',
+    image: '/images/software/software-security-qa.webp',
+    alt: 'Automated backup verification and access control security architecture',
+    imgTitle: 'OscarTechs Ireland — Independent Off-Site Website Backups',
+    icon: HardDrive,
+    links: [
+      { label: 'E-Commerce Development', href: '/ecommerce-development-ireland/' },
+      { label: 'WooCommerce Development', href: '/woocommerce-development-ireland/' },
+    ],
+  },
+  {
+    num: '04',
+    name: 'Uptime & Core Web Vitals Health',
+    summary:
+      'Continuous availability checks, broken-link monitoring, and periodic speed audits so forms, checkouts, and landing pages stay fast.',
+    image: '/images/maintenance/maintenance-uptime-performance.webp',
+    alt: 'Website uptime monitoring and Core Web Vitals performance analytics',
+    imgTitle: 'OscarTechs Ireland — Uptime & Core Web Vitals Monitoring',
+    icon: Activity,
+    links: [
+      { label: 'SEO Services Ireland', href: '/seo-services-ireland/' },
+      { label: 'Shopify Development', href: '/shopify-development-ireland/' },
+    ],
+  },
+];
+
+const scopeClarity = [
+  {
+    num: '01',
+    title: 'Multi-Stack Support Beyond WordPress',
+    detail:
+      'Unlike care plans limited to WordPress, OscarTechs maintains WordPress, WooCommerce, Shopify storefronts, and custom Astro or web applications.',
+    icon: Layers,
+    href: '/services/',
+    cta: 'Explore All Platforms',
+  },
+  {
+    num: '02',
+    title: 'Routine Care vs New Feature Development',
+    detail:
+      'We separate routine maintenance (updates, backups, security, uptime) from new page builds, redesigns, or custom integrations so scope is always clear.',
+    icon: Compass,
+    href: '/website-cost-ireland/',
+    cta: 'Read Website Cost Guide',
+  },
+  {
+    num: '03',
+    title: 'Checkout & Form Integrity Checks',
+    detail:
+      'After updates, we verify enquiry forms, payment gateways, and ERP or CRM webhooks still fire cleanly rather than assuming everything passed.',
+    icon: ShieldCheck,
+    href: '/ecommerce-development-ireland/',
+    cta: 'E-Commerce Development',
+  },
+  {
+    num: '04',
+    title: 'Full Access & Transparent Reporting',
+    detail:
+      'You keep full admin, hosting, and backup ownership with plain-English summaries of updates applied and issues resolved.',
+    icon: Activity,
+    href: '/contact/',
+    cta: 'Request Maintenance Scope',
+  },
+];
+
+const maintenanceStages = [
+  {
+    step: '01',
+    title: 'Technical Baseline Audit',
+    detail: 'Inspect hosting, PHP/runtime versions, plugins, backups, and security posture.',
+  },
+  {
+    step: '02',
+    title: 'Backup & Staging Setup',
+    detail: 'Configure independent off-site backups and a safe staging clone for updates.',
+  },
+  {
+    step: '03',
+    title: 'Scheduled Care Cycles',
+    detail: 'Test updates on staging, verify key user flows, and deploy cleanly to live.',
+  },
+  {
+    step: '04',
+    title: 'Monitoring & Reporting',
+    detail: 'Track uptime, broken links, and Core Web Vitals with clear monthly summaries.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Which platforms do your website maintenance services cover?',
+    a: 'We maintain WordPress, WooCommerce, Shopify, and custom-built websites or web applications (including Astro and bespoke client portals).',
+  },
+  {
+    q: 'Why test updates on staging instead of updating directly on live?',
+    a: 'Direct live updates can break layouts, checkout flows, or plugin compatibility without warning. Testing on staging first catches conflicts before visitors see them.',
+  },
+  {
+    q: 'Are new pages or custom features included in routine maintenance?',
+    a: 'Routine maintenance covers updates, off-site backups, security monitoring, and bug fixes for existing functionality. New features, redesigns, or integrations are scoped separately with clear estimates.',
+  },
+  {
+    q: 'Can you take over maintenance for a site built by another agency?',
+    a: 'Yes. We start with a baseline technical audit to document plugins, hosting access, and any legacy technical debt before starting scheduled care.',
+  },
+];
+
+const maintenanceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${siteUrl}/website-maintenance-ireland/#service`,
+  name: 'Website Maintenance & Technical Support in Ireland',
+  serviceType: 'Website Maintenance',
+  url: `${siteUrl}/website-maintenance-ireland/`,
+  provider: { '@id': `${siteUrl}/#organization` },
+  areaServed: { '@type': 'Country', name: 'Ireland' },
+  description:
+    'Website maintenance and technical support in Ireland: staging-tested updates, independent off-site backups, security hardening, and uptime monitoring.',
+};
+---
+
+<BaseLayout
+  title="Website Maintenance & Support Ireland | OscarTechs"
+  description="Website maintenance in Ireland: staging-tested updates, off-site backups, security hardening, and uptime monitoring for WordPress, Shopify, and custom sites."
+  canonicalUrl={`${siteUrl}/website-maintenance-ireland/`}
+  jsonLd={maintenanceSchema}
+>
+  <!-- SECTION 1: Midnight Navy (#01031F) Website Maintenance Hero -->
+  <section class="relative overflow-hidden bg-[#01031F] text-white border-b border-[#30234B]/70">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-grid-navy opacity-75"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-36 right-8 h-[28rem] w-[28rem] rounded-full bg-[#7040B6]/25 blur-[120px]"
+    ></div>
+
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative grid gap-12 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7">
+        <nav aria-label="Breadcrumb" class="animate-hero-1 text-xs text-[#A8A8B5] mb-5">
+          <ol class="flex items-center gap-2">
+            <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/services/" class="hover:text-white transition-colors">Services</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-white font-medium">Website Maintenance</li>
+          </ol>
+        </nav>
+
+        <p class="animate-hero-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+          Website Maintenance &middot; Republic of Ireland
+        </p>
+
+        <h1 class="animate-hero-2 mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] leading-[1.08]">
+          Website Maintenance &amp; Technical Support in Ireland
+        </h1>
+
+        <p class="animate-hero-3 mt-6 text-base sm:text-lg text-[#A8A8B5] leading-relaxed max-w-2xl">
+          Keep your website secure, fast, and dependable with staging-tested updates, independent off-site backups, security monitoring, and clear support across WordPress, e-commerce, and custom web builds.
+        </p>
+
+        <div class="animate-hero-4 mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.5)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request Maintenance Scope</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="#maintenance-scope"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1033]/95 border border-white/25 px-6 py-3.5 text-sm font-semibold text-white hover:border-white/55 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>See What Is Covered</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 animate-hero-3">
+        <div class="real-glass bento-card rounded-[28px] border border-[#30234B] p-6 sm:p-7 space-y-5 shadow-[0_24px_70px_rgba(0,0,0,0.5)]">
+          <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#01031F]">
+            <img
+              src="/images/maintenance/maintenance-uptime-performance.webp"
+              alt="Website uptime, Core Web Vitals, and health monitoring dashboard"
+              title="OscarTechs — Website Maintenance & Support in Ireland"
+              width="1344"
+              height="756"
+              class="w-full h-52 object-cover"
+            />
+          </div>
+
+          <div class="space-y-3">
+            <p class="text-xs font-mono uppercase tracking-widest text-[#9b6ee6]">
+              Preventative Care Focus
+            </p>
+            <ul class="space-y-2 text-sm text-[#D6D6E2]">
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Staging-first core, theme &amp; plugin updates</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Independent off-site backups &amp; security checks</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Support for WordPress, Shopify &amp; custom sites</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Cloud White (#F5F5F8) Interactive Expanding Focus Strip + CTA after Section 2 -->
+  <section id="maintenance-scope" class="py-16 lg:py-24 bg-[#F5F5F8] bg-grid-cloud border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          What Is Covered
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          Proactive Care That Prevents Costly Outages
+        </h2>
+        <p class="mt-3 text-base text-[#01031F]/75 leading-relaxed">
+          Explore the four technical safeguards included in OscarTechs website maintenance engagements across Ireland.
+        </p>
+      </div>
+
+      <!-- Interactive Expanding Focus Strip -->
+      <div
+        id="maintenance-focus-strip"
+        class="reveal-card mt-12 grid gap-5 lg:flex lg:h-[460px] lg:gap-4"
+      >
+        {
+          maintenancePillars.map((item, idx) => {
+            const Icon = item.icon;
+            const isFirst = idx === 0;
+            return (
+              <article
+                data-focus-panel={idx}
+                data-active={isFirst ? 'true' : 'false'}
+                tabindex="0"
+                class={`focus-strip-card group relative overflow-hidden rounded-[28px] border bg-[#01031F] text-white cursor-pointer flex flex-col justify-between p-6 sm:p-7 ${
+                  isFirst
+                    ? 'border-[#9b6ee6]/70 shadow-[0_24px_60px_rgba(1,3,31,0.28)]'
+                    : 'border-[#30234B] hover:border-[#7040B6]/70'
+                }`}
+              >
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  title={item.imgTitle}
+                  width="1344"
+                  height="756"
+                  class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-data-[active=true]:opacity-95"
+                />
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#01031F] from-15% via-[#01031F]/85 via-50% to-[#01031F]/15"
+                ></div>
+
+                <div class="relative z-10 flex items-center justify-between gap-3">
+                  <span class="rounded-full bg-[#01031F]/75 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-xs font-semibold tracking-[0.2em] text-[#D8C6F7]">
+                    {item.num}
+                  </span>
+                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#01031F]/75 backdrop-blur-md border border-white/20 text-white shadow-md">
+                    <Icon class="h-5 w-5" />
+                  </span>
+                </div>
+
+                <div class="relative z-10 mt-10 lg:mt-0">
+                  <h3 class="text-lg sm:text-xl group-data-[active=true]:sm:text-2xl font-bold tracking-tight text-white leading-snug">
+                    {item.name}
+                  </h3>
+
+                  <div class="focus-strip-details-wrap">
+                    <div class="focus-strip-details-inner">
+                      <div class="pt-3 space-y-4">
+                        <p class="text-sm text-[#D6D6E2] leading-relaxed max-w-xl">
+                          {item.summary}
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                          {
+                            item.links.map((link) => (
+                              <a
+                                href={link.href}
+                                class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm px-4 py-2 text-xs font-semibold text-white hover:bg-[#7040B6] hover:border-[#9b6ee6] transition-colors"
+                              >
+                                <span>{link.label}</span>
+                                <ArrowRight class="h-3.5 w-3.5" />
+                              </a>
+                            ))
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <!-- CTA Button after Section 2 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-white px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div>
+          <p class="text-base font-semibold text-[#01031F]">Need reliable ongoing care for your website or online store?</p>
+          <p class="text-sm text-[#01031F]/70 mt-0.5">Share your platform and hosting details for a tailored maintenance scope.</p>
+        </div>
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Request a Proposal</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Midnight Navy (#01031F) Multi-Stack & Scope Transparency Bento -->
+  <section class="bg-[#01031F] text-white py-16 lg:py-24 relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-grid-navy opacity-60"></div>
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="reveal-card flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+            Clear Boundaries
+          </p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Multi-Stack Care Without Hidden Scope Gaps
+          </h2>
+        </div>
+        <a
+          href="/services/"
+          class="inline-flex items-center gap-2 rounded-full border border-[#30234B] bg-[#30234B]/40 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:border-[#7040B6] transition-colors shrink-0"
+        >
+          All Services &rarr;
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-12">
+        {
+          scopeClarity.map((item, idx) => {
+            const Icon = item.icon;
+            const spanClass = idx === 0 || idx === 3 ? 'md:col-span-7' : 'md:col-span-5';
+            return (
+              <article
+                class={`reveal-card real-glass bento-card relative rounded-[24px] border border-[#30234B]/90 p-7 sm:p-8 flex flex-col justify-between gap-5 hover:border-[#7040B6]/80 ${spanClass}`}
+                style={`transition-delay: ${idx * 120}ms;`}
+              >
+                <span aria-hidden="true" class="pointer-events-none select-none absolute right-6 top-4 font-['Sora'] text-5xl font-extrabold tracking-tight text-white/[0.04]">
+                  {item.num}
+                </span>
+                <div class="relative">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#30234B]/80 border border-[#7040B6]/40 text-[#9b6ee6]">
+                      <Icon class="h-5 w-5" />
+                    </span>
+                    <span class="text-xs font-mono font-semibold tracking-widest text-[#9b6ee6]">
+                      SCOPE {item.num}
+                    </span>
+                  </div>
+                  <h3 class="mt-5 text-xl font-bold text-white">{item.title}</h3>
+                  <p class="mt-2.5 text-sm sm:text-base text-[#D6D6E2] leading-relaxed">{item.detail}</p>
+                </div>
+                <div class="relative pt-4 border-t border-white/10">
+                  <a href={item.href} class="inline-flex items-center gap-2 text-xs font-semibold text-white hover:text-[#9b6ee6] transition-colors">
+                    <span>{item.cta}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Pure White (#FFFFFF) 4-Stage Maintenance Onboarding & City Links + CTA after Section 4 -->
+  <section class="py-16 lg:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          How Care Works
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          From Baseline Audit to Ongoing Stability
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          maintenanceStages.map((item, idx) => (
+            <div
+              class="reveal-card bento-card rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 hover:border-[#7040B6]/50"
+              style={`transition-delay: ${idx * 120}ms;`}
+            >
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#7040B6] text-sm font-bold text-white">
+                  {item.step}
+                </span>
+                <span class="h-px flex-1 ml-4 bg-gradient-to-r from-[#7040B6]/60 to-transparent" />
+              </div>
+              <h3 class="mt-5 text-lg font-semibold text-[#01031F]">{item.title}</h3>
+              <p class="mt-2.5 text-sm text-[#01031F]/75 leading-relaxed">{item.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Regional Maintenance Links + CTA after Section 4 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+            <Compass class="h-4 w-4" />
+            <span>Website Maintenance Across Ireland</span>
+          </div>
+          <p class="text-base font-semibold text-[#01031F]">
+            Explore city-specific website maintenance services
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="/website-maintenance-dublin/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Dublin</a>
+            <a href="/website-maintenance-cork/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Cork</a>
+            <a href="/website-maintenance-galway/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Galway</a>
+            <a href="/website-maintenance-limerick/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Limerick</a>
+            <a href="/website-maintenance-waterford/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Waterford</a>
+          </div>
+        </div>
+
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(112,64,182,0.35)] hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Start a Discovery Call</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Cloud White (#F5F5F8) Maintenance FAQ -->
+  <section class="py-16 lg:py-20 bg-[#F5F5F8] text-[#01031F]">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="reveal-card lg:col-span-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Common Questions
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F]">
+          Website Maintenance FAQ
+        </h2>
+        <p class="mt-3 text-sm text-[#01031F]/70 leading-relaxed">
+          Clear answers on staging updates, backups, supported platforms, and scope boundaries.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 space-y-3">
+        {
+          faqs.map((faq, idx) => (
+            <details
+              class="reveal-card group rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:shadow-md hover:border-[#7040B6]/40"
+              style={`transition-delay: ${idx * 110}ms;`}
+            >
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#01031F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6] rounded">
+                <span>{faq.q}</span>
+                <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F5F5F8] text-[#7040B6] text-lg leading-none group-open:rotate-45 transition-transform">
+                  +
+                </span>
+              </summary>
+              <p class="mt-4 text-sm text-[#01031F]/75 leading-relaxed">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Final Midnight Navy CTA -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card relative overflow-hidden rounded-3xl bg-[#01031F] px-8 py-12 sm:px-12 sm:py-16 text-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#7040B6]/35 blur-3xl"></div>
+        <div class="max-w-2xl relative">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+            Ready for Dependable Website Care?
+          </h2>
+          <p class="mt-3 text-[#A8A8B5]">
+            Share your website URL and platform stack to receive a clear maintenance and support recommendation.
+          </p>
+        </div>
+        <div class="shrink-0 relative">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-4 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.45)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request a Proposal</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    @keyframes maint-fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-hero-1 { animation: maint-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+    .animate-hero-2 { animation: maint-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both; }
+    .animate-hero-3 { animation: maint-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.48s both; }
+    .animate-hero-4 { animation: maint-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both; }
+
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(26px);
+      transition:
+        opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.28s ease,
+        box-shadow 0.28s ease,
+        background-color 0.28s ease;
+    }
+
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 1024px) {
+      .focus-strip-card {
+        flex: 1 1 0%;
+        min-width: 0;
+        transition:
+          flex-grow 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.35s ease,
+          box-shadow 0.45s ease;
+      }
+
+      .focus-strip-card[data-active='true'] {
+        flex-grow: 2.6;
+      }
+
+      .focus-strip-details-wrap {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transform: translateY(10px);
+        transition:
+          grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.4s ease,
+          transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .focus-strip-card[data-active='true'] .focus-strip-details-wrap {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 0s, 0.12s, 0.08s;
+      }
+
+      .focus-strip-details-inner {
+        overflow: hidden;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-hero-1,
+      .animate-hero-2,
+      .animate-hero-3,
+      .animate-hero-4 {
+        animation: none !important;
+      }
+      .reveal-card {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      // Expanding Focus Strip interaction
+      const focusCards = Array.from(document.querySelectorAll('#maintenance-focus-strip [data-focus-panel]'));
+      const setActiveFocus = (idx) => {
+        focusCards.forEach((card, i) => {
+          const active = i === idx;
+          card.setAttribute('data-active', active ? 'true' : 'false');
+          card.classList.toggle('border-[#9b6ee6]/70', active);
+          card.classList.toggle('shadow-[0_24px_60px_rgba(1,3,31,0.28)]', active);
+          card.classList.toggle('border-[#30234B]', !active);
+        });
+      };
+
+      focusCards.forEach((card, idx) => {
+        card.addEventListener('click', (e) => {
+          if (!e.target.closest('a')) setActiveFocus(idx);
+        });
+        card.addEventListener('mouseenter', () => setActiveFocus(idx));
+        card.addEventListener('focus', () => setActiveFocus(idx));
+      });
+
+      const revealEls = Array.from(document.querySelectorAll('.reveal-card'));
+      if (revealEls.length > 0) {
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
+          );
+
+          revealEls.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.92) {
+              el.classList.add('is-visible');
+            } else {
+              io.observe(el);
+            }
+          });
+        } else {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
+      }
+
+      const bentoCards = document.querySelectorAll('.bento-card');
+      bentoCards.forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

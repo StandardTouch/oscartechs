@@ -1,0 +1,704 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Globe from '@lucide/astro/icons/globe';
+import Zap from '@lucide/astro/icons/zap';
+import Layers from '@lucide/astro/icons/layers';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import Compass from '@lucide/astro/icons/compass';
+import Code from '@lucide/astro/icons/code';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+
+const siteUrl = 'https://oscartechs.com';
+
+const webCapabilities = [
+  {
+    num: '01',
+    name: 'Conversion-Focused UI & Mobile UX',
+    summary:
+      'Clear page hierarchy, accessible typography, and thumb-friendly mobile layouts designed to turn Irish visitors into qualified enquiries.',
+    image: '/images/portfolio/blueprint-web-ecommerce.webp',
+    alt: 'Responsive desktop and mobile corporate website UI showcase',
+    imgTitle: 'OscarTechs Ireland — Responsive Web Design & Mobile UX',
+    icon: Globe,
+    links: [
+      { label: 'Explore Portfolio Blueprints', href: '/portfolio/' },
+      { label: 'Website Cost Guide Ireland', href: '/website-cost-ireland/' },
+    ],
+  },
+  {
+    num: '02',
+    name: 'Core Web Vitals & Clean Code',
+    summary:
+      'Lightweight semantic HTML, optimised WebP imagery, and zero-bloat scripts built for fast loading across desktop and 4G/5G mobile.',
+    image: '/images/home/hero-digital-architecture.webp',
+    alt: 'High-speed modular web engineering and clean frontend architecture',
+    imgTitle: 'OscarTechs Ireland — Core Web Vitals & Speed Engineering',
+    icon: Zap,
+    links: [
+      { label: 'Website Maintenance Ireland', href: '/website-maintenance-ireland/' },
+      { label: 'Custom Software Ireland', href: '/custom-software-development-ireland/' },
+    ],
+  },
+  {
+    num: '03',
+    name: 'SEO Architecture & Schema',
+    summary:
+      'Flat URL governance, clean heading structure, internal link pathways, and JSON-LD schema baked into every template from day one.',
+    image: '/images/portfolio/blueprint-seo-growth.webp',
+    alt: 'Technical SEO structure, Core Web Vitals gauges, and search visibility analytics',
+    imgTitle: 'OscarTechs Ireland — Technical SEO & Schema Foundations',
+    icon: Compass,
+    links: [
+      { label: 'SEO Services Ireland', href: '/seo-services-ireland/' },
+      { label: 'Google Ads Management', href: '/google-ads-management-ireland/' },
+    ],
+  },
+  {
+    num: '04',
+    name: 'CMS, E-Commerce & ERP Readiness',
+    summary:
+      'Flexible delivery across Astro static builds, custom WordPress themes, Shopify or WooCommerce storefronts, and CRM/ERP form routing.',
+    image: '/images/home/software-erp-integration.webp',
+    alt: 'CMS, e-commerce, and ERP integration architecture for Irish business websites',
+    imgTitle: 'OscarTechs Ireland — CMS, E-Commerce & ERP Integrations',
+    icon: Layers,
+    links: [
+      { label: 'WordPress Development', href: '/wordpress-development-ireland/' },
+      { label: 'E-Commerce Development', href: '/ecommerce-development-ireland/' },
+    ],
+  },
+];
+
+const stackAndScope = [
+  {
+    num: '01',
+    title: 'WordPress, Astro & Bespoke Builds',
+    detail:
+      'We match the stack to your team: custom WordPress block themes for frequent editorial publishing, or ultra-fast Astro builds for marketing and service hubs.',
+    icon: Code,
+    href: '/wordpress-development-ireland/',
+    cta: 'WordPress Development',
+  },
+  {
+    num: '02',
+    title: 'Transparent Scope & Cost Drivers',
+    detail:
+      'Website cost depends on page templates, custom UI components, CMS workflows, migrations, and integrations—never arbitrary mystery tiers.',
+    icon: Compass,
+    href: '/website-cost-ireland/',
+    cta: 'Read Website Cost Guide',
+  },
+  {
+    num: '03',
+    title: 'E-Commerce & Conversion Paths',
+    detail:
+      'Need online payments, stock sync, or B2B quoting? We integrate Shopify or WooCommerce cleanly without slowing down core landing pages.',
+    icon: Layers,
+    href: '/ecommerce-development-ireland/',
+    cta: 'E-Commerce Development',
+  },
+  {
+    num: '04',
+    title: 'Full Ownership & Long-Term Support',
+    detail:
+      'You keep full control of your domain, hosting, and code repository, backed by optional ongoing maintenance and technical updates.',
+    icon: ShieldCheck,
+    href: '/website-maintenance-ireland/',
+    cta: 'Website Maintenance',
+  },
+];
+
+const deliveryStages = [
+  {
+    step: '01',
+    title: 'Discovery & IA',
+    detail: 'Audit your current site, map flat SEO-friendly URLs, and lock project scope.',
+  },
+  {
+    step: '02',
+    title: 'UX & Visual Design',
+    detail: 'Design responsive layouts, clear CTAs, and accessible component hierarchies.',
+  },
+  {
+    step: '03',
+    title: 'Build & Integrations',
+    detail: 'Engineer clean code, WebP media, forms, analytics, and CMS or ERP connections.',
+  },
+  {
+    step: '04',
+    title: 'QA & Launch',
+    detail: 'Test Core Web Vitals, mobile breakpoints, redirects, and schema before go-live.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'How do you choose between WordPress and a custom static/Astro build?',
+    a: 'If your team publishes frequent blog posts or landing pages in-house, a clean custom WordPress theme works well. If speed, security, and low maintenance overhead are top priorities, an Astro build is often ideal.',
+  },
+  {
+    q: 'What determines the cost of a business website in Ireland?',
+    a: 'Scope is driven by the number of unique page templates, custom interactive components, content migration volume, e-commerce or ERP integrations, and technical SEO setup. See our Website Cost in Ireland guide for a full breakdown.',
+  },
+  {
+    q: 'Will my new website be mobile-friendly and SEO-ready at launch?',
+    a: 'Yes. Every OscarTechs build is tested across mobile and desktop viewports, structured with clean semantic headings and JSON-LD schema, and optimised with WebP assets.',
+  },
+  {
+    q: 'Can you redesign our existing website without losing Google rankings?',
+    a: 'Yes. We map existing URLs, preserve or improve metadata and heading structure, and put clean 301 redirect rules in place before launch.',
+  },
+];
+
+const webDesignSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${siteUrl}/web-design-ireland/#service`,
+  name: 'Web Design & Development in Ireland',
+  serviceType: 'Web Design and Development',
+  url: `${siteUrl}/web-design-ireland/`,
+  provider: { '@id': `${siteUrl}/#organization` },
+  areaServed: { '@type': 'Country', name: 'Ireland' },
+  description:
+    'Bespoke web design and development in Ireland built for Core Web Vitals speed, mobile UX, SEO architecture, and clear lead conversion.',
+};
+---
+
+<BaseLayout
+  title="Web Design & Development Ireland | OscarTechs"
+  description="Bespoke web design and development in Ireland built for speed, mobile UX, technical SEO, and measurable enquiries. Explore CMS options and scope drivers."
+  canonicalUrl={`${siteUrl}/web-design-ireland/`}
+  jsonLd={webDesignSchema}
+>
+  <!-- SECTION 1: Midnight Navy (#01031F) Web Design Hero -->
+  <section class="relative overflow-hidden bg-[#01031F] text-white border-b border-[#30234B]/70">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-grid-navy opacity-75"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-36 right-8 h-[28rem] w-[28rem] rounded-full bg-[#7040B6]/25 blur-[120px]"
+    ></div>
+
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative grid gap-12 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7">
+        <nav aria-label="Breadcrumb" class="animate-hero-1 text-xs text-[#A8A8B5] mb-5">
+          <ol class="flex items-center gap-2">
+            <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/services/" class="hover:text-white transition-colors">Services</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-white font-medium">Web Design Ireland</li>
+          </ol>
+        </nav>
+
+        <p class="animate-hero-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+          Web Design &amp; Development &middot; Republic of Ireland
+        </p>
+
+        <h1 class="animate-hero-2 mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] leading-[1.08]">
+          Web Design &amp; Development in Ireland Built for Speed and Enquiries
+        </h1>
+
+        <p class="animate-hero-3 mt-6 text-base sm:text-lg text-[#A8A8B5] leading-relaxed max-w-2xl">
+          OscarTechs designs and engineers fast, accessible business websites for Irish organisations—uniting conversion-focused UX, clean code, and technical SEO foundations in one build.
+        </p>
+
+        <div class="animate-hero-4 mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.5)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request a Website Quote</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="/website-cost-ireland/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1033]/95 border border-white/25 px-6 py-3.5 text-sm font-semibold text-white hover:border-white/55 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Website Cost Guide</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 animate-hero-3">
+        <div class="real-glass bento-card rounded-[28px] border border-[#30234B] p-6 sm:p-7 space-y-5 shadow-[0_24px_70px_rgba(0,0,0,0.5)]">
+          <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#01031F]">
+            <img
+              src="/images/home/web-ecommerce-showcase.webp"
+              alt="Custom business website and responsive UI built by OscarTechs Ireland"
+              title="OscarTechs — Web Design & Development in Ireland"
+              width="1280"
+              height="714"
+              class="w-full h-52 object-cover"
+            />
+          </div>
+
+          <div class="space-y-3">
+            <p class="text-xs font-mono uppercase tracking-widest text-[#9b6ee6]">
+              Built Into Every Web Project
+            </p>
+            <ul class="space-y-2 text-sm text-[#D6D6E2]">
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Mobile-first UX &amp; accessible semantic markup</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Core Web Vitals speed &amp; WebP media optimisation</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>SEO-ready URLs, schema &amp; full code ownership</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Cloud White (#F5F5F8) What Our Web Builds Include (Features With Panel) + CTA after Section 2 -->
+  <section id="web-capabilities" class="py-16 lg:py-24 bg-[#F5F5F8] bg-grid-cloud border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          What Is Included
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          Everything a High-Performing Business Website Needs
+        </h2>
+        <p class="mt-3 text-base text-[#01031F]/75 leading-relaxed">
+          Explore the four pillars behind every OscarTechs web build in Ireland.
+        </p>
+      </div>
+
+      <!-- Interactive Expanding Focus Strip -->
+      <div
+        id="web-focus-strip"
+        class="reveal-card mt-12 grid gap-5 lg:flex lg:h-[460px] lg:gap-4"
+      >
+        {
+          webCapabilities.map((item, idx) => {
+            const Icon = item.icon;
+            const isFirst = idx === 0;
+            return (
+              <article
+                data-focus-panel={idx}
+                data-active={isFirst ? 'true' : 'false'}
+                tabindex="0"
+                class={`focus-strip-card group relative overflow-hidden rounded-[28px] border bg-[#01031F] text-white cursor-pointer flex flex-col justify-between p-6 sm:p-7 ${
+                  isFirst
+                    ? 'border-[#9b6ee6]/70 shadow-[0_24px_60px_rgba(1,3,31,0.28)]'
+                    : 'border-[#30234B] hover:border-[#7040B6]/70'
+                }`}
+              >
+                <!-- Background WebP image clearly visible with targeted bottom scrim -->
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  title={item.imgTitle}
+                  width="1344"
+                  height="756"
+                  class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-data-[active=true]:opacity-95"
+                />
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#01031F] from-15% via-[#01031F]/85 via-50% to-[#01031F]/15"
+                ></div>
+
+                <!-- Top row: number + icon with frosted dark pills for crisp legibility -->
+                <div class="relative z-10 flex items-center justify-between gap-3">
+                  <span class="rounded-full bg-[#01031F]/75 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-xs font-semibold tracking-[0.2em] text-[#D8C6F7]">
+                    {item.num}
+                  </span>
+                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#01031F]/75 backdrop-blur-md border border-white/20 text-white shadow-md">
+                    <Icon class="h-5 w-5" />
+                  </span>
+                </div>
+
+                <!-- Bottom content: smooth grid-row expand on desktop -->
+                <div class="relative z-10 mt-10 lg:mt-0">
+                  <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-white leading-snug">
+                    {item.name}
+                  </h3>
+
+                  <div class="focus-strip-details-wrap">
+                    <div class="focus-strip-details-inner">
+                      <div class="pt-3 space-y-4">
+                        <p class="text-sm text-[#D6D6E2] leading-relaxed max-w-xl">
+                          {item.summary}
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                          {
+                            item.links.map((link) => (
+                              <a
+                                href={link.href}
+                                class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm px-4 py-2 text-xs font-semibold text-white hover:bg-[#7040B6] hover:border-[#9b6ee6] transition-colors"
+                              >
+                                <span>{link.label}</span>
+                                <ArrowRight class="h-3.5 w-3.5" />
+                              </a>
+                            ))
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <!-- CTA Button after Section 2 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-white px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div>
+          <p class="text-base font-semibold text-[#01031F]">Want an honest scope for your new website or redesign?</p>
+          <p class="text-sm text-[#01031F]/70 mt-0.5">Share your goals and current URL for a practical technical recommendation.</p>
+        </div>
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Request a Proposal</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Midnight Navy (#01031F) CMS, Stack & Cost Transparency Bento -->
+  <section class="bg-[#01031F] text-white py-16 lg:py-24 relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-grid-navy opacity-60"></div>
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="reveal-card flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+            Stack &amp; Scope Clarity
+          </p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            CMS Options, Integrations &amp; Cost Drivers
+          </h2>
+        </div>
+        <a
+          href="/services/"
+          class="inline-flex items-center gap-2 rounded-full border border-[#30234B] bg-[#30234B]/40 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:border-[#7040B6] transition-colors shrink-0"
+        >
+          All Services &rarr;
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-12">
+        {
+          stackAndScope.map((item, idx) => {
+            const Icon = item.icon;
+            const spanClass = idx === 0 || idx === 3 ? 'md:col-span-7' : 'md:col-span-5';
+            return (
+              <article
+                class={`reveal-card real-glass bento-card relative rounded-[24px] border border-[#30234B]/90 p-7 sm:p-8 flex flex-col justify-between gap-5 hover:border-[#7040B6]/80 ${spanClass}`}
+                style={`transition-delay: ${idx * 120}ms;`}
+              >
+                <span aria-hidden="true" class="pointer-events-none select-none absolute right-6 top-4 font-['Sora'] text-5xl font-extrabold tracking-tight text-white/[0.04]">
+                  {item.num}
+                </span>
+                <div class="relative">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#30234B]/80 border border-[#7040B6]/40 text-[#9b6ee6]">
+                      <Icon class="h-5 w-5" />
+                    </span>
+                    <span class="text-xs font-mono font-semibold tracking-widest text-[#9b6ee6]">
+                      OPTION {item.num}
+                    </span>
+                  </div>
+                  <h3 class="mt-5 text-xl font-bold text-white">{item.title}</h3>
+                  <p class="mt-2.5 text-sm sm:text-base text-[#D6D6E2] leading-relaxed">{item.detail}</p>
+                </div>
+                <div class="relative pt-4 border-t border-white/10">
+                  <a href={item.href} class="inline-flex items-center gap-2 text-xs font-semibold text-white hover:text-[#9b6ee6] transition-colors">
+                    <span>{item.cta}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Pure White (#FFFFFF) 4-Stage Web Process & Irish Cities + CTA after Section 4 -->
+  <section class="py-16 lg:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          How We Build
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          From Discovery to Clean Launch
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          deliveryStages.map((item, idx) => (
+            <div
+              class="reveal-card bento-card rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 hover:border-[#7040B6]/50"
+              style={`transition-delay: ${idx * 120}ms;`}
+            >
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#7040B6] text-sm font-bold text-white">
+                  {item.step}
+                </span>
+                <span class="h-px flex-1 ml-4 bg-gradient-to-r from-[#7040B6]/60 to-transparent" />
+              </div>
+              <h3 class="mt-5 text-lg font-semibold text-[#01031F]">{item.title}</h3>
+              <p class="mt-2.5 text-sm text-[#01031F]/75 leading-relaxed">{item.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Regional Web Design Links + CTA after Section 4 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+            <Compass class="h-4 w-4" />
+            <span>Web Design Across Ireland</span>
+          </div>
+          <p class="text-base font-semibold text-[#01031F]">
+            Explore city-specific web design services across Ireland
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="/web-design-dublin/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Dublin</a>
+            <a href="/web-design-cork/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Cork</a>
+            <a href="/web-design-galway/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Galway</a>
+            <a href="/web-design-limerick/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Limerick</a>
+            <a href="/web-design-waterford/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Waterford</a>
+          </div>
+        </div>
+
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(112,64,182,0.35)] hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Start a Discovery Call</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Cloud White (#F5F5F8) Web Design FAQ -->
+  <section class="py-16 lg:py-20 bg-[#F5F5F8] text-[#01031F]">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="reveal-card lg:col-span-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Common Questions
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F]">
+          Web Design FAQ
+        </h2>
+        <p class="mt-3 text-sm text-[#01031F]/70 leading-relaxed">
+          Clear answers on platforms, SEO migrations, and project scope.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 space-y-3">
+        {
+          faqs.map((faq, idx) => (
+            <details
+              class="reveal-card group rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:shadow-md hover:border-[#7040B6]/40"
+              style={`transition-delay: ${idx * 110}ms;`}
+            >
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#01031F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6] rounded">
+                <span>{faq.q}</span>
+                <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F5F5F8] text-[#7040B6] text-lg leading-none group-open:rotate-45 transition-transform">
+                  +
+                </span>
+              </summary>
+              <p class="mt-4 text-sm text-[#01031F]/75 leading-relaxed">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Final Midnight Navy CTA -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card relative overflow-hidden rounded-3xl bg-[#01031F] px-8 py-12 sm:px-12 sm:py-16 text-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#7040B6]/35 blur-3xl"></div>
+        <div class="max-w-2xl relative">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+            Ready to Upgrade Your Business Website?
+          </h2>
+          <p class="mt-3 text-[#A8A8B5]">
+            Tell us about your current site and goals to receive a clear web design and development proposal.
+          </p>
+        </div>
+        <div class="shrink-0 relative">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-4 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.45)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request a Proposal</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    @keyframes webdesign-fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-hero-1 { animation: webdesign-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+    .animate-hero-2 { animation: webdesign-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both; }
+    .animate-hero-3 { animation: webdesign-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.48s both; }
+    .animate-hero-4 { animation: webdesign-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both; }
+
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(26px);
+      transition:
+        opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.28s ease,
+        box-shadow 0.28s ease,
+        background-color 0.28s ease;
+    }
+
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 1024px) {
+      .focus-strip-card {
+        flex: 1 1 0%;
+        min-width: 0;
+        transition:
+          flex-grow 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.35s ease,
+          box-shadow 0.45s ease;
+      }
+
+      .focus-strip-card[data-active='true'] {
+        flex-grow: 2.6;
+      }
+
+      .focus-strip-details-wrap {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transform: translateY(10px);
+        transition:
+          grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.4s ease,
+          transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .focus-strip-card[data-active='true'] .focus-strip-details-wrap {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 0s, 0.12s, 0.08s;
+      }
+
+      .focus-strip-details-inner {
+        overflow: hidden;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-hero-1,
+      .animate-hero-2,
+      .animate-hero-3,
+      .animate-hero-4 {
+        animation: none !important;
+      }
+      .reveal-card {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      // Expanding Focus Strip interaction
+      const focusCards = Array.from(document.querySelectorAll('[data-focus-panel]'));
+      const setActiveFocus = (idx) => {
+        focusCards.forEach((card, i) => {
+          const active = i === idx;
+          card.setAttribute('data-active', active ? 'true' : 'false');
+          card.classList.toggle('border-[#9b6ee6]/70', active);
+          card.classList.toggle('shadow-[0_24px_60px_rgba(1,3,31,0.28)]', active);
+          card.classList.toggle('border-[#30234B]', !active);
+        });
+      };
+
+      focusCards.forEach((card, idx) => {
+        card.addEventListener('click', (e) => {
+          if (!e.target.closest('a')) setActiveFocus(idx);
+        });
+        card.addEventListener('mouseenter', () => setActiveFocus(idx));
+        card.addEventListener('focus', () => setActiveFocus(idx));
+      });
+
+      const revealEls = Array.from(document.querySelectorAll('.reveal-card'));
+      if (revealEls.length > 0) {
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
+          );
+
+          revealEls.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.92) {
+              el.classList.add('is-visible');
+            } else {
+              io.observe(el);
+            }
+          });
+        } else {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
+      }
+
+      const bentoCards = document.querySelectorAll('.bento-card');
+      bentoCards.forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

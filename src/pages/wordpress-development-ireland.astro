@@ -1,0 +1,701 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Code from '@lucide/astro/icons/code';
+import Zap from '@lucide/astro/icons/zap';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import Layers from '@lucide/astro/icons/layers';
+import Compass from '@lucide/astro/icons/compass';
+import RefreshCw from '@lucide/astro/icons/refresh-cw';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+
+const siteUrl = 'https://oscartechs.com';
+
+const wpPillars = [
+  {
+    num: '01',
+    name: 'Bespoke Block & ACF Themes',
+    summary:
+      'Custom-coded WordPress block themes with tailored editorial fields so your team publishes pages without breaking layout consistency or relying on heavy builders.',
+    image: '/images/portfolio/blueprint-web-ecommerce.webp',
+    alt: 'Custom WordPress block theme and responsive editorial layout architecture',
+    imgTitle: 'OscarTechs Ireland — Bespoke WordPress Block & ACF Themes',
+    icon: Code,
+    links: [
+      { label: 'Web Design Ireland', href: '/web-design-ireland/' },
+      { label: 'Explore Blueprints', href: '/portfolio/' },
+    ],
+  },
+  {
+    num: '02',
+    name: 'Zero-Downtime Migrations',
+    summary:
+      'Structured staging rebuilds with full URL mapping, 301 redirect matrices, metadata parity, and Search Console checks so organic rankings stay intact.',
+    image: '/images/home/hero-digital-architecture.webp',
+    alt: 'Zero-downtime WordPress migration and URL redirect architecture',
+    imgTitle: 'OscarTechs Ireland — SEO-Safe WordPress Migrations',
+    icon: RefreshCw,
+    links: [
+      { label: 'SEO Services Ireland', href: '/seo-services-ireland/' },
+      { label: 'Website Cost Guide', href: '/website-cost-ireland/' },
+    ],
+  },
+  {
+    num: '03',
+    name: 'Plugin Hygiene & Core Web Vitals',
+    summary:
+      'Audit bloated third-party plugins, eliminate render-blocking assets, enforce WebP media pipelines, and harden WordPress security.',
+    image: '/images/portfolio/blueprint-seo-growth.webp',
+    alt: 'WordPress Core Web Vitals speed gauges and technical SEO performance curves',
+    imgTitle: 'OscarTechs Ireland — WordPress Speed & Security Hardening',
+    icon: Zap,
+    links: [
+      { label: 'Website Maintenance', href: '/website-maintenance-ireland/' },
+      { label: 'Technical SEO', href: '/seo-services-ireland/' },
+    ],
+  },
+  {
+    num: '04',
+    name: 'WooCommerce & ERP Integrations',
+    summary:
+      'Extend WordPress into full e-commerce storefronts with WooCommerce, payment gateways, and clean API sync to ERPNext, Odoo, or CRM.',
+    image: '/images/home/software-erp-integration.webp',
+    alt: 'WooCommerce and WordPress ERP integration workflow architecture',
+    imgTitle: 'OscarTechs Ireland — WooCommerce & ERP WordPress Integrations',
+    icon: Layers,
+    links: [
+      { label: 'WooCommerce Development', href: '/woocommerce-development-ireland/' },
+      { label: 'ERP Integrations', href: '/erp-integrations-ireland/' },
+    ],
+  },
+];
+
+const architectureChoices = [
+  {
+    num: '01',
+    title: 'Bespoke Gutenberg / ACF vs Page Builders',
+    detail:
+      'Heavy page builders (like unoptimised Elementor stacks) add DOM bloat and plugin fragility. Bespoke block themes give marketing teams clean reusable sections with fast Core Web Vitals.',
+    icon: Code,
+    href: '/web-design-ireland/',
+    cta: 'Compare Web Architectures',
+  },
+  {
+    num: '02',
+    title: 'Minimal-Plugin Security & Update Governance',
+    detail:
+      'Every extra plugin widens your attack surface. We replace redundant plugins with lean, version-controlled theme code and documented update workflows.',
+    icon: ShieldCheck,
+    href: '/website-maintenance-ireland/',
+    cta: 'Website Maintenance Ireland',
+  },
+  {
+    num: '03',
+    title: 'WooCommerce Storefronts Built for Margin',
+    detail:
+      'When you need full WordPress content alongside e-commerce ownership, we engineer WooCommerce checkouts, shipping rules, and stock sync cleanly.',
+    icon: Layers,
+    href: '/woocommerce-development-ireland/',
+    cta: 'WooCommerce Development',
+  },
+  {
+    num: '04',
+    title: 'SEO-Protected Rebuilds & Redirect Mapping',
+    detail:
+      'Before any legacy WordPress site is replaced, we audit indexed URLs, preserve high-performing content, and verify 301 redirects on staging.',
+    icon: Compass,
+    href: '/seo-services-ireland/',
+    cta: 'SEO Services Ireland',
+  },
+];
+
+const deliveryStages = [
+  {
+    step: '01',
+    title: 'Audit & URL Mapping',
+    detail: 'Review existing plugins, theme bloat, hosting, and indexed URLs before writing code.',
+  },
+  {
+    step: '02',
+    title: 'Block & Schema Design',
+    detail: 'Structure reusable Gutenberg/ACF blocks, clean templates, and JSON-LD schema.',
+  },
+  {
+    step: '03',
+    title: 'Custom Build & Staging',
+    detail: 'Develop lean PHP/block code, WebP assets, and CRM/ERP form or store integrations.',
+  },
+  {
+    step: '04',
+    title: 'Hardening & Launch',
+    detail: 'Verify 301 redirects, Core Web Vitals, backups, and editor training at handover.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Should we choose a bespoke WordPress block theme or a page builder like Elementor?',
+    a: 'For most growing Irish businesses, a bespoke Gutenberg/ACF block theme delivers much better page speed, cleaner HTML, and fewer breaking plugin updates than heavy visual page builders. We also rescue and optimise existing Elementor sites when a full rebuild is not yet needed.',
+  },
+  {
+    q: 'Can you fix a slow or plugin-heavy WordPress site without rebuilding everything?',
+    a: 'Yes. We can audit your current theme and plugin stack, remove redundant scripts, convert media to WebP, and refactor bottlenecks—or recommend a clean staged rebuild if legacy technical debt is too high.',
+  },
+  {
+    q: 'How do you protect our Google rankings during a WordPress migration?',
+    a: 'We crawl and map every existing URL, preserve canonical tags and metadata, test 301 redirects on staging, and verify Search Console coverage immediately after launch.',
+  },
+  {
+    q: 'Do we keep full admin and repository ownership after launch?',
+    a: 'Yes. You retain full ownership of your domain, WordPress admin, hosting environment, and theme codebase.',
+  },
+];
+
+const wpSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${siteUrl}/wordpress-development-ireland/#service`,
+  name: 'WordPress Development in Ireland',
+  serviceType: 'WordPress Development',
+  url: `${siteUrl}/wordpress-development-ireland/`,
+  provider: { '@id': `${siteUrl}/#organization` },
+  areaServed: { '@type': 'Country', name: 'Ireland' },
+  description:
+    'Custom WordPress development in Ireland: bespoke block themes, plugin audits, Core Web Vitals optimisation, WooCommerce, and SEO-safe migrations.',
+};
+---
+
+<BaseLayout
+  title="WordPress Developers & Development Ireland | OscarTechs"
+  description="Bespoke WordPress development in Ireland: custom block themes, plugin hygiene, Core Web Vitals speed, WooCommerce, and SEO-safe migrations."
+  canonicalUrl={`${siteUrl}/wordpress-development-ireland/`}
+  jsonLd={wpSchema}
+>
+  <!-- SECTION 1: Midnight Navy (#01031F) WordPress Hero -->
+  <section class="relative overflow-hidden bg-[#01031F] text-white border-b border-[#30234B]/70">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-grid-navy opacity-75"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-36 right-8 h-[28rem] w-[28rem] rounded-full bg-[#7040B6]/25 blur-[120px]"
+    ></div>
+
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative grid gap-12 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7">
+        <nav aria-label="Breadcrumb" class="animate-hero-1 text-xs text-[#A8A8B5] mb-5">
+          <ol class="flex items-center gap-2">
+            <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/services/" class="hover:text-white transition-colors">Services</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-white font-medium">WordPress Development</li>
+          </ol>
+        </nav>
+
+        <p class="animate-hero-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+          WordPress Development &middot; Republic of Ireland
+        </p>
+
+        <h1 class="animate-hero-2 mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] leading-[1.08]">
+          WordPress Development in Ireland &mdash; Bespoke Builds, Migrations &amp; Speed
+        </h1>
+
+        <p class="animate-hero-3 mt-6 text-base sm:text-lg text-[#A8A8B5] leading-relaxed max-w-2xl">
+          OscarTechs engineers lean, bespoke WordPress websites for Irish businesses—replacing bloated page builders and fragile plugin stacks with clean block editing, strong security, and fast Core Web Vitals.
+        </p>
+
+        <div class="animate-hero-4 mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.5)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request a WordPress Quote</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="#wp-approach"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1033]/95 border border-white/25 px-6 py-3.5 text-sm font-semibold text-white hover:border-white/55 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Explore WordPress Approach</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 animate-hero-3">
+        <div class="real-glass bento-card rounded-[28px] border border-[#30234B] p-6 sm:p-7 space-y-5 shadow-[0_24px_70px_rgba(0,0,0,0.5)]">
+          <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#01031F]">
+            <img
+              src="/images/home/web-ecommerce-showcase.webp"
+              alt="Custom WordPress website and WooCommerce storefront built by OscarTechs Ireland"
+              title="OscarTechs — WordPress Development in Ireland"
+              width="1280"
+              height="714"
+              class="w-full h-52 object-cover"
+            />
+          </div>
+
+          <div class="space-y-3">
+            <p class="text-xs font-mono uppercase tracking-widest text-[#9b6ee6]">
+              WordPress Engineering Focus
+            </p>
+            <ul class="space-y-2 text-sm text-[#D6D6E2]">
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Bespoke Gutenberg &amp; ACF block architectures</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Minimal-plugin hygiene &amp; security hardening</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>301 redirect-safe migrations &amp; WooCommerce sync</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Cloud White (#F5F5F8) Interactive Expanding Focus Strip + CTA after Section 2 -->
+  <section id="wp-approach" class="py-16 lg:py-24 bg-[#F5F5F8] bg-grid-cloud border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          WordPress Capabilities
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          Built Cleanly Without Plugin Bloat
+        </h2>
+        <p class="mt-3 text-base text-[#01031F]/75 leading-relaxed">
+          Hover or select any pillar below to inspect how OscarTechs builds, migrates, and optimises WordPress sites across Ireland.
+        </p>
+      </div>
+
+      <!-- Interactive Expanding Focus Strip -->
+      <div
+        id="wp-focus-strip"
+        class="reveal-card mt-12 grid gap-5 lg:flex lg:h-[460px] lg:gap-4"
+      >
+        {
+          wpPillars.map((item, idx) => {
+            const Icon = item.icon;
+            const isFirst = idx === 0;
+            return (
+              <article
+                data-focus-panel={idx}
+                data-active={isFirst ? 'true' : 'false'}
+                tabindex="0"
+                class={`focus-strip-card group relative overflow-hidden rounded-[28px] border bg-[#01031F] text-white cursor-pointer flex flex-col justify-between p-6 sm:p-7 ${
+                  isFirst
+                    ? 'border-[#9b6ee6]/70 shadow-[0_24px_60px_rgba(1,3,31,0.28)]'
+                    : 'border-[#30234B] hover:border-[#7040B6]/70'
+                }`}
+              >
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  title={item.imgTitle}
+                  width="1344"
+                  height="756"
+                  class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-data-[active=true]:opacity-95"
+                />
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#01031F] from-15% via-[#01031F]/85 via-50% to-[#01031F]/15"
+                ></div>
+
+                <div class="relative z-10 flex items-center justify-between gap-3">
+                  <span class="rounded-full bg-[#01031F]/75 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-xs font-semibold tracking-[0.2em] text-[#D8C6F7]">
+                    {item.num}
+                  </span>
+                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#01031F]/75 backdrop-blur-md border border-white/20 text-white shadow-md">
+                    <Icon class="h-5 w-5" />
+                  </span>
+                </div>
+
+                <div class="relative z-10 mt-10 lg:mt-0">
+                  <h3 class="text-lg sm:text-xl group-data-[active=true]:sm:text-2xl font-bold tracking-tight text-white leading-snug">
+                    {item.name}
+                  </h3>
+
+                  <div class="focus-strip-details-wrap">
+                    <div class="focus-strip-details-inner">
+                      <div class="pt-3 space-y-4">
+                        <p class="text-sm text-[#D6D6E2] leading-relaxed max-w-xl">
+                          {item.summary}
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                          {
+                            item.links.map((link) => (
+                              <a
+                                href={link.href}
+                                class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm px-4 py-2 text-xs font-semibold text-white hover:bg-[#7040B6] hover:border-[#9b6ee6] transition-colors"
+                              >
+                                <span>{link.label}</span>
+                                <ArrowRight class="h-3.5 w-3.5" />
+                              </a>
+                            ))
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <!-- CTA Button after Section 2 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-white px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div>
+          <p class="text-base font-semibold text-[#01031F]">Need a bespoke WordPress build, migration, or speed audit?</p>
+          <p class="text-sm text-[#01031F]/70 mt-0.5">Share your current WordPress URL and we will scope the cleanest path forward.</p>
+        </div>
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Request a Proposal</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Midnight Navy (#01031F) Architecture & Comparison Bento -->
+  <section class="bg-[#01031F] text-white py-16 lg:py-24 relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-grid-navy opacity-60"></div>
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="reveal-card flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+            Architecture Decisions
+          </p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Bespoke Block Themes vs Page Builders
+          </h2>
+        </div>
+        <a
+          href="/services/"
+          class="inline-flex items-center gap-2 rounded-full border border-[#30234B] bg-[#30234B]/40 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:border-[#7040B6] transition-colors shrink-0"
+        >
+          All Services &rarr;
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-12">
+        {
+          architectureChoices.map((item, idx) => {
+            const Icon = item.icon;
+            const spanClass = idx === 0 || idx === 3 ? 'md:col-span-7' : 'md:col-span-5';
+            return (
+              <article
+                class={`reveal-card real-glass bento-card relative rounded-[24px] border border-[#30234B]/90 p-7 sm:p-8 flex flex-col justify-between gap-5 hover:border-[#7040B6]/80 ${spanClass}`}
+                style={`transition-delay: ${idx * 120}ms;`}
+              >
+                <span aria-hidden="true" class="pointer-events-none select-none absolute right-6 top-4 font-['Sora'] text-5xl font-extrabold tracking-tight text-white/[0.04]">
+                  {item.num}
+                </span>
+                <div class="relative">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#30234B]/80 border border-[#7040B6]/40 text-[#9b6ee6]">
+                      <Icon class="h-5 w-5" />
+                    </span>
+                    <span class="text-xs font-mono font-semibold tracking-widest text-[#9b6ee6]">
+                      STANDARD {item.num}
+                    </span>
+                  </div>
+                  <h3 class="mt-5 text-xl font-bold text-white">{item.title}</h3>
+                  <p class="mt-2.5 text-sm sm:text-base text-[#D6D6E2] leading-relaxed">{item.detail}</p>
+                </div>
+                <div class="relative pt-4 border-t border-white/10">
+                  <a href={item.href} class="inline-flex items-center gap-2 text-xs font-semibold text-white hover:text-[#9b6ee6] transition-colors">
+                    <span>{item.cta}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Pure White (#FFFFFF) 4-Stage WordPress Delivery & City Links + CTA after Section 4 -->
+  <section class="py-16 lg:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Delivery Process
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          How Every WordPress Build Moves to Launch
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          deliveryStages.map((item, idx) => (
+            <div
+              class="reveal-card bento-card rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 hover:border-[#7040B6]/50"
+              style={`transition-delay: ${idx * 120}ms;`}
+            >
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#7040B6] text-sm font-bold text-white">
+                  {item.step}
+                </span>
+                <span class="h-px flex-1 ml-4 bg-gradient-to-r from-[#7040B6]/60 to-transparent" />
+              </div>
+              <h3 class="mt-5 text-lg font-semibold text-[#01031F]">{item.title}</h3>
+              <p class="mt-2.5 text-sm text-[#01031F]/75 leading-relaxed">{item.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Regional WordPress Links + CTA after Section 4 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+            <Compass class="h-4 w-4" />
+            <span>WordPress Development Across Ireland</span>
+          </div>
+          <p class="text-base font-semibold text-[#01031F]">
+            Explore city-specific WordPress development services
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="/wordpress-development-dublin/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Dublin</a>
+            <a href="/wordpress-development-cork/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Cork</a>
+            <a href="/wordpress-development-galway/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Galway</a>
+            <a href="/wordpress-development-limerick/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Limerick</a>
+            <a href="/wordpress-development-waterford/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Waterford</a>
+          </div>
+        </div>
+
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(112,64,182,0.35)] hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Start a Discovery Call</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Cloud White (#F5F5F8) WordPress FAQ -->
+  <section class="py-16 lg:py-20 bg-[#F5F5F8] text-[#01031F]">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="reveal-card lg:col-span-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Common Questions
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F]">
+          WordPress FAQ
+        </h2>
+        <p class="mt-3 text-sm text-[#01031F]/70 leading-relaxed">
+          Clear answers on bespoke themes, plugin hygiene, and SEO-safe migrations.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 space-y-3">
+        {
+          faqs.map((faq, idx) => (
+            <details
+              class="reveal-card group rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:shadow-md hover:border-[#7040B6]/40"
+              style={`transition-delay: ${idx * 110}ms;`}
+            >
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#01031F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6] rounded">
+                <span>{faq.q}</span>
+                <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F5F5F8] text-[#7040B6] text-lg leading-none group-open:rotate-45 transition-transform">
+                  +
+                </span>
+              </summary>
+              <p class="mt-4 text-sm text-[#01031F]/75 leading-relaxed">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Final Midnight Navy CTA -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card relative overflow-hidden rounded-3xl bg-[#01031F] px-8 py-12 sm:px-12 sm:py-16 text-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#7040B6]/35 blur-3xl"></div>
+        <div class="max-w-2xl relative">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+            Ready to Rebuild or Optimise Your WordPress Site?
+          </h2>
+          <p class="mt-3 text-[#A8A8B5]">
+            Tell us about your WordPress setup and goals to receive a practical engineering scope.
+          </p>
+        </div>
+        <div class="shrink-0 relative">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-4 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.45)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request a Proposal</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    @keyframes wp-fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-hero-1 { animation: wp-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+    .animate-hero-2 { animation: wp-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both; }
+    .animate-hero-3 { animation: wp-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.48s both; }
+    .animate-hero-4 { animation: wp-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both; }
+
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(26px);
+      transition:
+        opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.28s ease,
+        box-shadow 0.28s ease,
+        background-color 0.28s ease;
+    }
+
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 1024px) {
+      .focus-strip-card {
+        flex: 1 1 0%;
+        min-width: 0;
+        transition:
+          flex-grow 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.35s ease,
+          box-shadow 0.45s ease;
+      }
+
+      .focus-strip-card[data-active='true'] {
+        flex-grow: 2.6;
+      }
+
+      .focus-strip-details-wrap {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transform: translateY(10px);
+        transition:
+          grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.4s ease,
+          transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .focus-strip-card[data-active='true'] .focus-strip-details-wrap {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 0s, 0.12s, 0.08s;
+      }
+
+      .focus-strip-details-inner {
+        overflow: hidden;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-hero-1,
+      .animate-hero-2,
+      .animate-hero-3,
+      .animate-hero-4 {
+        animation: none !important;
+      }
+      .reveal-card {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      // Expanding Focus Strip interaction
+      const focusCards = Array.from(document.querySelectorAll('#wp-focus-strip [data-focus-panel]'));
+      const setActiveFocus = (idx) => {
+        focusCards.forEach((card, i) => {
+          const active = i === idx;
+          card.setAttribute('data-active', active ? 'true' : 'false');
+          card.classList.toggle('border-[#9b6ee6]/70', active);
+          card.classList.toggle('shadow-[0_24px_60px_rgba(1,3,31,0.28)]', active);
+          card.classList.toggle('border-[#30234B]', !active);
+        });
+      };
+
+      focusCards.forEach((card, idx) => {
+        card.addEventListener('click', (e) => {
+          if (!e.target.closest('a')) setActiveFocus(idx);
+        });
+        card.addEventListener('mouseenter', () => setActiveFocus(idx));
+        card.addEventListener('focus', () => setActiveFocus(idx));
+      });
+
+      const revealEls = Array.from(document.querySelectorAll('.reveal-card'));
+      if (revealEls.length > 0) {
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
+          );
+
+          revealEls.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.92) {
+              el.classList.add('is-visible');
+            } else {
+              io.observe(el);
+            }
+          });
+        } else {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
+      }
+
+      const bentoCards = document.querySelectorAll('.bento-card');
+      bentoCards.forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
