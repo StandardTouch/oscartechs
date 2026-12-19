@@ -1,0 +1,726 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Layers from '@lucide/astro/icons/layers';
+import Workflow from '@lucide/astro/icons/workflow';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import Cpu from '@lucide/astro/icons/cpu';
+import Activity from '@lucide/astro/icons/activity';
+import Compass from '@lucide/astro/icons/compass';
+
+const siteUrl = 'https://oscartechs.com';
+
+const odooCapabilities = [
+  {
+    num: '01',
+    name: 'Sales, CRM & Irish Accounting',
+    summary:
+      'Unify CRM pipelines, sales quotations, EUR/GBP invoicing, Irish VAT tax rules, and bank reconciliation inside a single clean Odoo configuration.',
+    image: '/images/odoo/odoo-sales-crm-finance.webp',
+    alt: 'Odoo Sales, CRM quotation cards, invoice approvals, and EUR/GBP accounting ledgers',
+    imgTitle: 'OscarTechs Ireland — Odoo Sales, CRM & Accounting',
+    icon: Layers,
+    links: [
+      { label: 'ERP Integrations', href: '/erp-integrations-ireland/' },
+      { label: 'Request Odoo Scope', href: '/contact/' },
+    ],
+  },
+  {
+    num: '02',
+    name: 'Inventory, Barcode & Manufacturing',
+    summary:
+      'Configure multi-warehouse stock routes, barcode-driven picking and packing, MRP bills of materials, and automated supplier replenishment.',
+    image: '/images/odoo/odoo-inventory-mrp.webp',
+    alt: 'Odoo warehouse stock cubes, barcode scanner beam, and manufacturing routing cards',
+    imgTitle: 'OscarTechs Ireland — Odoo Inventory, Barcode & MRP',
+    icon: Cpu,
+    links: [
+      { label: 'E-Commerce Development', href: '/ecommerce-development-ireland/' },
+      { label: 'ERPNext Implementation', href: '/erpnext-implementation-ireland/' },
+    ],
+  },
+  {
+    num: '03',
+    name: 'Staged Migration & UAT Proof',
+    summary:
+      'Cleanse customer, supplier, SKU, and opening balance records through staged dry-runs with documented User Acceptance Testing before live cutover.',
+    image: '/images/odoo/odoo-migration-staging.webp',
+    alt: 'Odoo data migration pipeline passing through staging validation and UAT sign-off',
+    imgTitle: 'OscarTechs Ireland — Staged Odoo Data Migration & UAT',
+    icon: ShieldCheck,
+    links: [
+      { label: 'Portfolio Blueprints', href: '/portfolio/' },
+      { label: 'How OscarTechs Works', href: '/about/' },
+    ],
+  },
+  {
+    num: '04',
+    name: 'Custom Modules, Portals & APIs',
+    summary:
+      'Build upgrade-safe Odoo Python modules, customer/supplier portals, and reliable API bridges to Shopify, WooCommerce, or custom web apps.',
+    image: '/images/odoo/odoo-custom-api-ecommerce.webp',
+    alt: 'Custom Odoo modules connected via API pipelines to e-commerce and web portals',
+    imgTitle: 'OscarTechs Ireland — Custom Odoo Modules & API Integrations',
+    icon: Workflow,
+    links: [
+      { label: 'Custom Software', href: '/custom-software-development-ireland/' },
+      { label: 'AI Automation', href: '/ai-automation-ireland/' },
+    ],
+  },
+];
+
+const odooAdvantages = [
+  {
+    num: '01',
+    title: 'Standard Odoo First — Minimal Custom Code',
+    detail:
+      'Over-customising Odoo breaks future upgrades. We map your Irish workflows to standard Odoo modules first and isolate any custom extensions cleanly.',
+    icon: Layers,
+    href: '/contact/',
+    cta: 'Scope Your Odoo Build',
+  },
+  {
+    num: '02',
+    title: 'Staged Rollout with Verifiable UAT Checkpoints',
+    detail:
+      'Every implementation progresses through clear milestones: discovery blueprint, staging sandbox, data dry-run, UAT sign-off, and supervised go-live.',
+    icon: ShieldCheck,
+    href: '/portfolio/',
+    cta: 'Explore Solution Blueprints',
+  },
+  {
+    num: '03',
+    title: 'Connected to Your E-Commerce & Web Stack',
+    detail:
+      'Our web engineers sync Odoo inventory, orders, and customer records cleanly with Shopify, WooCommerce, or custom B2B portals.',
+    icon: Workflow,
+    href: '/erp-integrations-ireland/',
+    cta: 'ERP Integrations Ireland',
+  },
+  {
+    num: '04',
+    title: 'Honest Guidance: Odoo vs ERPNext',
+    detail:
+      'Because OscarTechs implements both Odoo and ERPNext, we compare licensing, modules, and total cost of ownership transparently for your team.',
+    icon: Activity,
+    href: '/erpnext-implementation-ireland/',
+    cta: 'Compare with ERPNext',
+  },
+];
+
+const deliveryStages = [
+  {
+    step: '01',
+    title: 'Functional Scope & Fit',
+    detail: 'Audit current tools, chart of accounts, warehouse rules, and required Odoo apps.',
+  },
+  {
+    step: '02',
+    title: 'Staging & Prototype',
+    detail: 'Configure core modules in staging and demonstrate real quote-to-cash and stock flows.',
+  },
+  {
+    step: '03',
+    title: 'Migration & UAT Sign-Off',
+    detail: 'Run staged master-data imports, API tests, and role-by-role UAT verification.',
+  },
+  {
+    step: '04',
+    title: 'Training & Post-Launch Care',
+    detail: 'Deliver staff documentation, live cutover support, and upgrade-safe maintenance.',
+  },
+];
+
+const cityPages = [
+  { city: 'Dublin', slug: '/odoo-implementation-dublin/' },
+  { city: 'Cork', slug: '/odoo-implementation-cork/' },
+  { city: 'Galway', slug: '/odoo-implementation-galway/' },
+  { city: 'Limerick', slug: '/odoo-implementation-limerick/' },
+  { city: 'Waterford', slug: '/odoo-implementation-waterford/' },
+];
+
+const faqs = [
+  {
+    q: 'Should we choose Odoo Community, Odoo Enterprise, or ERPNext?',
+    a: 'It depends on which modules you need (such as Odoo Studio, Barcode, or full Accounting) and your user count. During discovery, we compare Odoo Community, Enterprise, and ERPNext side by side so you understand licensing before committing.',
+  },
+  {
+    q: 'How do you keep Odoo upgrades safe when customisations are needed?',
+    a: 'We configure standard Odoo features first and isolate any bespoke logic in clean, modular Python addons with version-controlled tests—avoiding fragile edits to core modules.',
+  },
+  {
+    q: 'Can you migrate our products, customers, and opening balances from Sage or Xero?',
+    a: 'Yes. We prepare clean import templates, run dry-run migrations in staging, and reconcile trial balances and stock counts with your team before go-live.',
+  },
+  {
+    q: 'Can Odoo sync orders and stock with Shopify or WooCommerce?',
+    a: 'Yes. We integrate Odoo with Shopify, WooCommerce, and custom B2B portals so stock levels, orders, and invoices stay aligned.',
+  },
+];
+
+const odooSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: `${siteUrl}/services/` },
+        { '@type': 'ListItem', position: 3, name: 'Odoo Implementation', item: `${siteUrl}/odoo-implementation-ireland/` },
+      ],
+    },
+    {
+      '@type': 'Service',
+      name: 'Odoo Implementation Ireland',
+      serviceType: 'Odoo ERP Consulting, Migration & Customisation',
+      provider: { '@id': `${siteUrl}/#organization` },
+      areaServed: { '@type': 'Country', name: 'Ireland' },
+      url: `${siteUrl}/odoo-implementation-ireland/`,
+      description:
+        'Odoo implementation in Ireland from OscarTechs: staged functional scope, Irish accounting & inventory setup, UAT-verified migration, and API integrations.',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Odoo Implementation Ireland | Staged ERP Rollout & Support | OscarTechs"
+  description="Odoo implementation partner in Ireland: functional scoping, Sales, Inventory, MRP & Irish Accounting setup, UAT-verified data migration, and e-commerce API integrations."
+  canonicalUrl={`${siteUrl}/odoo-implementation-ireland/`}
+  jsonLd={odooSchema}
+>
+  <!-- SECTION 1: Midnight Navy (#01031F) Odoo Hero -->
+  <section class="relative overflow-hidden bg-[#01031F] text-white border-b border-[#30234B]/70">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-grid-navy opacity-75"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-36 right-8 h-[28rem] w-[28rem] rounded-full bg-[#7040B6]/25 blur-[120px]"
+    ></div>
+
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative grid gap-12 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7">
+        <nav aria-label="Breadcrumb" class="animate-hero-1 text-xs text-[#A8A8B5] mb-5">
+          <ol class="flex items-center gap-2">
+            <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/services/" class="hover:text-white transition-colors">Services</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-white font-medium">Odoo Implementation</li>
+          </ol>
+        </nav>
+
+        <p class="animate-hero-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+          Odoo Implementation &middot; Republic of Ireland
+        </p>
+
+        <h1 class="animate-hero-2 mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] leading-[1.08]">
+          Odoo Implementation in Ireland Built with Staged Discipline
+        </h1>
+
+        <p class="animate-hero-3 mt-6 text-base sm:text-lg text-[#A8A8B5] leading-relaxed max-w-2xl">
+          OscarTechs delivers structured Odoo implementations for Irish businesses—configuring Sales, CRM, Inventory, MRP, and Accounting cleanly, verifying data migrations in staging, and connecting your storefront.
+        </p>
+
+        <div class="animate-hero-4 mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.5)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request an Odoo Scope Review</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="#odoo-capabilities"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1033]/95 border border-white/25 px-6 py-3.5 text-sm font-semibold text-white hover:border-white/55 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Explore Odoo Modules</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 animate-hero-3">
+        <div class="real-glass bento-card rounded-[28px] border border-[#30234B] p-6 sm:p-7 space-y-5 shadow-[0_24px_70px_rgba(0,0,0,0.5)]">
+          <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#01031F]">
+            <img
+              src="/images/odoo/odoo-hero-modules.webp"
+              alt="Modular Odoo ERP operations cockpit connecting Sales, Inventory, Accounting, and CRM"
+              title="OscarTechs Ireland — Modular Odoo ERP Implementation"
+              width="1344"
+              height="756"
+              loading="eager"
+              class="w-full h-52 object-cover"
+            />
+          </div>
+
+          <div class="space-y-3">
+            <p class="text-xs font-mono uppercase tracking-widest text-[#9b6ee6]">
+              Staged Delivery &amp; UAT Proof
+            </p>
+            <ul class="space-y-2 text-sm text-[#D6D6E2]">
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Standard Odoo configuration before custom modules</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Staged data migration &amp; role-based UAT sign-off</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Clean API sync with Shopify, WooCommerce &amp; portals</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Cloud White (#F5F5F8) Interactive Expanding Focus Strip + CTA after Section 2 -->
+  <section id="odoo-capabilities" class="py-16 lg:py-24 bg-[#F5F5F8] bg-grid-cloud border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Odoo Capabilities
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          Core Odoo Modules Configured Without Bloat
+        </h2>
+        <p class="mt-3 text-base text-[#01031F]/75 leading-relaxed">
+          Hover or select any capability below to inspect how OscarTechs structures Odoo rollouts, migrations, and API integrations for Irish teams.
+        </p>
+      </div>
+
+      <div
+        id="odoo-focus-strip"
+        class="reveal-card mt-12 grid gap-5 lg:flex lg:h-[460px] lg:gap-4"
+      >
+        {
+          odooCapabilities.map((item, idx) => {
+            const Icon = item.icon;
+            const isFirst = idx === 0;
+            return (
+              <article
+                data-focus-panel={idx}
+                data-active={isFirst ? 'true' : 'false'}
+                tabindex="0"
+                class={`focus-strip-card group relative overflow-hidden rounded-[28px] border bg-[#01031F] text-white cursor-pointer flex flex-col justify-between p-6 sm:p-7 ${
+                  isFirst
+                    ? 'border-[#9b6ee6]/70 shadow-[0_24px_60px_rgba(1,3,31,0.28)]'
+                    : 'border-[#30234B] hover:border-[#7040B6]/70'
+                }`}
+              >
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  title={item.imgTitle}
+                  width="1344"
+                  height="756"
+                  class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-data-[active=true]:opacity-95"
+                />
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#01031F] from-15% via-[#01031F]/85 via-50% to-[#01031F]/15"
+                ></div>
+
+                <div class="relative z-10 flex items-center justify-between gap-3">
+                  <span class="rounded-full bg-[#01031F]/75 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-xs font-semibold tracking-[0.2em] text-[#D8C6F7]">
+                    {item.num}
+                  </span>
+                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#01031F]/75 backdrop-blur-md border border-white/20 text-white shadow-md">
+                    <Icon class="h-5 w-5" />
+                  </span>
+                </div>
+
+                <div class="relative z-10 mt-10 lg:mt-0">
+                  <h3 class="text-lg sm:text-xl group-data-[active=true]:sm:text-2xl font-bold tracking-tight text-white leading-snug">
+                    {item.name}
+                  </h3>
+
+                  <div class="focus-strip-details-wrap">
+                    <div class="focus-strip-details-inner">
+                      <div class="pt-3 space-y-4">
+                        <p class="text-sm text-[#D6D6E2] leading-relaxed max-w-xl">
+                          {item.summary}
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                          {
+                            item.links.map((link) => (
+                              <a
+                                href={link.href}
+                                class="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-[#7040B6] border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors"
+                              >
+                                <span>{link.label}</span>
+                                <span aria-hidden="true">&rarr;</span>
+                              </a>
+                            ))
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <!-- CTA after Section 2 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-white px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div>
+          <p class="text-base font-semibold text-[#01031F]">
+            Evaluating Odoo Community, Odoo Enterprise, or ERPNext for your Irish business?
+          </p>
+          <p class="mt-0.5 text-sm text-[#01031F]/70">
+            Share your required modules and user count for an honest functional scope and stage plan.
+          </p>
+        </div>
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Request Odoo Scope</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Midnight Navy (#01031F) Why OscarTechs Odoo Bento -->
+  <section class="bg-[#01031F] text-white py-16 lg:py-24 relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-grid-navy opacity-60"></div>
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="reveal-card flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+            Why OscarTechs Odoo
+          </p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Clean Implementations Built to Upgrade Smoothly
+          </h2>
+        </div>
+        <a
+          href="/services/"
+          class="inline-flex items-center gap-2 rounded-full border border-[#30234B] bg-[#30234B]/40 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:border-[#7040B6] transition-colors shrink-0"
+        >
+          All Services &rarr;
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-12">
+        {
+          odooAdvantages.map((item, idx) => {
+            const Icon = item.icon;
+            const spanClass = idx === 0 || idx === 3 ? 'md:col-span-7' : 'md:col-span-5';
+            return (
+              <article
+                class={`reveal-card real-glass bento-card relative rounded-[24px] border border-[#30234B]/90 p-7 sm:p-8 flex flex-col justify-between gap-5 hover:border-[#7040B6]/80 ${spanClass}`}
+                style={`transition-delay: ${idx * 120}ms;`}
+              >
+                <span aria-hidden="true" class="pointer-events-none select-none absolute right-6 top-4 font-['Sora'] text-5xl font-extrabold tracking-tight text-white/[0.04]">
+                  {item.num}
+                </span>
+                <div class="relative">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#30234B]/80 border border-[#7040B6]/40 text-[#9b6ee6]">
+                      <Icon class="h-5 w-5" />
+                    </span>
+                    <span class="text-xs font-mono font-semibold tracking-widest text-[#9b6ee6]">
+                      ADVANTAGE {item.num}
+                    </span>
+                  </div>
+                  <h3 class="mt-5 text-xl font-bold text-white">{item.title}</h3>
+                  <p class="mt-2.5 text-sm sm:text-base text-[#D6D6E2] leading-relaxed">{item.detail}</p>
+                </div>
+                <div class="relative pt-4 border-t border-white/10">
+                  <a href={item.href} class="inline-flex items-center gap-2 text-xs font-semibold text-white hover:text-[#9b6ee6] transition-colors">
+                    <span>{item.cta}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Pure White (#FFFFFF) Delivery Roadmap & City Links + CTA after Section 4 -->
+  <section class="py-16 lg:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Implementation Stages
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          How Odoo Projects Move From Scope to Go-Live
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          deliveryStages.map((stage, idx) => (
+            <div
+              class="reveal-card bento-card rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 hover:border-[#7040B6]/50"
+              style={`transition-delay: ${idx * 120}ms;`}
+            >
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#7040B6] text-sm font-bold text-white">
+                  {stage.step}
+                </span>
+                <span class="h-px flex-1 ml-4 bg-gradient-to-r from-[#7040B6]/60 to-transparent" />
+              </div>
+              <h3 class="mt-5 text-lg font-semibold text-[#01031F]">{stage.title}</h3>
+              <p class="mt-2.5 text-sm text-[#01031F]/75 leading-relaxed">{stage.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Regional City Links + CTA after Section 4 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+            <Compass class="h-4 w-4" />
+            <span>Odoo Across Ireland</span>
+          </div>
+          <p class="text-base font-semibold text-[#01031F]">
+            Explore city-specific Odoo implementation across Ireland
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            {
+              cityPages.map((item) => (
+                <a
+                  href={item.slug}
+                  class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors"
+                >
+                  {item.city}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(112,64,182,0.35)] hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Start a Discovery Call</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Cloud White (#F5F5F8) FAQ -->
+  <section class="py-16 lg:py-20 bg-[#F5F5F8] text-[#01031F]">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="reveal-card lg:col-span-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Common Questions
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F]">
+          Odoo Implementation FAQ
+        </h2>
+        <p class="mt-3 text-sm text-[#01031F]/70 leading-relaxed">
+          Clear answers on Odoo licensing, upgrade-safe customisations, data migration, and storefront sync.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 space-y-3">
+        {
+          faqs.map((faq, idx) => (
+            <details
+              class="reveal-card group rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:shadow-md hover:border-[#7040B6]/40"
+              style={`transition-delay: ${idx * 110}ms;`}
+            >
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#01031F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6] rounded">
+                <span>{faq.q}</span>
+                <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F5F5F8] text-[#7040B6] text-lg leading-none group-open:rotate-45 transition-transform">
+                  +
+                </span>
+              </summary>
+              <p class="mt-4 text-sm text-[#01031F]/75 leading-relaxed">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Final Midnight Navy CTA -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card relative overflow-hidden rounded-3xl bg-[#01031F] px-8 py-12 sm:px-12 sm:py-16 text-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#7040B6]/35 blur-3xl"></div>
+        <div class="max-w-2xl relative">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+            Ready for a Clean, Staged Odoo Rollout?
+          </h2>
+          <p class="mt-3 text-[#A8A8B5]">
+            Share your current systems, team size, and priority modules. We will map out a practical implementation plan with UAT milestones.
+          </p>
+        </div>
+        <div class="shrink-0 relative">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-4 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.45)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request a Proposal</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @keyframes fadeUpIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-hero-1 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+  .animate-hero-2 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+  .animate-hero-3 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both; }
+  .animate-hero-4 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
+
+  .reveal-card {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+    transition:
+      opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-card.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .focus-strip-card {
+    transition:
+      flex-grow 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.35s ease,
+      box-shadow 0.45s ease;
+  }
+
+  .focus-strip-details-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.42s ease;
+  }
+  .focus-strip-details-inner {
+    overflow: hidden;
+  }
+  .focus-strip-card[data-active='true'] .focus-strip-details-wrap {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition-delay: 0.08s;
+  }
+
+  @media (min-width: 1024px) {
+    .focus-strip-card {
+      flex: 1 1 0%;
+      min-width: 0;
+    }
+    .focus-strip-card[data-active='true'] {
+      flex-grow: 2.6;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-hero-1,
+    .animate-hero-2,
+    .animate-hero-3,
+    .animate-hero-4 {
+      animation: none;
+      opacity: 1;
+    }
+    .reveal-card {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .focus-strip-card,
+    .focus-strip-details-wrap {
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const cards = Array.from(document.querySelectorAll('.reveal-card'));
+    if (cards.length) {
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target;
+              const delay = Number(el.getAttribute('data-reveal-delay') || '0');
+              setTimeout(() => el.classList.add('is-visible'), delay);
+              observer.unobserve(el);
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+        cards.forEach((c) => observer.observe(c));
+      } else {
+        cards.forEach((c) => c.classList.add('is-visible'));
+      }
+    }
+
+    const focusStrip = document.getElementById('odoo-focus-strip');
+    if (focusStrip) {
+      const panels = Array.from(focusStrip.querySelectorAll('[data-focus-panel]'));
+      const setActive = (target) => {
+        panels.forEach((panel) => {
+          const isTarget = panel === target;
+          panel.setAttribute('data-active', isTarget ? 'true' : 'false');
+          panel.classList.toggle('border-[#9b6ee6]/70', isTarget);
+          panel.classList.toggle('shadow-[0_24px_60px_rgba(1,3,31,0.28)]', isTarget);
+          panel.classList.toggle('border-[#30234B]', !isTarget);
+        });
+      };
+
+      panels.forEach((panel) => {
+        panel.addEventListener('click', (e) => {
+          if (e.target && e.target.closest('a')) return;
+          setActive(panel);
+        });
+        panel.addEventListener('mouseenter', () => setActive(panel));
+        panel.addEventListener('focus', () => setActive(panel));
+        panel.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setActive(panel);
+          }
+        });
+      });
+    }
+  })();
+</script>

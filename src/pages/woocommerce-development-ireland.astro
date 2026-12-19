@@ -1,0 +1,701 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShoppingBag from '@lucide/astro/icons/shopping-bag';
+import CreditCard from '@lucide/astro/icons/credit-card';
+import Layers from '@lucide/astro/icons/layers';
+import Zap from '@lucide/astro/icons/zap';
+import Compass from '@lucide/astro/icons/compass';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+
+const siteUrl = 'https://oscartechs.com';
+
+const wooPillars = [
+  {
+    num: '01',
+    name: 'Custom WooCommerce Storefronts',
+    summary:
+      'Bespoke WordPress & WooCommerce templates built without bloated page builders, giving you full code ownership and fast product discovery.',
+    image: '/images/ecommerce/ecommerce-storefronts.webp',
+    alt: 'Custom WooCommerce desktop storefront and mobile cart drawer UI',
+    imgTitle: 'OscarTechs Ireland — Custom WooCommerce Storefronts',
+    icon: ShoppingBag,
+    links: [
+      { label: 'WordPress Development', href: '/wordpress-development-ireland/' },
+      { label: 'Shopify vs WooCommerce', href: '/shopify-vs-woocommerce-ireland/' },
+    ],
+  },
+  {
+    num: '02',
+    name: 'Irish VAT, Shipping & Checkout QA',
+    summary:
+      'Clean Stripe/card payment flows, Republic of Ireland & EU VAT classes, courier weight/zone rules, and staged checkout verification.',
+    image: '/images/ecommerce/ecommerce-checkout-vat.webp',
+    alt: 'WooCommerce checkout QA, Irish VAT calculation, and courier shipping flow',
+    imgTitle: 'OscarTechs Ireland — WooCommerce Checkout, VAT & Shipping QA',
+    icon: CreditCard,
+    links: [
+      { label: 'E-Commerce Development', href: '/ecommerce-development-ireland/' },
+      { label: 'Shopify Development', href: '/shopify-development-ireland/' },
+    ],
+  },
+  {
+    num: '03',
+    name: 'ERP, POS & Stock Synchronisation',
+    summary:
+      'Sync WooCommerce orders, customer pricing, and inventory levels directly with ERPNext, Odoo, or retail POS systems via reliable APIs.',
+    image: '/images/ecommerce/ecommerce-erp-pos-sync.webp',
+    alt: 'WooCommerce store synchronised with ERP inventory and retail POS terminals',
+    imgTitle: 'OscarTechs Ireland — WooCommerce ERP & POS Integrations',
+    icon: Layers,
+    links: [
+      { label: 'ERP Integrations', href: '/erp-integrations-ireland/' },
+      { label: 'POS Integration', href: '/pos-integration-ireland/' },
+    ],
+  },
+  {
+    num: '04',
+    name: 'Plugin Hygiene, Speed & Staging',
+    summary:
+      'Audit heavy WooCommerce extensions, optimise database queries and cart fragments, and test every update safely on staging first.',
+    image: '/images/maintenance/maintenance-staging-updates.webp',
+    alt: 'Staging-first WooCommerce update pipeline and performance verification',
+    imgTitle: 'OscarTechs Ireland — WooCommerce Performance & Staging Updates',
+    icon: Zap,
+    links: [
+      { label: 'Website Maintenance', href: '/website-maintenance-ireland/' },
+      { label: 'SEO Services Ireland', href: '/seo-services-ireland/' },
+    ],
+  },
+];
+
+const wooAdvantages = [
+  {
+    num: '01',
+    title: 'Full Ownership Without Platform Transaction Fees',
+    detail:
+      'WooCommerce runs on your WordPress environment with full database, code, and checkout ownership—making it ideal for content-rich brands and custom B2B rules.',
+    icon: ShieldCheck,
+    href: '/shopify-vs-woocommerce-ireland/',
+    cta: 'Compare Shopify vs WooCommerce',
+  },
+  {
+    num: '02',
+    title: 'Lean Extensions Over Plugin Sprawl',
+    detail:
+      'Uncontrolled WooCommerce plugins slow down checkouts and break updates. We audit extensions and replace redundant add-ons with clean, version-controlled code.',
+    icon: Zap,
+    href: '/wordpress-development-ireland/',
+    cta: 'WordPress Development',
+  },
+  {
+    num: '03',
+    title: 'B2B Trade Pricing & Custom Checkout Logic',
+    detail:
+      'Support customer-specific price tiers, VAT-number validation, bulk SKU ordering, and custom shipping calculators without brittle workarounds.',
+    icon: CreditCard,
+    href: '/custom-software-development-ireland/',
+    cta: 'Custom Software Ireland',
+  },
+  {
+    num: '04',
+    title: 'Staging-First Maintenance & ERP Sync',
+    detail:
+      'Every WooCommerce core and extension update is tested on staging with checkout and ERPNext/Odoo webhook verification before going live.',
+    icon: Layers,
+    href: '/website-maintenance-ireland/',
+    cta: 'Website Maintenance Ireland',
+  },
+];
+
+const deliveryStages = [
+  {
+    step: '01',
+    title: 'Store & Plugin Audit',
+    detail: 'Review catalogue structure, extensions, Irish VAT/shipping rules, and database health.',
+  },
+  {
+    step: '02',
+    title: 'Custom Theme & UX',
+    detail: 'Design fast mobile product filtering, clean cart flows, and lean block templates.',
+  },
+  {
+    step: '03',
+    title: 'Build & ERP Integration',
+    detail: 'Configure payments, shipping zones, 301 redirects, and ERPNext/Odoo or POS sync.',
+  },
+  {
+    step: '04',
+    title: 'Checkout QA & Handover',
+    detail: 'Verify live Stripe/card payments, staging workflows, backups, and team training.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'When is WooCommerce better than Shopify for an Irish online store?',
+    a: 'WooCommerce is often the better fit if your business already relies heavily on WordPress content, needs custom checkout/B2B logic without app limits, or wants full database and hosting ownership.',
+  },
+  {
+    q: 'Can you speed up a slow or plugin-heavy WooCommerce store?',
+    a: 'Yes. We audit installed extensions, remove render-blocking scripts, optimise cart fragments and database queries, and convert product media to WebP.',
+  },
+  {
+    q: 'Can you connect WooCommerce with ERPNext, Odoo, or our retail POS?',
+    a: 'Yes. We build reliable REST/webhook integrations that sync SKUs, stock counts, pricing, and orders between WooCommerce and ERPNext, Odoo, or POS systems.',
+  },
+  {
+    q: 'How do you keep WooCommerce updates from breaking our live checkout?',
+    a: 'We apply WordPress, WooCommerce, and payment extension updates on a staging clone first and run checkout verification before deploying to production.',
+  },
+];
+
+const wooSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${siteUrl}/woocommerce-development-ireland/#service`,
+  name: 'WooCommerce Development in Ireland',
+  serviceType: 'WooCommerce Development',
+  url: `${siteUrl}/woocommerce-development-ireland/`,
+  provider: { '@id': `${siteUrl}/#organization` },
+  areaServed: { '@type': 'Country', name: 'Ireland' },
+  description:
+    'WooCommerce development in Ireland: custom WordPress storefronts, plugin audits, Core Web Vitals speed, Irish VAT & shipping, and ERP/POS sync.',
+};
+---
+
+<BaseLayout
+  title="WooCommerce Developers & Development Ireland | OscarTechs"
+  description="WooCommerce development in Ireland: bespoke WordPress storefronts, plugin hygiene, Core Web Vitals speed, Irish VAT & shipping, and ERP/POS integrations."
+  canonicalUrl={`${siteUrl}/woocommerce-development-ireland/`}
+  jsonLd={wooSchema}
+>
+  <!-- SECTION 1: Midnight Navy (#01031F) WooCommerce Hero -->
+  <section class="relative overflow-hidden bg-[#01031F] text-white border-b border-[#30234B]/70">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-grid-navy opacity-75"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-36 right-8 h-[28rem] w-[28rem] rounded-full bg-[#7040B6]/25 blur-[120px]"
+    ></div>
+
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative grid gap-12 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7">
+        <nav aria-label="Breadcrumb" class="animate-hero-1 text-xs text-[#A8A8B5] mb-5">
+          <ol class="flex items-center gap-2">
+            <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/services/" class="hover:text-white transition-colors">Services</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-white font-medium">WooCommerce Development</li>
+          </ol>
+        </nav>
+
+        <p class="animate-hero-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+          WooCommerce Development &middot; Republic of Ireland
+        </p>
+
+        <h1 class="animate-hero-2 mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] leading-[1.08]">
+          WooCommerce Development in Ireland Built for Speed and Ownership
+        </h1>
+
+        <p class="animate-hero-3 mt-6 text-base sm:text-lg text-[#A8A8B5] leading-relaxed max-w-2xl">
+          OscarTechs engineers lean, high-converting WooCommerce stores for Irish businesses—combining custom WordPress storefronts, plugin hygiene, Irish VAT/shipping accuracy, and ERP stock sync.
+        </p>
+
+        <div class="animate-hero-4 mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.5)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request a WooCommerce Quote</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="/shopify-vs-woocommerce-ireland/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1033]/95 border border-white/25 px-6 py-3.5 text-sm font-semibold text-white hover:border-white/55 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Shopify vs WooCommerce</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 animate-hero-3">
+        <div class="real-glass bento-card rounded-[28px] border border-[#30234B] p-6 sm:p-7 space-y-5 shadow-[0_24px_70px_rgba(0,0,0,0.5)]">
+          <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#01031F]">
+            <img
+              src="/images/home/web-ecommerce-showcase.webp"
+              alt="Custom WooCommerce storefront and WordPress e-commerce architecture"
+              title="OscarTechs — WooCommerce Development in Ireland"
+              width="1280"
+              height="714"
+              class="w-full h-52 object-cover"
+            />
+          </div>
+
+          <div class="space-y-3">
+            <p class="text-xs font-mono uppercase tracking-widest text-[#9b6ee6]">
+              WooCommerce Engineering Focus
+            </p>
+            <ul class="space-y-2 text-sm text-[#D6D6E2]">
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Custom themes with lean plugin governance</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Irish EUR VAT, shipping &amp; Stripe checkout QA</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>ERPNext, Odoo &amp; retail POS stock synchronisation</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Cloud White (#F5F5F8) Expanding Focus Strip + CTA after Section 2 -->
+  <section id="woo-capabilities" class="py-16 lg:py-24 bg-[#F5F5F8] bg-grid-cloud border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          WooCommerce Capabilities
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          Fast, Maintainable WordPress Commerce
+        </h2>
+        <p class="mt-3 text-base text-[#01031F]/75 leading-relaxed">
+          Explore the four pillars behind our custom WooCommerce storefronts, checkout QA, and ERP integrations in Ireland.
+        </p>
+      </div>
+
+      <!-- Interactive Expanding Focus Strip -->
+      <div
+        id="woo-focus-strip"
+        class="reveal-card mt-12 grid gap-5 lg:flex lg:h-[460px] lg:gap-4"
+      >
+        {
+          wooPillars.map((item, idx) => {
+            const Icon = item.icon;
+            const isFirst = idx === 0;
+            return (
+              <article
+                data-focus-panel={idx}
+                data-active={isFirst ? 'true' : 'false'}
+                tabindex="0"
+                class={`focus-strip-card group relative overflow-hidden rounded-[28px] border bg-[#01031F] text-white cursor-pointer flex flex-col justify-between p-6 sm:p-7 ${
+                  isFirst
+                    ? 'border-[#9b6ee6]/70 shadow-[0_24px_60px_rgba(1,3,31,0.28)]'
+                    : 'border-[#30234B] hover:border-[#7040B6]/70'
+                }`}
+              >
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  title={item.imgTitle}
+                  width="1344"
+                  height="756"
+                  class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-data-[active=true]:opacity-95"
+                />
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#01031F] from-15% via-[#01031F]/85 via-50% to-[#01031F]/15"
+                ></div>
+
+                <div class="relative z-10 flex items-center justify-between gap-3">
+                  <span class="rounded-full bg-[#01031F]/75 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-xs font-semibold tracking-[0.2em] text-[#D8C6F7]">
+                    {item.num}
+                  </span>
+                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#01031F]/75 backdrop-blur-md border border-white/20 text-white shadow-md">
+                    <Icon class="h-5 w-5" />
+                  </span>
+                </div>
+
+                <div class="relative z-10 mt-10 lg:mt-0">
+                  <h3 class="text-lg sm:text-xl group-data-[active=true]:sm:text-2xl font-bold tracking-tight text-white leading-snug">
+                    {item.name}
+                  </h3>
+
+                  <div class="focus-strip-details-wrap">
+                    <div class="focus-strip-details-inner">
+                      <div class="pt-3 space-y-4">
+                        <p class="text-sm text-[#D6D6E2] leading-relaxed max-w-xl">
+                          {item.summary}
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                          {
+                            item.links.map((link) => (
+                              <a
+                                href={link.href}
+                                class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm px-4 py-2 text-xs font-semibold text-white hover:bg-[#7040B6] hover:border-[#9b6ee6] transition-colors"
+                              >
+                                <span>{link.label}</span>
+                                <ArrowRight class="h-3.5 w-3.5" />
+                              </a>
+                            ))
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <!-- CTA Button after Section 2 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-white px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div>
+          <p class="text-base font-semibold text-[#01031F]">Building a new WooCommerce store or fixing a slow existing checkout?</p>
+          <p class="text-sm text-[#01031F]/70 mt-0.5">Share your store URL and integration goals for a clear technical recommendation.</p>
+        </div>
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Request a Proposal</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Midnight Navy (#01031F) WooCommerce Engineering Bento -->
+  <section class="bg-[#01031F] text-white py-16 lg:py-24 relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-grid-navy opacity-60"></div>
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="reveal-card flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+            Storefront Discipline
+          </p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            WooCommerce Without Plugin Sprawl
+          </h2>
+        </div>
+        <a
+          href="/services/"
+          class="inline-flex items-center gap-2 rounded-full border border-[#30234B] bg-[#30234B]/40 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:border-[#7040B6] transition-colors shrink-0"
+        >
+          All Services &rarr;
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-12">
+        {
+          wooAdvantages.map((item, idx) => {
+            const Icon = item.icon;
+            const spanClass = idx === 0 || idx === 3 ? 'md:col-span-7' : 'md:col-span-5';
+            return (
+              <article
+                class={`reveal-card real-glass bento-card relative rounded-[24px] border border-[#30234B]/90 p-7 sm:p-8 flex flex-col justify-between gap-5 hover:border-[#7040B6]/80 ${spanClass}`}
+                style={`transition-delay: ${idx * 120}ms;`}
+              >
+                <span aria-hidden="true" class="pointer-events-none select-none absolute right-6 top-4 font-['Sora'] text-5xl font-extrabold tracking-tight text-white/[0.04]">
+                  {item.num}
+                </span>
+                <div class="relative">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#30234B]/80 border border-[#7040B6]/40 text-[#9b6ee6]">
+                      <Icon class="h-5 w-5" />
+                    </span>
+                    <span class="text-xs font-mono font-semibold tracking-widest text-[#9b6ee6]">
+                      WOO {item.num}
+                    </span>
+                  </div>
+                  <h3 class="mt-5 text-xl font-bold text-white">{item.title}</h3>
+                  <p class="mt-2.5 text-sm sm:text-base text-[#D6D6E2] leading-relaxed">{item.detail}</p>
+                </div>
+                <div class="relative pt-4 border-t border-white/10">
+                  <a href={item.href} class="inline-flex items-center gap-2 text-xs font-semibold text-white hover:text-[#9b6ee6] transition-colors">
+                    <span>{item.cta}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Pure White (#FFFFFF) 4-Stage WooCommerce Delivery & City Links + CTA after Section 4 -->
+  <section class="py-16 lg:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Delivery Process
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          From Store Audit to Clean WooCommerce Launch
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          deliveryStages.map((item, idx) => (
+            <div
+              class="reveal-card bento-card rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 hover:border-[#7040B6]/50"
+              style={`transition-delay: ${idx * 120}ms;`}
+            >
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#7040B6] text-sm font-bold text-white">
+                  {item.step}
+                </span>
+                <span class="h-px flex-1 ml-4 bg-gradient-to-r from-[#7040B6]/60 to-transparent" />
+              </div>
+              <h3 class="mt-5 text-lg font-semibold text-[#01031F]">{item.title}</h3>
+              <p class="mt-2.5 text-sm text-[#01031F]/75 leading-relaxed">{item.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Regional WooCommerce Links + CTA after Section 4 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+            <Compass class="h-4 w-4" />
+            <span>WooCommerce Development Across Ireland</span>
+          </div>
+          <p class="text-base font-semibold text-[#01031F]">
+            Explore city-specific WooCommerce development services
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="/woocommerce-development-dublin/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Dublin</a>
+            <a href="/woocommerce-development-cork/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Cork</a>
+            <a href="/woocommerce-development-galway/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Galway</a>
+            <a href="/woocommerce-development-limerick/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Limerick</a>
+            <a href="/woocommerce-development-waterford/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Waterford</a>
+          </div>
+        </div>
+
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(112,64,182,0.35)] hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Start a Discovery Call</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Cloud White (#F5F5F8) WooCommerce FAQ -->
+  <section class="py-16 lg:py-20 bg-[#F5F5F8] text-[#01031F]">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="reveal-card lg:col-span-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Common Questions
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F]">
+          WooCommerce FAQ
+        </h2>
+        <p class="mt-3 text-sm text-[#01031F]/70 leading-relaxed">
+          Clear answers on WooCommerce speed, B2B rules, staging updates, and ERP sync.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 space-y-3">
+        {
+          faqs.map((faq, idx) => (
+            <details
+              class="reveal-card group rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:shadow-md hover:border-[#7040B6]/40"
+              style={`transition-delay: ${idx * 110}ms;`}
+            >
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#01031F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6] rounded">
+                <span>{faq.q}</span>
+                <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F5F5F8] text-[#7040B6] text-lg leading-none group-open:rotate-45 transition-transform">
+                  +
+                </span>
+              </summary>
+              <p class="mt-4 text-sm text-[#01031F]/75 leading-relaxed">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Final Midnight Navy CTA -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card relative overflow-hidden rounded-3xl bg-[#01031F] px-8 py-12 sm:px-12 sm:py-16 text-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#7040B6]/35 blur-3xl"></div>
+        <div class="max-w-2xl relative">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+            Ready to Upgrade Your WooCommerce Store?
+          </h2>
+          <p class="mt-3 text-[#A8A8B5]">
+            Share your store URL, product count, and integration goals to get a clear WooCommerce scope.
+          </p>
+        </div>
+        <div class="shrink-0 relative">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-4 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.45)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request a Proposal</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    @keyframes woo-fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-hero-1 { animation: woo-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+    .animate-hero-2 { animation: woo-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both; }
+    .animate-hero-3 { animation: woo-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.48s both; }
+    .animate-hero-4 { animation: woo-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both; }
+
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(26px);
+      transition:
+        opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.28s ease,
+        box-shadow 0.28s ease,
+        background-color 0.28s ease;
+    }
+
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 1024px) {
+      .focus-strip-card {
+        flex: 1 1 0%;
+        min-width: 0;
+        transition:
+          flex-grow 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.35s ease,
+          box-shadow 0.45s ease;
+      }
+
+      .focus-strip-card[data-active='true'] {
+        flex-grow: 2.6;
+      }
+
+      .focus-strip-details-wrap {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transform: translateY(10px);
+        transition:
+          grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.4s ease,
+          transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .focus-strip-card[data-active='true'] .focus-strip-details-wrap {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 0s, 0.12s, 0.08s;
+      }
+
+      .focus-strip-details-inner {
+        overflow: hidden;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-hero-1,
+      .animate-hero-2,
+      .animate-hero-3,
+      .animate-hero-4 {
+        animation: none !important;
+      }
+      .reveal-card {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      // Expanding Focus Strip interaction
+      const focusCards = Array.from(document.querySelectorAll('#woo-focus-strip [data-focus-panel]'));
+      const setActiveFocus = (idx) => {
+        focusCards.forEach((card, i) => {
+          const active = i === idx;
+          card.setAttribute('data-active', active ? 'true' : 'false');
+          card.classList.toggle('border-[#9b6ee6]/70', active);
+          card.classList.toggle('shadow-[0_24px_60px_rgba(1,3,31,0.28)]', active);
+          card.classList.toggle('border-[#30234B]', !active);
+        });
+      };
+
+      focusCards.forEach((card, idx) => {
+        card.addEventListener('click', (e) => {
+          if (!e.target.closest('a')) setActiveFocus(idx);
+        });
+        card.addEventListener('mouseenter', () => setActiveFocus(idx));
+        card.addEventListener('focus', () => setActiveFocus(idx));
+      });
+
+      const revealEls = Array.from(document.querySelectorAll('.reveal-card'));
+      if (revealEls.length > 0) {
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
+          );
+
+          revealEls.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.92) {
+              el.classList.add('is-visible');
+            } else {
+              io.observe(el);
+            }
+          });
+        } else {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
+      }
+
+      const bentoCards = document.querySelectorAll('.bento-card');
+      bentoCards.forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

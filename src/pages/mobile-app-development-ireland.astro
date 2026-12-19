@@ -1,0 +1,701 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Smartphone from '@lucide/astro/icons/smartphone';
+import Workflow from '@lucide/astro/icons/workflow';
+import Layers from '@lucide/astro/icons/layers';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import Compass from '@lucide/astro/icons/compass';
+import Cpu from '@lucide/astro/icons/cpu';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+
+const siteUrl = 'https://oscartechs.com';
+
+const mobilePillars = [
+  {
+    num: '01',
+    name: 'Cross-Platform iOS & Android',
+    summary:
+      'Build shared-codebase mobile apps (Flutter / React Native) that deliver native-feel performance on both iOS and Android without maintaining two separate teams.',
+    image: '/images/mobile/mobile-cross-platform-apps.webp',
+    alt: 'Cross-platform iOS and Android smartphones with modular mobile app UI layers',
+    imgTitle: 'OscarTechs Ireland — Cross-Platform iOS & Android Apps',
+    icon: Smartphone,
+    links: [
+      { label: 'Custom Software', href: '/custom-software-development-ireland/' },
+      { label: 'Portfolio Blueprints', href: '/portfolio/' },
+    ],
+  },
+  {
+    num: '02',
+    name: 'API & Offline-First Synchronisation',
+    summary:
+      'Field teams, inspectors, and drivers need apps that work in low-signal areas and sync reliably with REST APIs once connectivity returns.',
+    image: '/images/mobile/mobile-offline-sync-api.webp',
+    alt: 'Smartphone connected to local offline cache and cloud API gateway sync nodes',
+    imgTitle: 'OscarTechs Ireland — Mobile API & Offline Sync Architecture',
+    icon: Workflow,
+    links: [
+      { label: 'ERP Integrations', href: '/erp-integrations-ireland/' },
+      { label: 'Workflow Automation', href: '/workflow-automation-ireland/' },
+    ],
+  },
+  {
+    num: '03',
+    name: 'ERP, CRM & Portal Integration',
+    summary:
+      'Connect your mobile app directly to ERPNext, Odoo, Shopify, or custom web portals so orders, jobs, and stock update in one place.',
+    image: '/images/mobile/mobile-erp-crm-integration.webp',
+    alt: 'Mobile field operations dashboard integrated with ERP inventory, CRM, and web portals',
+    imgTitle: 'OscarTechs Ireland — Mobile ERP & Portal Connectivity',
+    icon: Layers,
+    links: [
+      { label: 'ERPNext Implementation', href: '/erpnext-implementation-ireland/' },
+      { label: 'Odoo Implementation', href: '/odoo-implementation-ireland/' },
+    ],
+  },
+  {
+    num: '04',
+    name: 'Security, Store Releases & Support',
+    summary:
+      'Encrypted token auth, role-based permissions, Apple App Store & Google Play submission prep, and ongoing OS compatibility updates.',
+    image: '/images/mobile/mobile-security-store-release.webp',
+    alt: 'Smartphone protected by biometric security shield and staged App Store release pipeline',
+    imgTitle: 'OscarTechs Ireland — Mobile Security & App Store Releases',
+    icon: ShieldCheck,
+    links: [
+      { label: 'Website Maintenance', href: '/website-maintenance-ireland/' },
+      { label: 'Contact Engineering', href: '/contact/' },
+    ],
+  },
+];
+
+const mobileAdvantages = [
+  {
+    num: '01',
+    title: 'Cross-Platform Efficiency Without Compromise',
+    detail:
+      'Shipping iOS and Android from one shared engineering codebase reduces duplicate build and maintenance costs while keeping 60fps UI responsiveness.',
+    icon: Smartphone,
+    href: '/custom-software-development-ireland/',
+    cta: 'Custom Software Ireland',
+  },
+  {
+    num: '02',
+    title: 'Designed Around Existing Backends & ERPs',
+    detail:
+      'A mobile app is only as useful as the data behind it. We connect apps cleanly to ERPNext, Odoo, WooCommerce, Shopify, or custom APIs.',
+    icon: Layers,
+    href: '/erp-integrations-ireland/',
+    cta: 'ERP Integrations Ireland',
+  },
+  {
+    num: '03',
+    title: 'Web App vs Native Mobile Clarity',
+    detail:
+      'During discovery, we tell you honestly when a responsive web portal or PWA solves the job faster than a full App Store release.',
+    icon: Cpu,
+    href: '/web-design-ireland/',
+    cta: 'Web Design & Portals',
+  },
+  {
+    num: '04',
+    title: 'Full IP, Store Account & Repo Ownership',
+    detail:
+      'Your organisation owns the Apple/Google developer accounts, source repositories, and backend infrastructure from day one.',
+    icon: ShieldCheck,
+    href: '/about/',
+    cta: 'How OscarTechs Works',
+  },
+];
+
+const deliveryStages = [
+  {
+    step: '01',
+    title: 'Product & API Discovery',
+    detail: 'Define user roles, offline requirements, push notifications, and backend endpoints.',
+  },
+  {
+    step: '02',
+    title: 'Mobile UX & Prototype',
+    detail: 'Design thumb-friendly screens, navigation flows, and interactive test prototypes.',
+  },
+  {
+    step: '03',
+    title: 'App & API Engineering',
+    detail: 'Build iOS/Android views, secure auth, and real-time ERP/CRM integrations.',
+  },
+  {
+    step: '04',
+    title: 'QA & Store Submission',
+    detail: 'Test across physical devices, prepare App Store/Play listings, and hand over code.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Do you build separate native apps or cross-platform apps for iOS and Android?',
+    a: 'For most Irish business applications, cross-platform frameworks like Flutter or React Native let us ship iOS and Android from one maintainable codebase with native performance and lower long-term cost.',
+  },
+  {
+    q: 'Can our mobile app connect to ERPNext, Odoo, or our existing website?',
+    a: 'Yes. We design REST and webhook API layers so mobile apps read and write live inventory, customer orders, field-service jobs, or portal records cleanly.',
+  },
+  {
+    q: 'Do we need a mobile app, or would a responsive web portal work better?',
+    a: 'If users need offline access, camera/barcode scanning, push notifications, or App Store distribution, a mobile app makes sense. Otherwise, a fast web portal is often simpler and cheaper—we advise honestly during discovery.',
+  },
+  {
+    q: 'Who owns the App Store, Google Play, and source code accounts?',
+    a: 'Your organisation retains 100% ownership of your Apple Developer, Google Play Console, and code repository accounts.',
+  },
+];
+
+const mobileSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${siteUrl}/mobile-app-development-ireland/#service`,
+  name: 'Mobile App Development in Ireland',
+  serviceType: 'Mobile App Development',
+  url: `${siteUrl}/mobile-app-development-ireland/`,
+  provider: { '@id': `${siteUrl}/#organization` },
+  areaServed: { '@type': 'Country', name: 'Ireland' },
+  description:
+    'Mobile app development in Ireland: cross-platform iOS and Android apps, offline-first API sync, ERPNext/Odoo integrations, and App Store release support.',
+};
+---
+
+<BaseLayout
+  title="Mobile App Developers & Development Ireland | OscarTechs"
+  description="Mobile app development in Ireland: cross-platform iOS & Android apps, offline-first API sync, ERP/CRM integrations, and full IP ownership."
+  canonicalUrl={`${siteUrl}/mobile-app-development-ireland/`}
+  jsonLd={mobileSchema}
+>
+  <!-- SECTION 1: Midnight Navy (#01031F) Mobile App Hero -->
+  <section class="relative overflow-hidden bg-[#01031F] text-white border-b border-[#30234B]/70">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-grid-navy opacity-75"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-36 right-8 h-[28rem] w-[28rem] rounded-full bg-[#7040B6]/25 blur-[120px]"
+    ></div>
+
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative grid gap-12 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7">
+        <nav aria-label="Breadcrumb" class="animate-hero-1 text-xs text-[#A8A8B5] mb-5">
+          <ol class="flex items-center gap-2">
+            <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/services/" class="hover:text-white transition-colors">Services</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-white font-medium">Mobile App Development</li>
+          </ol>
+        </nav>
+
+        <p class="animate-hero-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+          Mobile App Development &middot; Republic of Ireland
+        </p>
+
+        <h1 class="animate-hero-2 mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] leading-[1.08]">
+          Mobile App Development in Ireland for iOS, Android &amp; ERP Teams
+        </h1>
+
+        <p class="animate-hero-3 mt-6 text-base sm:text-lg text-[#A8A8B5] leading-relaxed max-w-2xl">
+          OscarTechs builds cross-platform iOS and Android applications for Irish organisations—connecting field teams, customers, and operations directly to your ERP, CRM, and web backend.
+        </p>
+
+        <div class="animate-hero-4 mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.5)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Scope Your Mobile App</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="#mobile-capabilities"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1033]/95 border border-white/25 px-6 py-3.5 text-sm font-semibold text-white hover:border-white/55 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Explore Capabilities</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 animate-hero-3">
+        <div class="real-glass bento-card rounded-[28px] border border-[#30234B] p-6 sm:p-7 space-y-5 shadow-[0_24px_70px_rgba(0,0,0,0.5)]">
+          <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#01031F]">
+            <img
+              src="/images/software/software-cloud-erp-mobile.webp"
+              alt="Synchronised mobile, tablet, and desktop applications connected to cloud and ERP modules"
+              title="OscarTechs — Mobile App Development in Ireland"
+              width="1344"
+              height="756"
+              class="w-full h-52 object-cover"
+            />
+          </div>
+
+          <div class="space-y-3">
+            <p class="text-xs font-mono uppercase tracking-widest text-[#9b6ee6]">
+              Mobile Engineering Focus
+            </p>
+            <ul class="space-y-2 text-sm text-[#D6D6E2]">
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Shared iOS &amp; Android codebases (Flutter / React Native)</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Offline-ready field sync &amp; REST/webhook APIs</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Full Apple/Google store &amp; repository ownership</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Cloud White (#F5F5F8) Expanding Focus Strip + CTA after Section 2 -->
+  <section id="mobile-capabilities" class="py-16 lg:py-24 bg-[#F5F5F8] bg-grid-cloud border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Mobile Capabilities
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          Built for Field Operations, Customers &amp; Connected Teams
+        </h2>
+        <p class="mt-3 text-base text-[#01031F]/75 leading-relaxed">
+          Explore the four pillars behind our mobile application builds, backend APIs, and store launches in Ireland.
+        </p>
+      </div>
+
+      <!-- Interactive Expanding Focus Strip -->
+      <div
+        id="mobile-focus-strip"
+        class="reveal-card mt-12 grid gap-5 lg:flex lg:h-[460px] lg:gap-4"
+      >
+        {
+          mobilePillars.map((item, idx) => {
+            const Icon = item.icon;
+            const isFirst = idx === 0;
+            return (
+              <article
+                data-focus-panel={idx}
+                data-active={isFirst ? 'true' : 'false'}
+                tabindex="0"
+                class={`focus-strip-card group relative overflow-hidden rounded-[28px] border bg-[#01031F] text-white cursor-pointer flex flex-col justify-between p-6 sm:p-7 ${
+                  isFirst
+                    ? 'border-[#9b6ee6]/70 shadow-[0_24px_60px_rgba(1,3,31,0.28)]'
+                    : 'border-[#30234B] hover:border-[#7040B6]/70'
+                }`}
+              >
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  title={item.imgTitle}
+                  width="1344"
+                  height="756"
+                  class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-data-[active=true]:opacity-95"
+                />
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#01031F] from-15% via-[#01031F]/85 via-50% to-[#01031F]/15"
+                ></div>
+
+                <div class="relative z-10 flex items-center justify-between gap-3">
+                  <span class="rounded-full bg-[#01031F]/75 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-xs font-semibold tracking-[0.2em] text-[#D8C6F7]">
+                    {item.num}
+                  </span>
+                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#01031F]/75 backdrop-blur-md border border-white/20 text-white shadow-md">
+                    <Icon class="h-5 w-5" />
+                  </span>
+                </div>
+
+                <div class="relative z-10 mt-10 lg:mt-0">
+                  <h3 class="text-lg sm:text-xl group-data-[active=true]:sm:text-2xl font-bold tracking-tight text-white leading-snug">
+                    {item.name}
+                  </h3>
+
+                  <div class="focus-strip-details-wrap">
+                    <div class="focus-strip-details-inner">
+                      <div class="pt-3 space-y-4">
+                        <p class="text-sm text-[#D6D6E2] leading-relaxed max-w-xl">
+                          {item.summary}
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                          {
+                            item.links.map((link) => (
+                              <a
+                                href={link.href}
+                                class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm px-4 py-2 text-xs font-semibold text-white hover:bg-[#7040B6] hover:border-[#9b6ee6] transition-colors"
+                              >
+                                <span>{link.label}</span>
+                                <ArrowRight class="h-3.5 w-3.5" />
+                              </a>
+                            ))
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <!-- CTA Button after Section 2 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-white px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div>
+          <p class="text-base font-semibold text-[#01031F]">Planning an iOS, Android, or connected field-team app?</p>
+          <p class="text-sm text-[#01031F]/70 mt-0.5">Share your use case and backend systems for an honest architecture recommendation.</p>
+        </div>
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Request a Proposal</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Midnight Navy (#01031F) Mobile Engineering Bento -->
+  <section class="bg-[#01031F] text-white py-16 lg:py-24 relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-grid-navy opacity-60"></div>
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="reveal-card flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+            Practical Mobile Architecture
+          </p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Engineered for Maintainability and Backend Fit
+          </h2>
+        </div>
+        <a
+          href="/services/"
+          class="inline-flex items-center gap-2 rounded-full border border-[#30234B] bg-[#30234B]/40 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:border-[#7040B6] transition-colors shrink-0"
+        >
+          All Services &rarr;
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-12">
+        {
+          mobileAdvantages.map((item, idx) => {
+            const Icon = item.icon;
+            const spanClass = idx === 0 || idx === 3 ? 'md:col-span-7' : 'md:col-span-5';
+            return (
+              <article
+                class={`reveal-card real-glass bento-card relative rounded-[24px] border border-[#30234B]/90 p-7 sm:p-8 flex flex-col justify-between gap-5 hover:border-[#7040B6]/80 ${spanClass}`}
+                style={`transition-delay: ${idx * 120}ms;`}
+              >
+                <span aria-hidden="true" class="pointer-events-none select-none absolute right-6 top-4 font-['Sora'] text-5xl font-extrabold tracking-tight text-white/[0.04]">
+                  {item.num}
+                </span>
+                <div class="relative">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#30234B]/80 border border-[#7040B6]/40 text-[#9b6ee6]">
+                      <Icon class="h-5 w-5" />
+                    </span>
+                    <span class="text-xs font-mono font-semibold tracking-widest text-[#9b6ee6]">
+                      MOBILE {item.num}
+                    </span>
+                  </div>
+                  <h3 class="mt-5 text-xl font-bold text-white">{item.title}</h3>
+                  <p class="mt-2.5 text-sm sm:text-base text-[#D6D6E2] leading-relaxed">{item.detail}</p>
+                </div>
+                <div class="relative pt-4 border-t border-white/10">
+                  <a href={item.href} class="inline-flex items-center gap-2 text-xs font-semibold text-white hover:text-[#9b6ee6] transition-colors">
+                    <span>{item.cta}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Pure White (#FFFFFF) 4-Stage Mobile Delivery & City Links + CTA after Section 4 -->
+  <section class="py-16 lg:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Delivery Lifecycle
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          From App Discovery to Store Submission
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          deliveryStages.map((item, idx) => (
+            <div
+              class="reveal-card bento-card rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 hover:border-[#7040B6]/50"
+              style={`transition-delay: ${idx * 120}ms;`}
+            >
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#7040B6] text-sm font-bold text-white">
+                  {item.step}
+                </span>
+                <span class="h-px flex-1 ml-4 bg-gradient-to-r from-[#7040B6]/60 to-transparent" />
+              </div>
+              <h3 class="mt-5 text-lg font-semibold text-[#01031F]">{item.title}</h3>
+              <p class="mt-2.5 text-sm text-[#01031F]/75 leading-relaxed">{item.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Regional Mobile App Links + CTA after Section 4 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+            <Compass class="h-4 w-4" />
+            <span>Mobile App Development Across Ireland</span>
+          </div>
+          <p class="text-base font-semibold text-[#01031F]">
+            Explore city-specific mobile app development services
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="/mobile-app-development-dublin/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Dublin</a>
+            <a href="/mobile-app-development-cork/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Cork</a>
+            <a href="/mobile-app-development-galway/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Galway</a>
+            <a href="/mobile-app-development-limerick/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Limerick</a>
+            <a href="/mobile-app-development-waterford/" class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors">Waterford</a>
+          </div>
+        </div>
+
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(112,64,182,0.35)] hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Start a Discovery Call</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Cloud White (#F5F5F8) Mobile App FAQ -->
+  <section class="py-16 lg:py-20 bg-[#F5F5F8] text-[#01031F]">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="reveal-card lg:col-span-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Common Questions
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F]">
+          Mobile App FAQ
+        </h2>
+        <p class="mt-3 text-sm text-[#01031F]/70 leading-relaxed">
+          Clear answers on Flutter/React Native, ERP sync, and App Store ownership.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 space-y-3">
+        {
+          faqs.map((faq, idx) => (
+            <details
+              class="reveal-card group rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:shadow-md hover:border-[#7040B6]/40"
+              style={`transition-delay: ${idx * 110}ms;`}
+            >
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#01031F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6] rounded">
+                <span>{faq.q}</span>
+                <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F5F5F8] text-[#7040B6] text-lg leading-none group-open:rotate-45 transition-transform">
+                  +
+                </span>
+              </summary>
+              <p class="mt-4 text-sm text-[#01031F]/75 leading-relaxed">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Final Midnight Navy CTA -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card relative overflow-hidden rounded-3xl bg-[#01031F] px-8 py-12 sm:px-12 sm:py-16 text-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#7040B6]/35 blur-3xl"></div>
+        <div class="max-w-2xl relative">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+            Ready to Scope Your Mobile App?
+          </h2>
+          <p class="mt-3 text-[#A8A8B5]">
+            Share your user workflows and backend integrations to receive a clear mobile engineering proposal.
+          </p>
+        </div>
+        <div class="shrink-0 relative">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-4 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.45)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request a Proposal</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    @keyframes mobile-fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-hero-1 { animation: mobile-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+    .animate-hero-2 { animation: mobile-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both; }
+    .animate-hero-3 { animation: mobile-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.48s both; }
+    .animate-hero-4 { animation: mobile-fade-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both; }
+
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(26px);
+      transition:
+        opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.28s ease,
+        box-shadow 0.28s ease,
+        background-color 0.28s ease;
+    }
+
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 1024px) {
+      .focus-strip-card {
+        flex: 1 1 0%;
+        min-width: 0;
+        transition:
+          flex-grow 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.35s ease,
+          box-shadow 0.45s ease;
+      }
+
+      .focus-strip-card[data-active='true'] {
+        flex-grow: 2.6;
+      }
+
+      .focus-strip-details-wrap {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transform: translateY(10px);
+        transition:
+          grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.4s ease,
+          transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .focus-strip-card[data-active='true'] .focus-strip-details-wrap {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 0s, 0.12s, 0.08s;
+      }
+
+      .focus-strip-details-inner {
+        overflow: hidden;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-hero-1,
+      .animate-hero-2,
+      .animate-hero-3,
+      .animate-hero-4 {
+        animation: none !important;
+      }
+      .reveal-card {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      // Expanding Focus Strip interaction
+      const focusCards = Array.from(document.querySelectorAll('#mobile-focus-strip [data-focus-panel]'));
+      const setActiveFocus = (idx) => {
+        focusCards.forEach((card, i) => {
+          const active = i === idx;
+          card.setAttribute('data-active', active ? 'true' : 'false');
+          card.classList.toggle('border-[#9b6ee6]/70', active);
+          card.classList.toggle('shadow-[0_24px_60px_rgba(1,3,31,0.28)]', active);
+          card.classList.toggle('border-[#30234B]', !active);
+        });
+      };
+
+      focusCards.forEach((card, idx) => {
+        card.addEventListener('click', (e) => {
+          if (!e.target.closest('a')) setActiveFocus(idx);
+        });
+        card.addEventListener('mouseenter', () => setActiveFocus(idx));
+        card.addEventListener('focus', () => setActiveFocus(idx));
+      });
+
+      const revealEls = Array.from(document.querySelectorAll('.reveal-card'));
+      if (revealEls.length > 0) {
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
+          );
+
+          revealEls.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.92) {
+              el.classList.add('is-visible');
+            } else {
+              io.observe(el);
+            }
+          });
+        } else {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
+      }
+
+      const bentoCards = document.querySelectorAll('.bento-card');
+      bentoCards.forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
