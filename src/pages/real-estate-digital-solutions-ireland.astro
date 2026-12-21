@@ -1,0 +1,726 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Layers from '@lucide/astro/icons/layers';
+import Workflow from '@lucide/astro/icons/workflow';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import TrendingUp from '@lucide/astro/icons/trending-up';
+import Smartphone from '@lucide/astro/icons/smartphone';
+import Compass from '@lucide/astro/icons/compass';
+
+const siteUrl = 'https://oscartechs.com';
+
+const realEstateCapabilities = [
+  {
+    num: '01',
+    name: 'Fast Property Search & Listing Feeds',
+    summary:
+      'Deliver instant county, Eircode, price, and BER-filtered property search on desktop and mobile—synced cleanly with your agency CRM or feed.',
+    image: '/images/real-estate/real-estate-property-search.webp',
+    alt: 'Responsive property search and listing showcase across desktop and mobile',
+    imgTitle: 'OscarTechs Ireland — Fast Property Search & Listing Feeds',
+    icon: Smartphone,
+    links: [
+      { label: 'Web Design Ireland', href: '/web-design-ireland/' },
+      { label: 'WordPress Development', href: '/wordpress-development-ireland/' },
+    ],
+  },
+  {
+    num: '02',
+    name: 'CRM Lead Handoff & Viewing Booking',
+    summary:
+      'Route valuation requests, viewing bookings, and buyer/tenant enquiries straight into your agency CRM with property reference tags and automated follow-up.',
+    image: '/images/real-estate/real-estate-crm-viewings.webp',
+    alt: 'Property viewing and valuation enquiries flowing into CRM pipeline stages',
+    imgTitle: 'OscarTechs Ireland — Property CRM Handoff & Viewing Flows',
+    icon: Workflow,
+    links: [
+      { label: 'AI Automation', href: '/ai-automation-ireland/' },
+      { label: 'Custom Software', href: '/custom-software-development-ireland/' },
+    ],
+  },
+  {
+    num: '03',
+    name: 'Landlord, Tenant & Maintenance Portals',
+    summary:
+      'Give landlords and tenants secure portals for statements, lease documents, repair tickets, and contractor dispatch synced with back-office accounting.',
+    image: '/images/real-estate/real-estate-tenant-portal.webp',
+    alt: 'Authenticated landlord and tenant portal dashboard interface',
+    imgTitle: 'OscarTechs Ireland — Landlord & Tenant Portals',
+    icon: ShieldCheck,
+    links: [
+      { label: 'ERPNext Implementation', href: '/erpnext-implementation-ireland/' },
+      { label: 'ERP Integrations', href: '/erp-integrations-ireland/' },
+    ],
+  },
+  {
+    num: '04',
+    name: 'Local Branch SEO & Valuation Campaigns',
+    summary:
+      'Capture high-intent vendor valuation and commercial property searches across Irish counties with clean local schema, branch pages, and Google Ads.',
+    image: '/images/real-estate/real-estate-branch-seo.webp',
+    alt: 'Local property search intent clusters and paid search campaign structure',
+    imgTitle: 'OscarTechs Ireland — Estate Agency SEO & Valuation Ads',
+    icon: TrendingUp,
+    links: [
+      { label: 'SEO Services Ireland', href: '/seo-services-ireland/' },
+      { label: 'Google Ads Management', href: '/google-ads-management-ireland/' },
+    ],
+  },
+];
+
+const realEstateAdvantages = [
+  {
+    num: '01',
+    title: 'Zero-Lag Listing Sync Without Broken Feeds',
+    detail:
+      'Outdated property statuses frustrate buyers and waste agent time. We engineer reliable scheduled and webhook-driven listing syncs with clear error alerts.',
+    icon: Workflow,
+    href: '/erp-integrations-ireland/',
+    cta: 'API & Feed Integrations',
+  },
+  {
+    num: '02',
+    title: 'Every Valuation & Viewing Tagged to Its Source',
+    detail:
+      'Connect property enquiry forms, instant valuation flows, and GA4 attribution directly to your agency CRM so branches see which channels win instructions.',
+    icon: TrendingUp,
+    href: '/digital-marketing-ireland/',
+    cta: 'Digital Marketing & Attribution',
+  },
+  {
+    num: '03',
+    title: 'Built for High-Resolution Galleries & Core Web Vitals',
+    detail:
+      'Property websites carry hundreds of photos and floorplans. We automate WebP delivery and lazy loading so mobile search stays fast on 4G connections.',
+    icon: Layers,
+    href: '/web-design-ireland/',
+    cta: 'Fast Web Engineering',
+  },
+  {
+    num: '04',
+    title: 'Maintenance & Block-Management Portals',
+    detail:
+      'For letting agents and property managers, we build structured repair-ticket portals linking tenant photo uploads to contractor work orders and landlord statements.',
+    icon: ShieldCheck,
+    href: '/custom-software-development-ireland/',
+    cta: 'Custom Portals Ireland',
+  },
+];
+
+const deliveryStages = [
+  {
+    step: '01',
+    title: 'Feed & CRM Audit',
+    detail: 'Inspect listing feeds, CRM enquiry routing, branch pages, and mobile image weight.',
+  },
+  {
+    step: '02',
+    title: 'Search UX & Valuation Flow',
+    detail: 'Design fast filterable property grids, map views, and vendor valuation funnels.',
+  },
+  {
+    step: '03',
+    title: 'CRM Sync, Portals & Schema',
+    detail: 'Wire automated listing updates, CRM lead tagging, and structured property schema.',
+  },
+  {
+    step: '04',
+    title: 'Launch & Local Growth',
+    detail: 'Deploy with WebP media pipelines, branch SEO, and ongoing technical support.',
+  },
+];
+
+const cityPages = [
+  { city: 'Dublin', slug: '/real-estate-digital-solutions-dublin/' },
+  { city: 'Cork', slug: '/real-estate-digital-solutions-cork/' },
+  { city: 'Galway', slug: '/real-estate-digital-solutions-galway/' },
+  { city: 'Limerick', slug: '/real-estate-digital-solutions-limerick/' },
+  { city: 'Waterford', slug: '/real-estate-digital-solutions-waterford/' },
+];
+
+const faqs = [
+  {
+    q: 'Can OscarTechs sync property listings automatically from our estate agency CRM?',
+    a: 'Yes. We build and maintain API and XML/JSON feed integrations that sync property statuses, prices, BER ratings, galleries, and floorplans from your CRM directly to your website.',
+  },
+  {
+    q: 'How do you keep property websites fast when listings have dozens of photos?',
+    a: 'We convert and serve responsive WebP images, defer off-screen gallery assets, and avoid heavy page-builder bloat so mobile search stays fast.',
+  },
+  {
+    q: 'Can you route viewing requests and valuation leads to specific branch agents?',
+    a: 'Yes. Enquiry forms carry the exact property ID, branch, and campaign source into your CRM or shared inbox so the right negotiator follows up immediately.',
+  },
+  {
+    q: 'Do you also build tenant maintenance and landlord portals?',
+    a: 'Yes. We develop role-based portals where tenants log maintenance issues with photos and landlords view statements, leases, and repair approvals.',
+  },
+];
+
+const realEstateSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: `${siteUrl}/services/` },
+        { '@type': 'ListItem', position: 3, name: 'Real Estate & Property', item: `${siteUrl}/real-estate-digital-solutions-ireland/` },
+      ],
+    },
+    {
+      '@type': 'Service',
+      name: 'Real Estate & Property Digital Solutions Ireland',
+      serviceType: 'Property Websites, Listing Sync & Estate Agency CRM Integration',
+      provider: { '@id': `${siteUrl}/#organization` },
+      areaServed: { '@type': 'Country', name: 'Ireland' },
+      url: `${siteUrl}/real-estate-digital-solutions-ireland/`,
+      description:
+        'Digital and software solutions for real estate and property organisations in Ireland: fast property search, CRM lead handoff, landlord/tenant portals, and branch SEO.',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Real Estate & Property Digital Solutions Ireland | OscarTechs"
+  description="Real estate digital solutions in Ireland from OscarTechs: fast property search websites, automated CRM listing sync and lead handoff, landlord/tenant portals, and branch SEO."
+  canonicalUrl={`${siteUrl}/real-estate-digital-solutions-ireland/`}
+  jsonLd={realEstateSchema}
+>
+  <!-- SECTION 1: Midnight Navy (#01031F) Real Estate Hero -->
+  <section class="relative overflow-hidden bg-[#01031F] text-white border-b border-[#30234B]/70">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-grid-navy opacity-75"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-36 right-8 h-[28rem] w-[28rem] rounded-full bg-[#7040B6]/25 blur-[120px]"
+    ></div>
+
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative grid gap-12 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7">
+        <nav aria-label="Breadcrumb" class="animate-hero-1 text-xs text-[#A8A8B5] mb-5">
+          <ol class="flex items-center gap-2">
+            <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/services/" class="hover:text-white transition-colors">Services</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-white font-medium">Real Estate &amp; Property</li>
+          </ol>
+        </nav>
+
+        <p class="animate-hero-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+          Real Estate &amp; Property &middot; Republic of Ireland
+        </p>
+
+        <h1 class="animate-hero-2 mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] leading-[1.08]">
+          Real Estate &amp; Property Solutions Built for Listings &amp; CRM Handoff
+        </h1>
+
+        <p class="animate-hero-3 mt-6 text-base sm:text-lg text-[#A8A8B5] leading-relaxed max-w-2xl">
+          OscarTechs builds fast property search websites, automated CRM listing feeds, valuation funnels, and landlord/tenant portals for Irish estate agents, developers, and property managers.
+        </p>
+
+        <div class="animate-hero-4 mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.5)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Book a Property Stack Review</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="#real-estate-capabilities"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1033]/95 border border-white/25 px-6 py-3.5 text-sm font-semibold text-white hover:border-white/55 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Explore Property Workflows</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 animate-hero-3">
+        <div class="real-glass bento-card rounded-[28px] border border-[#30234B] p-6 sm:p-7 space-y-5 shadow-[0_24px_70px_rgba(0,0,0,0.5)]">
+          <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#01031F]">
+            <img
+              src="/images/real-estate/real-estate-hero-platform.webp"
+              alt="Fast property web architecture and structured real estate platform"
+              title="OscarTechs Ireland — Real Estate Digital Architecture"
+              width="1344"
+              height="756"
+              loading="eager"
+              class="w-full h-52 object-cover"
+            />
+          </div>
+
+          <div class="space-y-3">
+            <p class="text-xs font-mono uppercase tracking-widest text-[#9b6ee6]">
+              Listings &amp; CRM Handoff
+            </p>
+            <ul class="space-y-2 text-sm text-[#D6D6E2]">
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Fast Eircode, county &amp; BER property search</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Automated CRM listing sync &amp; branch lead routing</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Landlord, tenant &amp; maintenance ticket portals</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Cloud White (#F5F5F8) Interactive Expanding Focus Strip + CTA after Section 2 -->
+  <section id="real-estate-capabilities" class="py-16 lg:py-24 bg-[#F5F5F8] bg-grid-cloud border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Property Capabilities
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          Four Pillars for Irish Estate &amp; Property Teams
+        </h2>
+        <p class="mt-3 text-base text-[#01031F]/75 leading-relaxed">
+          Hover or select any capability below to inspect how OscarTechs connects property listings, CRM lead handoff, tenant portals, and local visibility.
+        </p>
+      </div>
+
+      <div
+        id="real-estate-focus-strip"
+        class="reveal-card mt-12 grid gap-5 lg:flex lg:h-[460px] lg:gap-4"
+      >
+        {
+          realEstateCapabilities.map((item, idx) => {
+            const Icon = item.icon;
+            const isFirst = idx === 0;
+            return (
+              <article
+                data-focus-panel={idx}
+                data-active={isFirst ? 'true' : 'false'}
+                tabindex="0"
+                class={`focus-strip-card group relative overflow-hidden rounded-[28px] border bg-[#01031F] text-white cursor-pointer flex flex-col justify-between p-6 sm:p-7 ${
+                  isFirst
+                    ? 'border-[#9b6ee6]/70 shadow-[0_24px_60px_rgba(1,3,31,0.28)]'
+                    : 'border-[#30234B] hover:border-[#7040B6]/70'
+                }`}
+              >
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  title={item.imgTitle}
+                  width="1344"
+                  height="756"
+                  class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-data-[active=true]:opacity-95"
+                />
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#01031F] from-15% via-[#01031F]/85 via-50% to-[#01031F]/15"
+                ></div>
+
+                <div class="relative z-10 flex items-center justify-between gap-3">
+                  <span class="rounded-full bg-[#01031F]/75 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-xs font-semibold tracking-[0.2em] text-[#D8C6F7]">
+                    {item.num}
+                  </span>
+                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#01031F]/75 backdrop-blur-md border border-white/20 text-white shadow-md">
+                    <Icon class="h-5 w-5" />
+                  </span>
+                </div>
+
+                <div class="relative z-10 mt-10 lg:mt-0">
+                  <h3 class="text-lg sm:text-xl group-data-[active=true]:sm:text-2xl font-bold tracking-tight text-white leading-snug">
+                    {item.name}
+                  </h3>
+
+                  <div class="focus-strip-details-wrap">
+                    <div class="focus-strip-details-inner">
+                      <div class="pt-3 space-y-4">
+                        <p class="text-sm text-[#D6D6E2] leading-relaxed max-w-xl">
+                          {item.summary}
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                          {
+                            item.links.map((link) => (
+                              <a
+                                href={link.href}
+                                class="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-[#7040B6] border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors"
+                              >
+                                <span>{link.label}</span>
+                                <span aria-hidden="true">&rarr;</span>
+                              </a>
+                            ))
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <!-- CTA after Section 2 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-white px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div>
+          <p class="text-base font-semibold text-[#01031F]">
+            Need faster property search, reliable CRM listing sync, or more valuation leads?
+          </p>
+          <p class="mt-0.5 text-sm text-[#01031F]/70">
+            Share your website URL and estate agency CRM for a practical technical review.
+          </p>
+        </div>
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Request Property Scope</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Midnight Navy (#01031F) Why OscarTechs Real Estate Bento -->
+  <section class="bg-[#01031F] text-white py-16 lg:py-24 relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-grid-navy opacity-60"></div>
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="reveal-card flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+            Why OscarTechs Property
+          </p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Built for Speed, Sync Accuracy &amp; Instructions
+          </h2>
+        </div>
+        <a
+          href="/services/"
+          class="inline-flex items-center gap-2 rounded-full border border-[#30234B] bg-[#30234B]/40 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:border-[#7040B6] transition-colors shrink-0"
+        >
+          All Services &rarr;
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-12">
+        {
+          realEstateAdvantages.map((item, idx) => {
+            const Icon = item.icon;
+            const spanClass = idx === 0 || idx === 3 ? 'md:col-span-7' : 'md:col-span-5';
+            return (
+              <article
+                class={`reveal-card real-glass bento-card relative rounded-[24px] border border-[#30234B]/90 p-7 sm:p-8 flex flex-col justify-between gap-5 hover:border-[#7040B6]/80 ${spanClass}`}
+                style={`transition-delay: ${idx * 120}ms;`}
+              >
+                <span aria-hidden="true" class="pointer-events-none select-none absolute right-6 top-4 font-['Sora'] text-5xl font-extrabold tracking-tight text-white/[0.04]">
+                  {item.num}
+                </span>
+                <div class="relative">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#30234B]/80 border border-[#7040B6]/40 text-[#9b6ee6]">
+                      <Icon class="h-5 w-5" />
+                    </span>
+                    <span class="text-xs font-mono font-semibold tracking-widest text-[#9b6ee6]">
+                      ADVANTAGE {item.num}
+                    </span>
+                  </div>
+                  <h3 class="mt-5 text-xl font-bold text-white">{item.title}</h3>
+                  <p class="mt-2.5 text-sm sm:text-base text-[#D6D6E2] leading-relaxed">{item.detail}</p>
+                </div>
+                <div class="relative pt-4 border-t border-white/10">
+                  <a href={item.href} class="inline-flex items-center gap-2 text-xs font-semibold text-white hover:text-[#9b6ee6] transition-colors">
+                    <span>{item.cta}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Pure White (#FFFFFF) Delivery Roadmap & City Links + CTA after Section 4 -->
+  <section class="py-16 lg:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          How We Deliver
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          From Listing Audit to Monitored CRM Sync
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          deliveryStages.map((stage, idx) => (
+            <div
+              class="reveal-card bento-card rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 hover:border-[#7040B6]/50"
+              style={`transition-delay: ${idx * 120}ms;`}
+            >
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#7040B6] text-sm font-bold text-white">
+                  {stage.step}
+                </span>
+                <span class="h-px flex-1 ml-4 bg-gradient-to-r from-[#7040B6]/60 to-transparent" />
+              </div>
+              <h3 class="mt-5 text-lg font-semibold text-[#01031F]">{stage.title}</h3>
+              <p class="mt-2.5 text-sm text-[#01031F]/75 leading-relaxed">{stage.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Regional City Links + CTA after Section 4 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+            <Compass class="h-4 w-4" />
+            <span>Property Solutions Across Ireland</span>
+          </div>
+          <p class="text-base font-semibold text-[#01031F]">
+            Explore city-specific real estate digital solutions across Ireland
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            {
+              cityPages.map((item) => (
+                <a
+                  href={item.slug}
+                  class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors"
+                >
+                  {item.city}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(112,64,182,0.35)] hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Start a Discovery Call</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Cloud White (#F5F5F8) FAQ -->
+  <section class="py-16 lg:py-20 bg-[#F5F5F8] text-[#01031F]">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="reveal-card lg:col-span-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Common Questions
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F]">
+          Real Estate &amp; Property FAQ
+        </h2>
+        <p class="mt-3 text-sm text-[#01031F]/70 leading-relaxed">
+          Clear answers on CRM listing feeds, WebP gallery performance, branch routing, and tenant portals.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 space-y-3">
+        {
+          faqs.map((faq, idx) => (
+            <details
+              class="reveal-card group rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:shadow-md hover:border-[#7040B6]/40"
+              style={`transition-delay: ${idx * 110}ms;`}
+            >
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#01031F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6] rounded">
+                <span>{faq.q}</span>
+                <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F5F5F8] text-[#7040B6] text-lg leading-none group-open:rotate-45 transition-transform">
+                  +
+                </span>
+              </summary>
+              <p class="mt-4 text-sm text-[#01031F]/75 leading-relaxed">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Final Midnight Navy CTA -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card relative overflow-hidden rounded-3xl bg-[#01031F] px-8 py-12 sm:px-12 sm:py-16 text-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#7040B6]/35 blur-3xl"></div>
+        <div class="max-w-2xl relative">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+            Ready to Modernise Your Property Listings &amp; CRM Flow?
+          </h2>
+          <p class="mt-3 text-[#A8A8B5]">
+            Share your branch count, listing CRM, and website goals. We will recommend a fast, conversion-focused property architecture.
+          </p>
+        </div>
+        <div class="shrink-0 relative">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-4 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.45)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request a Proposal</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @keyframes fadeUpIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-hero-1 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+  .animate-hero-2 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+  .animate-hero-3 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both; }
+  .animate-hero-4 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
+
+  .reveal-card {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+    transition:
+      opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-card.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .focus-strip-card {
+    transition:
+      flex-grow 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.35s ease,
+      box-shadow 0.45s ease;
+  }
+
+  .focus-strip-details-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.42s ease;
+  }
+  .focus-strip-details-inner {
+    overflow: hidden;
+  }
+  .focus-strip-card[data-active='true'] .focus-strip-details-wrap {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition-delay: 0.08s;
+  }
+
+  @media (min-width: 1024px) {
+    .focus-strip-card {
+      flex: 1 1 0%;
+      min-width: 0;
+    }
+    .focus-strip-card[data-active='true'] {
+      flex-grow: 2.6;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-hero-1,
+    .animate-hero-2,
+    .animate-hero-3,
+    .animate-hero-4 {
+      animation: none;
+      opacity: 1;
+    }
+    .reveal-card {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .focus-strip-card,
+    .focus-strip-details-wrap {
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const cards = Array.from(document.querySelectorAll('.reveal-card'));
+    if (cards.length) {
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target;
+              const delay = Number(el.getAttribute('data-reveal-delay') || '0');
+              setTimeout(() => el.classList.add('is-visible'), delay);
+              observer.unobserve(el);
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+        cards.forEach((c) => observer.observe(c));
+      } else {
+        cards.forEach((c) => c.classList.add('is-visible'));
+      }
+    }
+
+    const focusStrip = document.getElementById('real-estate-focus-strip');
+    if (focusStrip) {
+      const panels = Array.from(focusStrip.querySelectorAll('[data-focus-panel]'));
+      const setActive = (target) => {
+        panels.forEach((panel) => {
+          const isTarget = panel === target;
+          panel.setAttribute('data-active', isTarget ? 'true' : 'false');
+          panel.classList.toggle('border-[#9b6ee6]/70', isTarget);
+          panel.classList.toggle('shadow-[0_24px_60px_rgba(1,3,31,0.28)]', isTarget);
+          panel.classList.toggle('border-[#30234B]', !isTarget);
+        });
+      };
+
+      panels.forEach((panel) => {
+        panel.addEventListener('click', (e) => {
+          if (e.target && e.target.closest('a')) return;
+          setActive(panel);
+        });
+        panel.addEventListener('mouseenter', () => setActive(panel));
+        panel.addEventListener('focus', () => setActive(panel));
+        panel.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setActive(panel);
+          }
+        });
+      });
+    }
+  })();
+</script>
