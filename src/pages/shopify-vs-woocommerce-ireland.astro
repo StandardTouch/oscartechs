@@ -1,0 +1,725 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Layers from '@lucide/astro/icons/layers';
+import Workflow from '@lucide/astro/icons/workflow';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import TrendingUp from '@lucide/astro/icons/trending-up';
+import Activity from '@lucide/astro/icons/activity';
+import Compass from '@lucide/astro/icons/compass';
+
+const siteUrl = 'https://oscartechs.com';
+
+const compareCapabilities = [
+  {
+    num: '01',
+    name: 'Total Cost of Ownership (TCO) Over 24 Months',
+    summary:
+      'Shopify bundles hosting and security into a predictable monthly plan plus paid apps and gateway fees; WooCommerce removes platform transaction fees but adds managed hosting, plugin renewals, and ongoing patching.',
+    image: '/images/shopify-vs-woocommerce/shop-woo-tco-compare.webp',
+    alt: 'Side-by-side comparison of Shopify SaaS total cost of ownership versus self-hosted WooCommerce ownership',
+    imgTitle: 'OscarTechs Ireland — Shopify vs WooCommerce TCO Comparison',
+    icon: TrendingUp,
+    links: [
+      { label: 'Website Cost Guide', href: '/website-cost-ireland/' },
+      { label: 'Website Maintenance', href: '/website-maintenance-ireland/' },
+    ],
+  },
+  {
+    num: '02',
+    name: 'ERP, Inventory, POS & Courier Integrations',
+    summary:
+      'Both platforms connect cleanly to ERPNext, Odoo, accounting, and Irish couriers—Shopify excels with plug-and-play SaaS apps, while WooCommerce gives deeper custom checkout and WordPress CMS control.',
+    image: '/images/shopify-vs-woocommerce/shop-woo-integrations.webp',
+    alt: 'E-commerce storefront integration layer connecting Shopify or WooCommerce to ERP stock, POS, and accounting',
+    imgTitle: 'OscarTechs Ireland — Shopify & WooCommerce ERP Integrations',
+    icon: Workflow,
+    links: [
+      { label: 'ERP Integrations', href: '/erp-integrations-ireland/' },
+      { label: 'POS Integration', href: '/pos-integration-ireland/' },
+    ],
+  },
+  {
+    num: '03',
+    name: 'Irish Payments, EUR Checkout & VAT Handling',
+    summary:
+      'Configure EUR pricing, Stripe, PayPal, Apple/Google Pay, Irish shipping zones, and VAT tax rules cleanly on either platform—matching checkout flows and reconciliation reports to your Irish accountant.',
+    image: '/images/shopify-vs-woocommerce/shop-woo-local-payments.webp',
+    alt: 'Irish e-commerce checkout readiness covering EUR payments, local shipping zones, and VAT reconciliation',
+    imgTitle: 'OscarTechs Ireland — Irish Payments, Shipping & VAT Setup',
+    icon: ShieldCheck,
+    links: [
+      { label: 'Accounting & ERP', href: '/accounting-erp-ireland/' },
+      { label: 'E-commerce Development', href: '/ecommerce-development-ireland/' },
+    ],
+  },
+  {
+    num: '04',
+    name: 'SEO, Content Flexibility & Team Fit',
+    summary:
+      'Choose Shopify for minimal server ops and rapid retail launch; choose WooCommerce when heavy WordPress editorial SEO, bespoke B2B pricing logic, or full hosting/database ownership matters most.',
+    image: '/images/shopify-vs-woocommerce/shop-woo-decision-fit.webp',
+    alt: 'Decision matrix evaluating speed, ownership, SEO content flexibility, and maintenance effort',
+    imgTitle: 'OscarTechs Ireland — Choosing Shopify or WooCommerce in Ireland',
+    icon: Layers,
+    links: [
+      { label: 'Shopify Development', href: '/shopify-development-ireland/' },
+      { label: 'WooCommerce Development', href: '/woocommerce-development-ireland/' },
+    ],
+  },
+];
+
+const comparisonPrinciples = [
+  {
+    num: '01',
+    title: 'When Shopify Is Usually the Smarter Fit',
+    detail:
+      'Best for fast-moving Irish D2C and retail brands that want managed security, reliable peak-traffic checkout, clean POS pairing, and minimal technical maintenance overhead.',
+    icon: TrendingUp,
+    href: '/shopify-development-ireland/',
+    cta: 'Shopify Development Ireland',
+  },
+  {
+    num: '02',
+    title: 'When WooCommerce Is Usually the Smarter Fit',
+    detail:
+      'Best for content-heavy SEO stores, bespoke B2B trade portals, custom checkout rules, or organisations already invested in WordPress that want full code and database ownership.',
+    icon: Layers,
+    href: '/woocommerce-development-ireland/',
+    cta: 'WooCommerce Development Ireland',
+  },
+  {
+    num: '03',
+    title: 'Never Ignore App & Plugin Sprawl',
+    detail:
+      'Hidden TCO climbs fast on both platforms when stacking overlapping paid apps or bloated plugins. We keep architectures lean with only business-critical extensions.',
+    icon: ShieldCheck,
+    href: '/website-cost-ireland/',
+    cta: 'Website Cost Breakdown',
+  },
+  {
+    num: '04',
+    title: 'Neutral Advice From a Team That Builds Both',
+    detail:
+      'Because OscarTechs builds Shopify, WooCommerce, and ERP-connected storefronts, we score your catalogue, fulfilment, and SEO requirements objectively before recommending a platform.',
+    icon: Workflow,
+    href: '/contact/',
+    cta: 'Request Platform Assessment',
+  },
+];
+
+const decisionSteps = [
+  {
+    step: '01',
+    title: 'Audit Catalogue & Orders',
+    detail: 'Map SKU count, variants, B2B trade rules, digital goods, and seasonal traffic peaks.',
+  },
+  {
+    step: '02',
+    title: 'Check Local Payments & Tax',
+    detail: 'Confirm EUR gateway options, payout fees, Irish/EU shipping rates, and VAT reporting needs.',
+  },
+  {
+    step: '03',
+    title: 'Map ERP & POS Sync',
+    detail: 'Verify inventory, till, courier, and accounting integrations required from day one.',
+  },
+  {
+    step: '04',
+    title: 'Compare 24-Month TCO',
+    detail: 'Weigh subscriptions and apps against hosting, updates, and ongoing engineering care.',
+  },
+];
+
+const relatedPages = [
+  { label: 'Shopify Development', slug: '/shopify-development-ireland/' },
+  { label: 'WooCommerce Development', slug: '/woocommerce-development-ireland/' },
+  { label: 'E-commerce Development', slug: '/ecommerce-development-ireland/' },
+  { label: 'Website Cost Guide', slug: '/website-cost-ireland/' },
+  { label: 'SEO Services Ireland', slug: '/seo-services-ireland/' },
+];
+
+const faqs = [
+  {
+    q: 'Which is cheaper in Ireland over 24 months—Shopify or WooCommerce?',
+    a: 'It depends on app sprawl and maintenance. A lean WooCommerce store avoids platform subscription and third-party gateway fees, while Shopify reduces server/patching effort and emergency support risk. Always compare total 24-month cost including apps, hosting, payment fees, and care.',
+  },
+  {
+    q: 'Do both Shopify and WooCommerce work well with Irish payment gateways and EUR?',
+    a: 'Yes. Both support EUR checkout, Stripe, PayPal, Apple Pay, Google Pay, and major Irish/EU shipping workflows, with reconciliation exports ready for your accountant or ERP.',
+  },
+  {
+    q: 'Which platform is better for SEO in Ireland?',
+    a: 'Both can rank strongly when configured properly. WooCommerce offers deeper URL and WordPress editorial flexibility, while Shopify delivers fast managed hosting and clean commerce templates out of the box.',
+  },
+  {
+    q: 'Can we migrate from WooCommerce to Shopify (or vice versa) without losing SEO?',
+    a: 'Yes—provided you run a complete URL redirect map (301s), preserve metadata and product schema, migrate customer/order history cleanly, and validate tracking in staging before cutover.',
+  },
+];
+
+const compareSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: `${siteUrl}/services/` },
+        { '@type': 'ListItem', position: 3, name: 'Shopify vs WooCommerce Ireland', item: `${siteUrl}/shopify-vs-woocommerce-ireland/` },
+      ],
+    },
+    {
+      '@type': 'Article',
+      headline: 'Shopify vs WooCommerce Ireland: TCO, Integrations & Local Payments',
+      author: { '@id': `${siteUrl}/#organization` },
+      publisher: { '@id': `${siteUrl}/#organization` },
+      mainEntityOfPage: `${siteUrl}/shopify-vs-woocommerce-ireland/`,
+      description:
+        'A neutral comparison of Shopify vs WooCommerce for Irish online stores: 24-month TCO, ERP/POS integrations, EUR payments, SEO flexibility, and operational fit.',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Shopify vs WooCommerce Ireland | TCO & Payments Guide | OscarTechs"
+  description="Compare Shopify vs WooCommerce for Irish stores: neutral 24-month TCO breakdown, ERP & POS integrations, EUR local payments, SEO fit, and maintenance trade-offs."
+  canonicalUrl={`${siteUrl}/shopify-vs-woocommerce-ireland/`}
+  jsonLd={compareSchema}
+>
+  <!-- SECTION 1: Midnight Navy (#01031F) Shopify vs WooCommerce Hero -->
+  <section class="relative overflow-hidden bg-[#01031F] text-white border-b border-[#30234B]/70">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-grid-navy opacity-75"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-36 right-8 h-[28rem] w-[28rem] rounded-full bg-[#7040B6]/25 blur-[120px]"
+    ></div>
+
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative grid gap-12 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7">
+        <nav aria-label="Breadcrumb" class="animate-hero-1 text-xs text-[#A8A8B5] mb-5">
+          <ol class="flex items-center gap-2">
+            <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/services/" class="hover:text-white transition-colors">Services</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-white font-medium">Shopify vs WooCommerce</li>
+          </ol>
+        </nav>
+
+        <p class="animate-hero-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+          Comparison Guide &middot; Republic of Ireland
+        </p>
+
+        <h1 class="animate-hero-2 mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] leading-[1.08]">
+          Shopify vs WooCommerce Ireland: TCO, Integrations &amp; Payments
+        </h1>
+
+        <p class="animate-hero-3 mt-6 text-base sm:text-lg text-[#A8A8B5] leading-relaxed max-w-2xl">
+          An objective breakdown for Irish retailers and B2B sellers—comparing 24-month total ownership, ERP and POS integrations, EUR payment workflows, and ongoing maintenance effort.
+        </p>
+
+        <div class="animate-hero-4 mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.5)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request Platform Assessment</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="#platform-comparison"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1033]/95 border border-white/25 px-6 py-3.5 text-sm font-semibold text-white hover:border-white/55 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Compare Platforms</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 animate-hero-3">
+        <div class="real-glass bento-card rounded-[28px] border border-[#30234B] p-6 sm:p-7 space-y-5 shadow-[0_24px_70px_rgba(0,0,0,0.5)]">
+          <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#01031F]">
+            <img
+              src="/images/shopify-vs-woocommerce/shop-woo-hero.webp"
+              alt="Shopify vs WooCommerce comparison in Ireland across total cost of ownership, ERP sync, and local EUR payments"
+              title="OscarTechs Ireland — Shopify vs WooCommerce Comparison Guide"
+              width="1344"
+              height="756"
+              loading="eager"
+              class="w-full h-52 object-cover"
+            />
+          </div>
+
+          <div class="space-y-3">
+            <p class="text-xs font-mono uppercase tracking-widest text-[#9b6ee6]">
+              TCO &middot; Integrations &middot; Local Payments
+            </p>
+            <ul class="space-y-2 text-sm text-[#D6D6E2]">
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>24-month cost mix: plans, apps &amp; care</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>ERP, stock, POS &amp; Irish courier sync</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>EUR gateways, wallets &amp; VAT readiness</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Cloud White (#F5F5F8) Interactive Expanding Focus Strip + CTA after Section 2 -->
+  <section id="platform-comparison" class="py-16 lg:py-24 bg-[#F5F5F8] bg-grid-cloud border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Head-to-Head Evaluation
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          Four Dimensions That Decide the Right Storefront
+        </h2>
+        <p class="mt-3 text-base text-[#01031F]/75 leading-relaxed">
+          Hover or select any dimension below to compare Shopify and WooCommerce on total cost, integrations, local payments, and SEO control.
+        </p>
+      </div>
+
+      <div
+        id="shop-woo-focus-strip"
+        class="reveal-card mt-12 grid gap-5 lg:flex lg:h-[460px] lg:gap-4"
+      >
+        {
+          compareCapabilities.map((item, idx) => {
+            const Icon = item.icon;
+            const isFirst = idx === 0;
+            return (
+              <article
+                data-focus-panel={idx}
+                data-active={isFirst ? 'true' : 'false'}
+                tabindex="0"
+                class={`focus-strip-card group relative overflow-hidden rounded-[28px] border bg-[#01031F] text-white cursor-pointer flex flex-col justify-between p-6 sm:p-7 ${
+                  isFirst
+                    ? 'border-[#9b6ee6]/70 shadow-[0_24px_60px_rgba(1,3,31,0.28)]'
+                    : 'border-[#30234B] hover:border-[#7040B6]/70'
+                }`}
+              >
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  title={item.imgTitle}
+                  width="1344"
+                  height="756"
+                  class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-data-[active=true]:opacity-95"
+                />
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#01031F] from-15% via-[#01031F]/85 via-50% to-[#01031F]/15"
+                ></div>
+
+                <div class="relative z-10 flex items-center justify-between gap-3">
+                  <span class="rounded-full bg-[#01031F]/75 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-xs font-semibold tracking-[0.2em] text-[#D8C6F7]">
+                    {item.num}
+                  </span>
+                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#01031F]/75 backdrop-blur-md border border-white/20 text-white shadow-md">
+                    <Icon class="h-5 w-5" />
+                  </span>
+                </div>
+
+                <div class="relative z-10 mt-10 lg:mt-0">
+                  <h3 class="text-lg sm:text-xl group-data-[active=true]:sm:text-2xl font-bold tracking-tight text-white leading-snug">
+                    {item.name}
+                  </h3>
+
+                  <div class="focus-strip-details-wrap">
+                    <div class="focus-strip-details-inner">
+                      <div class="pt-3 space-y-4">
+                        <p class="text-sm text-[#D6D6E2] leading-relaxed max-w-xl">
+                          {item.summary}
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                          {
+                            item.links.map((link) => (
+                              <a
+                                href={link.href}
+                                class="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-[#7040B6] border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors"
+                              >
+                                <span>{link.label}</span>
+                                <span aria-hidden="true">&rarr;</span>
+                              </a>
+                            ))
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <!-- CTA after Section 2 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-white px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div>
+          <p class="text-base font-semibold text-[#01031F]">
+            Unsure whether Shopify or WooCommerce fits your Irish catalogue, ERP, and growth plan?
+          </p>
+          <p class="mt-0.5 text-sm text-[#01031F]/70">
+            Share your SKU count and required integrations for a neutral recommendation.
+          </p>
+        </div>
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Get a Neutral Review</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Midnight Navy (#01031F) Practical Fit Matrix Bento -->
+  <section class="bg-[#01031F] text-white py-16 lg:py-24 relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-grid-navy opacity-60"></div>
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="reveal-card flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+            Practical Platform Fit
+          </p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Match Your Store to Operational Reality
+          </h2>
+        </div>
+        <a
+          href="/services/"
+          class="inline-flex items-center gap-2 rounded-full border border-[#30234B] bg-[#30234B]/40 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:border-[#7040B6] transition-colors shrink-0"
+        >
+          All Services &rarr;
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-12">
+        {
+          comparisonPrinciples.map((item, idx) => {
+            const Icon = item.icon;
+            const spanClass = idx === 0 || idx === 3 ? 'md:col-span-7' : 'md:col-span-5';
+            return (
+              <article
+                class={`reveal-card real-glass bento-card relative rounded-[24px] border border-[#30234B]/90 p-7 sm:p-8 flex flex-col justify-between gap-5 hover:border-[#7040B6]/80 ${spanClass}`}
+                style={`transition-delay: ${idx * 120}ms;`}
+              >
+                <span aria-hidden="true" class="pointer-events-none select-none absolute right-6 top-4 font-['Sora'] text-5xl font-extrabold tracking-tight text-white/[0.04]">
+                  {item.num}
+                </span>
+                <div class="relative">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#30234B]/80 border border-[#7040B6]/40 text-[#9b6ee6]">
+                      <Icon class="h-5 w-5" />
+                    </span>
+                    <span class="text-xs font-mono font-semibold tracking-widest text-[#9b6ee6]">
+                      CRITERION {item.num}
+                    </span>
+                  </div>
+                  <h3 class="mt-5 text-xl font-bold text-white">{item.title}</h3>
+                  <p class="mt-2.5 text-sm sm:text-base text-[#D6D6E2] leading-relaxed">{item.detail}</p>
+                </div>
+                <div class="relative pt-4 border-t border-white/10">
+                  <a href={item.href} class="inline-flex items-center gap-2 text-xs font-semibold text-white hover:text-[#9b6ee6] transition-colors">
+                    <span>{item.cta}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Pure White (#FFFFFF) Decision Steps & Related Links + CTA after Section 4 -->
+  <section class="py-16 lg:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          How to Decide
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          Four Steps to Pick the Right E-Commerce Platform
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          decisionSteps.map((stage, idx) => (
+            <div
+              class="reveal-card bento-card rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 hover:border-[#7040B6]/50"
+              style={`transition-delay: ${idx * 120}ms;`}
+            >
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#7040B6] text-sm font-bold text-white">
+                  {stage.step}
+                </span>
+                <span class="h-px flex-1 ml-4 bg-gradient-to-r from-[#7040B6]/60 to-transparent" />
+              </div>
+              <h3 class="mt-5 text-lg font-semibold text-[#01031F]">{stage.title}</h3>
+              <p class="mt-2.5 text-sm text-[#01031F]/75 leading-relaxed">{stage.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Related Service Links + CTA after Section 4 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+            <Compass class="h-4 w-4" />
+            <span>Explore E-Commerce Services</span>
+          </div>
+          <p class="text-base font-semibold text-[#01031F]">
+            Deep-dive into Shopify, WooCommerce, and cost planning guides
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            {
+              relatedPages.map((item) => (
+                <a
+                  href={item.slug}
+                  class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors"
+                >
+                  {item.label}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(112,64,182,0.35)] hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Start a Discovery Call</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Cloud White (#F5F5F8) FAQ -->
+  <section class="py-16 lg:py-20 bg-[#F5F5F8] text-[#01031F]">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="reveal-card lg:col-span-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Common Questions
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F]">
+          Shopify vs WooCommerce FAQ
+        </h2>
+        <p class="mt-3 text-sm text-[#01031F]/70 leading-relaxed">
+          Clear answers on 24-month cost trade-offs, Irish EUR gateways, SEO, and safe platform migrations.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 space-y-3">
+        {
+          faqs.map((faq, idx) => (
+            <details
+              class="reveal-card group rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:shadow-md hover:border-[#7040B6]/40"
+              style={`transition-delay: ${idx * 110}ms;`}
+            >
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#01031F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6] rounded">
+                <span>{faq.q}</span>
+                <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F5F5F8] text-[#7040B6] text-lg leading-none group-open:rotate-45 transition-transform">
+                  +
+                </span>
+              </summary>
+              <p class="mt-4 text-sm text-[#01031F]/75 leading-relaxed">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Final Midnight Navy CTA -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card relative overflow-hidden rounded-3xl bg-[#01031F] px-8 py-12 sm:px-12 sm:py-16 text-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#7040B6]/35 blur-3xl"></div>
+        <div class="max-w-2xl relative">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+            Want a Neutral Shopify vs WooCommerce Scope &amp; Quote?
+          </h2>
+          <p class="mt-3 text-[#A8A8B5]">
+            Share your catalogue, target Irish/EU markets, and ERP or POS setup. We will compare both options side by side for your team.
+          </p>
+        </div>
+        <div class="shrink-0 relative">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-4 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.45)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request a Proposal</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @keyframes fadeUpIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-hero-1 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+  .animate-hero-2 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+  .animate-hero-3 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both; }
+  .animate-hero-4 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
+
+  .reveal-card {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+    transition:
+      opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-card.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .focus-strip-card {
+    transition:
+      flex-grow 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.35s ease,
+      box-shadow 0.45s ease;
+  }
+
+  .focus-strip-details-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.42s ease;
+  }
+  .focus-strip-details-inner {
+    overflow: hidden;
+  }
+  .focus-strip-card[data-active='true'] .focus-strip-details-wrap {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition-delay: 0.08s;
+  }
+
+  @media (min-width: 1024px) {
+    .focus-strip-card {
+      flex: 1 1 0%;
+      min-width: 0;
+    }
+    .focus-strip-card[data-active='true'] {
+      flex-grow: 2.6;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-hero-1,
+    .animate-hero-2,
+    .animate-hero-3,
+    .animate-hero-4 {
+      animation: none;
+      opacity: 1;
+    }
+    .reveal-card {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .focus-strip-card,
+    .focus-strip-details-wrap {
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const cards = Array.from(document.querySelectorAll('.reveal-card'));
+    if (cards.length) {
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target;
+              const delay = Number(el.getAttribute('data-reveal-delay') || '0');
+              setTimeout(() => el.classList.add('is-visible'), delay);
+              observer.unobserve(el);
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+        cards.forEach((c) => observer.observe(c));
+      } else {
+        cards.forEach((c) => c.classList.add('is-visible'));
+      }
+    }
+
+    const focusStrip = document.getElementById('shop-woo-focus-strip');
+    if (focusStrip) {
+      const panels = Array.from(focusStrip.querySelectorAll('[data-focus-panel]'));
+      const setActive = (target) => {
+        panels.forEach((panel) => {
+          const isTarget = panel === target;
+          panel.setAttribute('data-active', isTarget ? 'true' : 'false');
+          panel.classList.toggle('border-[#9b6ee6]/70', isTarget);
+          panel.classList.toggle('shadow-[0_24px_60px_rgba(1,3,31,0.28)]', isTarget);
+          panel.classList.toggle('border-[#30234B]', !isTarget);
+        });
+      };
+
+      panels.forEach((panel) => {
+        panel.addEventListener('click', (e) => {
+          if (e.target && e.target.closest('a')) return;
+          setActive(panel);
+        });
+        panel.addEventListener('mouseenter', () => setActive(panel));
+        panel.addEventListener('focus', () => setActive(panel));
+        panel.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setActive(panel);
+          }
+        });
+      });
+    }
+  })();
+</script>
