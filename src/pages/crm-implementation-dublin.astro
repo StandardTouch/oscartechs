@@ -1,0 +1,726 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Layers from '@lucide/astro/icons/layers';
+import Workflow from '@lucide/astro/icons/workflow';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import TrendingUp from '@lucide/astro/icons/trending-up';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Compass from '@lucide/astro/icons/compass';
+
+const siteUrl = 'https://oscartechs.com';
+
+const crmCapabilities = [
+  {
+    num: '01',
+    name: 'Pipeline Stages & Deal Workflow Design',
+    summary:
+      'Replace ad-hoc spreadsheets and sticky notes with a clear, tailored sales pipeline—matching real Dublin buying stages, follow-up reminders, and ownership rules.',
+    image: '/images/crm-dublin/dublin-crm-pipeline.webp',
+    alt: 'CRM sales pipeline stages and deal workflow dashboard for Dublin sales teams',
+    imgTitle: 'OscarTechs Dublin — CRM Pipeline & Deal Workflows',
+    icon: Layers,
+    links: [
+      { label: 'CRM Ireland', href: '/crm-implementation-ireland/' },
+      { label: 'Sales Management', href: '/sales-management-software-ireland/' },
+    ],
+  },
+  {
+    num: '02',
+    name: 'Clean Data Mapping & Migration',
+    summary:
+      'Deduplicate, map, and dry-run import contacts, companies, open deals, and historical notes from spreadsheets or legacy CRMs so your sales team trusts the data on day one.',
+    image: '/images/crm-dublin/dublin-crm-migration.webp',
+    alt: 'CRM data mapping, deduplication, and dry-run migration pipeline',
+    imgTitle: 'OscarTechs Dublin — CRM Data Mapping & Migration',
+    icon: Workflow,
+    links: [
+      { label: 'ERP Integrations Dublin', href: '/erp-integrations-dublin/' },
+      { label: 'Request CRM Scope', href: '/contact/' },
+    ],
+  },
+  {
+    num: '03',
+    name: 'Web Forms, Email & ERP Sync',
+    summary:
+      'Capture website enquiries automatically, log email threads, and push won deals straight into ERPNext, Odoo, or accounting invoicing with zero manual re-keying.',
+    image: '/images/crm-dublin/dublin-crm-sync.webp',
+    alt: 'CRM integration syncing web forms, email threads, and ERP invoicing automatically',
+    imgTitle: 'OscarTechs Dublin — Web, Email & ERP Sync',
+    icon: ShieldCheck,
+    links: [
+      { label: 'ERPNext Dublin', href: '/erpnext-implementation-dublin/' },
+      { label: 'Odoo Dublin', href: '/odoo-implementation-dublin/' },
+    ],
+  },
+  {
+    num: '04',
+    name: 'Forecasting, Win-Rate & Pipeline Reporting',
+    summary:
+      'Give Dublin sales leaders clear dashboards covering lead source ROI, deal velocity, stalled opportunities, and expected monthly revenue without manual Excel builds.',
+    image: '/images/crm-dublin/dublin-crm-reporting.webp',
+    alt: 'CRM forecasting, win-rate, and lead source ROI reporting dashboard',
+    imgTitle: 'OscarTechs Dublin — Forecasting & Pipeline Reporting',
+    icon: TrendingUp,
+    links: [
+      { label: 'Digital Marketing Dublin', href: '/digital-marketing-dublin/' },
+      { label: 'Dublin Digital Hub', href: '/digital-services-dublin/' },
+    ],
+  },
+];
+
+const crmAdvantages = [
+  {
+    num: '01',
+    title: 'Tailored to How Your Dublin Team Actually Sells',
+    detail:
+      'From our Inchicore, Dublin studio, we keep CRM screens lean—removing unused fields so reps actually log calls, follow-ups, and deal updates.',
+    icon: Layers,
+    href: '/crm-implementation-ireland/',
+    cta: 'National CRM Guide',
+  },
+  {
+    num: '02',
+    title: 'Deduplicated, Dry-Run Data Migration',
+    detail:
+      'We clean contact lists, map custom fields, and test imports in staging before cutover so historical deals and GDPR consent flags stay intact.',
+    icon: Workflow,
+    href: '/erp-integrations-dublin/',
+    cta: 'API & Data Integrations',
+  },
+  {
+    num: '03',
+    title: '100% Ownership of Your CRM & Customer Data',
+    detail:
+      'Zero lock-in. Your CRM instance, contact records, automation rules, and API credentials remain strictly under your organisation’s accounts from day one.',
+    icon: ShieldCheck,
+    href: '/about/',
+    cta: 'How OscarTechs Works',
+  },
+  {
+    num: '04',
+    title: 'Direct Inchicore, Dublin Studio Collaboration',
+    detail:
+      'Work directly with our team at Unit 7, Goldenbridge ind estate, Tyrconnell Rd, Inchicore, Dublin for pipeline workshops, UAT, and sales team training.',
+    icon: MapPin,
+    href: '/digital-services-dublin/',
+    cta: 'Dublin Digital Hub',
+  },
+];
+
+const deliveryStages = [
+  {
+    step: '01',
+    title: 'Pipeline & Data Audit',
+    detail: 'Map deal stages, lead sources, duplicate spreadsheets, and GDPR consent rules.',
+  },
+  {
+    step: '02',
+    title: 'Configure & Integrate',
+    detail: 'Build lean pipelines, connect web forms/email, and wire ERP handoffs.',
+  },
+  {
+    step: '03',
+    title: 'Dry-Run Migration & UAT',
+    detail: 'Import sample records, verify ownership rules, and test with sales reps.',
+  },
+  {
+    step: '04',
+    title: 'Go-Live & Adoption',
+    detail: 'Train the team cleanly, monitor dashboards, and refine automation rules.',
+  },
+];
+
+const siblingCities = [
+  { city: 'Dublin Hub', slug: '/digital-services-dublin/' },
+  { city: 'Cork', slug: '/digital-services-cork/' },
+  { city: 'Galway', slug: '/digital-services-galway/' },
+  { city: 'Limerick', slug: '/digital-services-limerick/' },
+  { city: 'Waterford', slug: '/digital-services-waterford/' },
+];
+
+const faqs = [
+  {
+    q: 'Can you migrate our contacts and deals from spreadsheets or an old CRM?',
+    a: 'Yes. We deduplicate, map custom fields, and dry-run import your records in staging so your sales team signs off before cutover.',
+  },
+  {
+    q: 'Can website enquiries flow straight into our CRM automatically?',
+    a: 'Yes. We connect contact forms, quote requests, and landing pages directly to your CRM pipeline with instant owner assignment and alerts.',
+  },
+  {
+    q: 'Which CRM platforms do you implement for Dublin businesses?',
+    a: 'We configure CRM modules inside ERPNext and Odoo as well as standalone CRM workflows integrated cleanly with your website and accounting tools.',
+  },
+  {
+    q: 'Do we keep ownership of our CRM data and automations?',
+    a: 'Always. Every customer record, pipeline configuration, and API integration remains 100% owned and controlled by your organisation.',
+  },
+];
+
+const crmDublinSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Dublin', item: `${siteUrl}/digital-services-dublin/` },
+        { '@type': 'ListItem', position: 3, name: 'CRM Implementation Dublin', item: `${siteUrl}/crm-implementation-dublin/` },
+      ],
+    },
+    {
+      '@type': 'Service',
+      name: 'CRM Implementation Dublin',
+      serviceType: 'CRM Implementation, Pipeline Design, Data Migration & ERP Sync',
+      provider: { '@id': `${siteUrl}/#organization` },
+      areaServed: { '@type': 'City', name: 'Dublin' },
+      url: `${siteUrl}/crm-implementation-dublin/`,
+      description:
+        'CRM implementation in Dublin from our Inchicore studio: pipeline design, clean data mapping and migration, web/email/ERP sync, and forecasting dashboards.',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="CRM Implementation Dublin | Pipelines & Migration | OscarTechs"
+  description="CRM implementation in Dublin from our Inchicore studio: custom sales pipelines, clean data migration, web-form and ERP sync, and clear forecasting dashboards."
+  canonicalUrl={`${siteUrl}/crm-implementation-dublin/`}
+  jsonLd={crmDublinSchema}
+>
+  <!-- SECTION 1: Midnight Navy (#01031F) Dublin CRM Hero -->
+  <section class="relative overflow-hidden bg-[#01031F] text-white border-b border-[#30234B]/70">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-grid-navy opacity-75"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-36 right-8 h-[28rem] w-[28rem] rounded-full bg-[#7040B6]/25 blur-[120px]"
+    ></div>
+
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative grid gap-12 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7">
+        <nav aria-label="Breadcrumb" class="animate-hero-1 text-xs text-[#A8A8B5] mb-5">
+          <ol class="flex items-center gap-2">
+            <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/digital-services-dublin/" class="hover:text-white transition-colors">Dublin</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-white font-medium">CRM Implementation</li>
+          </ol>
+        </nav>
+
+        <p class="animate-hero-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+          CRM Implementation Dublin &middot; Inchicore Base
+        </p>
+
+        <h1 class="animate-hero-2 mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] leading-[1.08]">
+          CRM Implementation in Dublin for Clean Pipelines &amp; Migrations
+        </h1>
+
+        <p class="animate-hero-3 mt-6 text-base sm:text-lg text-[#A8A8B5] leading-relaxed max-w-2xl">
+          From our Inchicore, Dublin studio, OscarTechs designs lean CRM pipelines, runs deduplicated data migrations, and connects web enquiries straight to sales follow-up and ERP invoicing.
+        </p>
+
+        <div class="animate-hero-4 mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.5)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Book a CRM Scoping Call</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="#dublin-crm-capabilities"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1033]/95 border border-white/25 px-6 py-3.5 text-sm font-semibold text-white hover:border-white/55 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Explore CRM Scope</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 animate-hero-3">
+        <div class="real-glass bento-card rounded-[28px] border border-[#30234B] p-6 sm:p-7 space-y-5 shadow-[0_24px_70px_rgba(0,0,0,0.5)]">
+          <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#01031F]">
+            <img
+              src="/images/crm-dublin/dublin-crm-hero.webp"
+              alt="CRM implementation dashboard in Dublin linking pipeline stages, data mapping, and ERP sync"
+              title="OscarTechs Dublin — CRM Implementation Architecture"
+              width="1344"
+              height="756"
+              loading="eager"
+              class="w-full h-52 object-cover"
+            />
+          </div>
+
+          <div class="space-y-3">
+            <p class="text-xs font-mono uppercase tracking-widest text-[#9b6ee6]">
+              Pipelines &middot; Data Mapping &middot; ERP Sync
+            </p>
+            <ul class="space-y-2 text-sm text-[#D6D6E2]">
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Lean pipelines matched to your sales process</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Deduplicated, dry-run data migrations</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Full CRM, contact &amp; automation ownership</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Cloud White (#F5F5F8) Interactive Expanding Focus Strip + CTA after Section 2 -->
+  <section id="dublin-crm-capabilities" class="py-16 lg:py-24 bg-[#F5F5F8] bg-grid-cloud border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Dublin CRM Capabilities
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          Four Pillars of a CRM Teams Actually Use
+        </h2>
+        <p class="mt-3 text-base text-[#01031F]/75 leading-relaxed">
+          Hover or select any pillar below to inspect our pipeline design, clean data migration, web/ERP sync, and forecasting dashboards.
+        </p>
+      </div>
+
+      <div
+        id="dublin-crm-focus-strip"
+        class="reveal-card mt-12 grid gap-5 lg:flex lg:h-[460px] lg:gap-4"
+      >
+        {
+          crmCapabilities.map((item, idx) => {
+            const Icon = item.icon;
+            const isFirst = idx === 0;
+            return (
+              <article
+                data-focus-panel={idx}
+                data-active={isFirst ? 'true' : 'false'}
+                tabindex="0"
+                class={`focus-strip-card group relative overflow-hidden rounded-[28px] border bg-[#01031F] text-white cursor-pointer flex flex-col justify-between p-6 sm:p-7 ${
+                  isFirst
+                    ? 'border-[#9b6ee6]/70 shadow-[0_24px_60px_rgba(1,3,31,0.28)]'
+                    : 'border-[#30234B] hover:border-[#7040B6]/70'
+                }`}
+              >
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  title={item.imgTitle}
+                  width="1344"
+                  height="756"
+                  class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-data-[active=true]:opacity-95"
+                />
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#01031F] from-15% via-[#01031F]/85 via-50% to-[#01031F]/15"
+                ></div>
+
+                <div class="relative z-10 flex items-center justify-between gap-3">
+                  <span class="rounded-full bg-[#01031F]/75 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-xs font-semibold tracking-[0.2em] text-[#D8C6F7]">
+                    {item.num}
+                  </span>
+                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#01031F]/75 backdrop-blur-md border border-white/20 text-white shadow-md">
+                    <Icon class="h-5 w-5" />
+                  </span>
+                </div>
+
+                <div class="relative z-10 mt-10 lg:mt-0">
+                  <h3 class="text-lg sm:text-xl group-data-[active=true]:sm:text-2xl font-bold tracking-tight text-white leading-snug">
+                    {item.name}
+                  </h3>
+
+                  <div class="focus-strip-details-wrap">
+                    <div class="focus-strip-details-inner">
+                      <div class="pt-3 space-y-4">
+                        <p class="text-sm text-[#D6D6E2] leading-relaxed max-w-xl">
+                          {item.summary}
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                          {
+                            item.links.map((link) => (
+                              <a
+                                href={link.href}
+                                class="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-[#7040B6] border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors"
+                              >
+                                <span>{link.label}</span>
+                                <span aria-hidden="true">&rarr;</span>
+                              </a>
+                            ))
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <!-- CTA after Section 2 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-white px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div>
+          <p class="text-base font-semibold text-[#01031F]">
+            Losing track of Dublin sales leads across inboxes and spreadsheets?
+          </p>
+          <p class="mt-0.5 text-sm text-[#01031F]/70">
+            Share your team size and current data sources for a practical CRM migration scope.
+          </p>
+        </div>
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Request CRM Scope</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Midnight Navy (#01031F) Why OscarTechs CRM Dublin Bento -->
+  <section class="bg-[#01031F] text-white py-16 lg:py-24 relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-grid-navy opacity-60"></div>
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="reveal-card flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+            Why OscarTechs CRM Dublin
+          </p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Clean Data, Lean Pipelines, Full Ownership
+          </h2>
+        </div>
+        <a
+          href="/digital-services-dublin/"
+          class="inline-flex items-center gap-2 rounded-full border border-[#30234B] bg-[#30234B]/40 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:border-[#7040B6] transition-colors shrink-0"
+        >
+          All Dublin Services &rarr;
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-12">
+        {
+          crmAdvantages.map((item, idx) => {
+            const Icon = item.icon;
+            const spanClass = idx === 0 || idx === 3 ? 'md:col-span-7' : 'md:col-span-5';
+            return (
+              <article
+                class={`reveal-card real-glass bento-card relative rounded-[24px] border border-[#30234B]/90 p-7 sm:p-8 flex flex-col justify-between gap-5 hover:border-[#7040B6]/80 ${spanClass}`}
+                style={`transition-delay: ${idx * 120}ms;`}
+              >
+                <span aria-hidden="true" class="pointer-events-none select-none absolute right-6 top-4 font-['Sora'] text-5xl font-extrabold tracking-tight text-white/[0.04]">
+                  {item.num}
+                </span>
+                <div class="relative">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#30234B]/80 border border-[#7040B6]/40 text-[#9b6ee6]">
+                      <Icon class="h-5 w-5" />
+                    </span>
+                    <span class="text-xs font-mono font-semibold tracking-widest text-[#9b6ee6]">
+                      ADVANTAGE {item.num}
+                    </span>
+                  </div>
+                  <h3 class="mt-5 text-xl font-bold text-white">{item.title}</h3>
+                  <p class="mt-2.5 text-sm sm:text-base text-[#D6D6E2] leading-relaxed">{item.detail}</p>
+                </div>
+                <div class="relative pt-4 border-t border-white/10">
+                  <a href={item.href} class="inline-flex items-center gap-2 text-xs font-semibold text-white hover:text-[#9b6ee6] transition-colors">
+                    <span>{item.cta}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Pure White (#FFFFFF) Implementation Roadmap & City Links + CTA after Section 4 -->
+  <section class="py-16 lg:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          How We Deliver
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          From Spreadsheet Audit to Live Sales Pipeline
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          deliveryStages.map((stage, idx) => (
+            <div
+              class="reveal-card bento-card rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 hover:border-[#7040B6]/50"
+              style={`transition-delay: ${idx * 120}ms;`}
+            >
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#7040B6] text-sm font-bold text-white">
+                  {stage.step}
+                </span>
+                <span class="h-px flex-1 ml-4 bg-gradient-to-r from-[#7040B6]/60 to-transparent" />
+              </div>
+              <h3 class="mt-5 text-lg font-semibold text-[#01031F]">{stage.title}</h3>
+              <p class="mt-2.5 text-sm text-[#01031F]/75 leading-relaxed">{stage.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Regional City Links + CTA after Section 4 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+            <Compass class="h-4 w-4" />
+            <span>Irish Regional Hubs</span>
+          </div>
+          <p class="text-base font-semibold text-[#01031F]">
+            Explore OscarTechs city hubs across Ireland
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            {
+              siblingCities.map((item) => (
+                <a
+                  href={item.slug}
+                  class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors"
+                >
+                  {item.city}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(112,64,182,0.35)] hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Start a Discovery Call</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Cloud White (#F5F5F8) FAQ -->
+  <section class="py-16 lg:py-20 bg-[#F5F5F8] text-[#01031F]">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="reveal-card lg:col-span-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Common Questions
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F]">
+          CRM Dublin FAQ
+        </h2>
+        <p class="mt-3 text-sm text-[#01031F]/70 leading-relaxed">
+          Clear answers on data migration, web-form capture, supported platforms, and ownership.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 space-y-3">
+        {
+          faqs.map((faq, idx) => (
+            <details
+              class="reveal-card group rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:shadow-md hover:border-[#7040B6]/40"
+              style={`transition-delay: ${idx * 110}ms;`}
+            >
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#01031F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6] rounded">
+                <span>{faq.q}</span>
+                <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F5F5F8] text-[#7040B6] text-lg leading-none group-open:rotate-45 transition-transform">
+                  +
+                </span>
+              </summary>
+              <p class="mt-4 text-sm text-[#01031F]/75 leading-relaxed">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Final Midnight Navy CTA -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card relative overflow-hidden rounded-3xl bg-[#01031F] px-8 py-12 sm:px-12 sm:py-16 text-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#7040B6]/35 blur-3xl"></div>
+        <div class="max-w-2xl relative">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+            Ready to Clean Up Your Dublin Sales Pipeline?
+          </h2>
+          <p class="mt-3 text-[#A8A8B5]">
+            Share your team size and current spreadsheets or CRM. We will return a practical pipeline, migration, and integration scope.
+          </p>
+        </div>
+        <div class="shrink-0 relative">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-4 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.45)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request a Proposal</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @keyframes fadeUpIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-hero-1 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+  .animate-hero-2 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+  .animate-hero-3 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both; }
+  .animate-hero-4 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
+
+  .reveal-card {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+    transition:
+      opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-card.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .focus-strip-card {
+    transition:
+      flex-grow 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.35s ease,
+      box-shadow 0.45s ease;
+  }
+
+  .focus-strip-details-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.42s ease;
+  }
+  .focus-strip-details-inner {
+    overflow: hidden;
+  }
+  .focus-strip-card[data-active='true'] .focus-strip-details-wrap {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition-delay: 0.08s;
+  }
+
+  @media (min-width: 1024px) {
+    .focus-strip-card {
+      flex: 1 1 0%;
+      min-width: 0;
+    }
+    .focus-strip-card[data-active='true'] {
+      flex-grow: 2.6;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-hero-1,
+    .animate-hero-2,
+    .animate-hero-3,
+    .animate-hero-4 {
+      animation: none;
+      opacity: 1;
+    }
+    .reveal-card {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .focus-strip-card,
+    .focus-strip-details-wrap {
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const cards = Array.from(document.querySelectorAll('.reveal-card'));
+    if (cards.length) {
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target;
+              const delay = Number(el.getAttribute('data-reveal-delay') || '0');
+              setTimeout(() => el.classList.add('is-visible'), delay);
+              observer.unobserve(el);
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+        cards.forEach((c) => observer.observe(c));
+      } else {
+        cards.forEach((c) => c.classList.add('is-visible'));
+      }
+    }
+
+    const focusStrip = document.getElementById('dublin-crm-focus-strip');
+    if (focusStrip) {
+      const panels = Array.from(focusStrip.querySelectorAll('[data-focus-panel]'));
+      const setActive = (target) => {
+        panels.forEach((panel) => {
+          const isTarget = panel === target;
+          panel.setAttribute('data-active', isTarget ? 'true' : 'false');
+          panel.classList.toggle('border-[#9b6ee6]/70', isTarget);
+          panel.classList.toggle('shadow-[0_24px_60px_rgba(1,3,31,0.28)]', isTarget);
+          panel.classList.toggle('border-[#30234B]', !isTarget);
+        });
+      };
+
+      panels.forEach((panel) => {
+        panel.addEventListener('click', (e) => {
+          if (e.target && e.target.closest('a')) return;
+          setActive(panel);
+        });
+        panel.addEventListener('mouseenter', () => setActive(panel));
+        panel.addEventListener('focus', () => setActive(panel));
+        panel.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setActive(panel);
+          }
+        });
+      });
+    }
+  })();
+</script>
