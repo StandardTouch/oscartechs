@@ -1,0 +1,726 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Layers from '@lucide/astro/icons/layers';
+import Workflow from '@lucide/astro/icons/workflow';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import TrendingUp from '@lucide/astro/icons/trending-up';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Compass from '@lucide/astro/icons/compass';
+
+const siteUrl = 'https://oscartechs.com';
+
+const chatbotCapabilities = [
+  {
+    num: '01',
+    name: 'RAG Grounded on Your Verified Knowledge',
+    summary:
+      'Answer customer and staff questions strictly from your approved docs, FAQs, policies, and product pages using Retrieval-Augmented Generation (RAG)—minimising hallucinations with clear citations.',
+    image: '/images/ai-chatbot-dublin/dublin-chatbot-rag.webp',
+    alt: 'RAG knowledge base architecture grounding AI chatbot answers in verified Dublin business docs',
+    imgTitle: 'OscarTechs Dublin — RAG Grounded Knowledge Base',
+    icon: Layers,
+    links: [
+      { label: 'AI Chatbot Ireland', href: '/ai-chatbot-development-ireland/' },
+      { label: 'AI Automation Dublin', href: '/ai-automation-dublin/' },
+    ],
+  },
+  {
+    num: '02',
+    name: 'Clean Human Handoff & Helpdesk Routing',
+    summary:
+      'Never trap visitors in a bot loop. Complex enquiries, complaints, or high-value sales leads escalate smoothly to your Dublin team with full conversation context attached.',
+    image: '/images/ai-chatbot-dublin/dublin-chatbot-handoff.webp',
+    alt: 'Seamless AI chatbot human handoff routing conversations with context to support teams',
+    imgTitle: 'OscarTechs Dublin — Human Handoff & Support Escalation',
+    icon: Workflow,
+    links: [
+      { label: 'Helpdesk Software', href: '/helpdesk-software-ireland/' },
+      { label: 'Request Chatbot Demo', href: '/contact/' },
+    ],
+  },
+  {
+    num: '03',
+    name: 'GDPR Data Boundaries & Guardrails',
+    summary:
+      'Enforce strict topic guardrails, PII redaction, retention rules, and consent notices so your AI assistant respects GDPR and never shares confidential internal data.',
+    image: '/images/ai-chatbot-dublin/dublin-chatbot-guardrails.webp',
+    alt: 'GDPR data boundary controls and topic guardrails for enterprise AI chatbots',
+    imgTitle: 'OscarTechs Dublin — GDPR Boundaries & Safety Guardrails',
+    icon: ShieldCheck,
+    links: [
+      { label: 'About OscarTechs', href: '/about/' },
+      { label: 'Dublin Digital Hub', href: '/digital-services-dublin/' },
+    ],
+  },
+  {
+    num: '04',
+    name: 'CRM Lead Capture & ERP/API Actions',
+    summary:
+      'Go beyond static Q&A. Qualify enquiries, book discovery calls, check order statuses, and push structured records straight into your CRM, ERPNext, Odoo, or WooCommerce backend.',
+    image: '/images/ai-chatbot-dublin/dublin-chatbot-actions.webp',
+    alt: 'AI chatbot connected to CRM lead capture, bookings, and ERP order-status APIs',
+    imgTitle: 'OscarTechs Dublin — CRM Lead Capture & API Actions',
+    icon: TrendingUp,
+    links: [
+      { label: 'CRM Implementation', href: '/crm-implementation-ireland/' },
+      { label: 'ERP Integrations', href: '/erp-integrations-ireland/' },
+    ],
+  },
+];
+
+const chatbotAdvantages = [
+  {
+    num: '01',
+    title: 'Grounded RAG Answers, Not Free-Wheeling Bots',
+    detail:
+      'From our Inchicore, Dublin studio, we constrain chatbot responses to your approved documentation and site content—falling back politely when an answer is outside scope.',
+    icon: Layers,
+    href: '/ai-chatbot-development-ireland/',
+    cta: 'National Chatbot Standards',
+  },
+  {
+    num: '02',
+    title: 'Built-In Human Handoff & Context Transfer',
+    detail:
+      'When a Dublin customer wants a real person or hits an edge case, the assistant passes a tidy summary straight to your email, CRM, or helpdesk queue.',
+    icon: Workflow,
+    href: '/helpdesk-software-ireland/',
+    cta: 'Helpdesk & Routing',
+  },
+  {
+    num: '03',
+    title: '100% Ownership of Knowledge Base & APIs',
+    detail:
+      'Zero lock-in. Your vector index, prompts, chat logs, and backend integrations live under your own cloud and repository accounts with full control.',
+    icon: ShieldCheck,
+    href: '/about/',
+    cta: 'How OscarTechs Works',
+  },
+  {
+    num: '04',
+    title: 'Direct Inchicore, Dublin Studio Collaboration',
+    detail:
+      'Work directly with our team at Unit 7, Goldenbridge ind estate, Tyrconnell Rd, Inchicore, Dublin to curate knowledge sources, test edge cases, and refine live answers.',
+    icon: MapPin,
+    href: '/digital-services-dublin/',
+    cta: 'Dublin Digital Hub',
+  },
+];
+
+const deliveryStages = [
+  {
+    step: '01',
+    title: 'Use-Case & Data Scoping',
+    detail: 'Define target questions, approved knowledge sources, GDPR rules, and handoff paths.',
+  },
+  {
+    step: '02',
+    title: 'RAG & Guardrail Build',
+    detail: 'Index verified content, set strict tone/topic limits, and wire fallback messaging.',
+  },
+  {
+    step: '03',
+    title: 'CRM & Site Integration',
+    detail: 'Embed a fast widget on your site connected to forms, CRM, or ERP endpoints.',
+  },
+  {
+    step: '04',
+    title: 'QA Testing & Tuning',
+    detail: 'Stress-test edge cases, review real transcripts, and update knowledge as services evolve.',
+  },
+];
+
+const siblingCities = [
+  { city: 'Dublin Hub', slug: '/digital-services-dublin/' },
+  { city: 'Cork', slug: '/digital-services-cork/' },
+  { city: 'Galway', slug: '/digital-services-galway/' },
+  { city: 'Limerick', slug: '/digital-services-limerick/' },
+  { city: 'Waterford', slug: '/digital-services-waterford/' },
+];
+
+const faqs = [
+  {
+    q: 'How do you stop an AI chatbot from inventing wrong answers?',
+    a: 'We use Retrieval-Augmented Generation (RAG) grounded strictly in your approved documents, add clear topic boundaries, and configure polite handoff to a human whenever confidence is low.',
+  },
+  {
+    q: 'Can the chatbot hand conversations off to our Dublin support team?',
+    a: 'Yes. It can collect contact details and pass a concise summary straight into your email inbox, CRM, or helpdesk queue so visitors never repeat themselves.',
+  },
+  {
+    q: 'Will the chatbot work with WordPress, Shopify, or custom websites?',
+    a: 'Yes. We embed a lightweight, mobile-friendly widget that loads asynchronously so it does not slow down your Core Web Vitals.',
+  },
+  {
+    q: 'Who owns the chatbot prompts, knowledge base, and logs?',
+    a: 'You do. Every integration, knowledge index, and conversation record remains strictly under your organisation’s accounts and control.',
+  },
+];
+
+const chatbotDublinSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Dublin', item: `${siteUrl}/digital-services-dublin/` },
+        { '@type': 'ListItem', position: 3, name: 'AI Chatbot Development Dublin', item: `${siteUrl}/ai-chatbot-development-dublin/` },
+      ],
+    },
+    {
+      '@type': 'Service',
+      name: 'AI Chatbot Development Dublin',
+      serviceType: 'AI Chatbot Development, RAG Assistants, Human Handoff & CRM Integration',
+      provider: { '@id': `${siteUrl}/#organization` },
+      areaServed: { '@type': 'City', name: 'Dublin' },
+      url: `${siteUrl}/ai-chatbot-development-dublin/`,
+      description:
+        'AI chatbot development in Dublin from our Inchicore studio: RAG assistants grounded in verified docs, GDPR data boundaries, human handoff, and CRM/ERP actions.',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="AI Chatbot Development Dublin | RAG & Handoff | OscarTechs"
+  description="AI chatbot development in Dublin from our Inchicore studio: RAG assistants grounded in your verified docs, GDPR boundaries, human handoff, and CRM/ERP integration."
+  canonicalUrl={`${siteUrl}/ai-chatbot-development-dublin/`}
+  jsonLd={chatbotDublinSchema}
+>
+  <!-- SECTION 1: Midnight Navy (#01031F) Dublin AI Chatbot Hero -->
+  <section class="relative overflow-hidden bg-[#01031F] text-white border-b border-[#30234B]/70">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-grid-navy opacity-75"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-36 right-8 h-[28rem] w-[28rem] rounded-full bg-[#7040B6]/25 blur-[120px]"
+    ></div>
+
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative grid gap-12 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7">
+        <nav aria-label="Breadcrumb" class="animate-hero-1 text-xs text-[#A8A8B5] mb-5">
+          <ol class="flex items-center gap-2">
+            <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/digital-services-dublin/" class="hover:text-white transition-colors">Dublin</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-white font-medium">AI Chatbot Development</li>
+          </ol>
+        </nav>
+
+        <p class="animate-hero-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+          AI Chatbot Development Dublin &middot; Inchicore Base
+        </p>
+
+        <h1 class="animate-hero-2 mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] leading-[1.08]">
+          AI Chatbot Development in Dublin with RAG &amp; Human Handoff
+        </h1>
+
+        <p class="animate-hero-3 mt-6 text-base sm:text-lg text-[#A8A8B5] leading-relaxed max-w-2xl">
+          From our Inchicore, Dublin studio, OscarTechs builds custom AI assistants grounded in your verified docs—with GDPR data boundaries, smooth human handoff, and direct CRM or ERP integration.
+        </p>
+
+        <div class="animate-hero-4 mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.5)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request a Chatbot Demo</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="#dublin-chatbot-capabilities"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1033]/95 border border-white/25 px-6 py-3.5 text-sm font-semibold text-white hover:border-white/55 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Explore Chatbot Scope</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 animate-hero-3">
+        <div class="real-glass bento-card rounded-[28px] border border-[#30234B] p-6 sm:p-7 space-y-5 shadow-[0_24px_70px_rgba(0,0,0,0.5)]">
+          <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#01031F]">
+            <img
+              src="/images/ai-chatbot-dublin/dublin-chatbot-hero.webp"
+              alt="RAG AI chatbot architecture in Dublin combining verified knowledge, guardrails, and human handoff"
+              title="OscarTechs Dublin — AI Chatbot Architecture"
+              width="1344"
+              height="756"
+              loading="eager"
+              class="w-full h-52 object-cover"
+            />
+          </div>
+
+          <div class="space-y-3">
+            <p class="text-xs font-mono uppercase tracking-widest text-[#9b6ee6]">
+              RAG &middot; Human Handoff &middot; GDPR
+            </p>
+            <ul class="space-y-2 text-sm text-[#D6D6E2]">
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Answers grounded in your approved docs</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Clean escalation to your Dublin team</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Full prompts, knowledge base &amp; log ownership</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Cloud White (#F5F5F8) Interactive Expanding Focus Strip + CTA after Section 2 -->
+  <section id="dublin-chatbot-capabilities" class="py-16 lg:py-24 bg-[#F5F5F8] bg-grid-cloud border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Dublin Chatbot Capabilities
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          Four Pillars of Trustworthy AI Assistants
+        </h2>
+        <p class="mt-3 text-base text-[#01031F]/75 leading-relaxed">
+          Hover or select any pillar below to inspect our RAG grounding, human handoff flows, GDPR data boundaries, and CRM/ERP actions.
+        </p>
+      </div>
+
+      <div
+        id="dublin-chatbot-focus-strip"
+        class="reveal-card mt-12 grid gap-5 lg:flex lg:h-[460px] lg:gap-4"
+      >
+        {
+          chatbotCapabilities.map((item, idx) => {
+            const Icon = item.icon;
+            const isFirst = idx === 0;
+            return (
+              <article
+                data-focus-panel={idx}
+                data-active={isFirst ? 'true' : 'false'}
+                tabindex="0"
+                class={`focus-strip-card group relative overflow-hidden rounded-[28px] border bg-[#01031F] text-white cursor-pointer flex flex-col justify-between p-6 sm:p-7 ${
+                  isFirst
+                    ? 'border-[#9b6ee6]/70 shadow-[0_24px_60px_rgba(1,3,31,0.28)]'
+                    : 'border-[#30234B] hover:border-[#7040B6]/70'
+                }`}
+              >
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  title={item.imgTitle}
+                  width="1344"
+                  height="756"
+                  class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-data-[active=true]:opacity-95"
+                />
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#01031F] from-15% via-[#01031F]/85 via-50% to-[#01031F]/15"
+                ></div>
+
+                <div class="relative z-10 flex items-center justify-between gap-3">
+                  <span class="rounded-full bg-[#01031F]/75 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-xs font-semibold tracking-[0.2em] text-[#D8C6F7]">
+                    {item.num}
+                  </span>
+                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#01031F]/75 backdrop-blur-md border border-white/20 text-white shadow-md">
+                    <Icon class="h-5 w-5" />
+                  </span>
+                </div>
+
+                <div class="relative z-10 mt-10 lg:mt-0">
+                  <h3 class="text-lg sm:text-xl group-data-[active=true]:sm:text-2xl font-bold tracking-tight text-white leading-snug">
+                    {item.name}
+                  </h3>
+
+                  <div class="focus-strip-details-wrap">
+                    <div class="focus-strip-details-inner">
+                      <div class="pt-3 space-y-4">
+                        <p class="text-sm text-[#D6D6E2] leading-relaxed max-w-xl">
+                          {item.summary}
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                          {
+                            item.links.map((link) => (
+                              <a
+                                href={link.href}
+                                class="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-[#7040B6] border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors"
+                              >
+                                <span>{link.label}</span>
+                                <span aria-hidden="true">&rarr;</span>
+                              </a>
+                            ))
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <!-- CTA after Section 2 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-white px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div>
+          <p class="text-base font-semibold text-[#01031F]">
+            Want an AI assistant that actually helps Dublin customers without risk?
+          </p>
+          <p class="mt-0.5 text-sm text-[#01031F]/70">
+            Share your website, FAQs, and CRM setup for a focused RAG chatbot scope.
+          </p>
+        </div>
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Request Chatbot Scope</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Midnight Navy (#01031F) Why OscarTechs Chatbot Dublin Bento -->
+  <section class="bg-[#01031F] text-white py-16 lg:py-24 relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-grid-navy opacity-60"></div>
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="reveal-card flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+            Why OscarTechs Chatbots Dublin
+          </p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Verified Answers, Smooth Handoff, Full Ownership
+          </h2>
+        </div>
+        <a
+          href="/digital-services-dublin/"
+          class="inline-flex items-center gap-2 rounded-full border border-[#30234B] bg-[#30234B]/40 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:border-[#7040B6] transition-colors shrink-0"
+        >
+          All Dublin Services &rarr;
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-12">
+        {
+          chatbotAdvantages.map((item, idx) => {
+            const Icon = item.icon;
+            const spanClass = idx === 0 || idx === 3 ? 'md:col-span-7' : 'md:col-span-5';
+            return (
+              <article
+                class={`reveal-card real-glass bento-card relative rounded-[24px] border border-[#30234B]/90 p-7 sm:p-8 flex flex-col justify-between gap-5 hover:border-[#7040B6]/80 ${spanClass}`}
+                style={`transition-delay: ${idx * 120}ms;`}
+              >
+                <span aria-hidden="true" class="pointer-events-none select-none absolute right-6 top-4 font-['Sora'] text-5xl font-extrabold tracking-tight text-white/[0.04]">
+                  {item.num}
+                </span>
+                <div class="relative">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#30234B]/80 border border-[#7040B6]/40 text-[#9b6ee6]">
+                      <Icon class="h-5 w-5" />
+                    </span>
+                    <span class="text-xs font-mono font-semibold tracking-widest text-[#9b6ee6]">
+                      ADVANTAGE {item.num}
+                    </span>
+                  </div>
+                  <h3 class="mt-5 text-xl font-bold text-white">{item.title}</h3>
+                  <p class="mt-2.5 text-sm sm:text-base text-[#D6D6E2] leading-relaxed">{item.detail}</p>
+                </div>
+                <div class="relative pt-4 border-t border-white/10">
+                  <a href={item.href} class="inline-flex items-center gap-2 text-xs font-semibold text-white hover:text-[#9b6ee6] transition-colors">
+                    <span>{item.cta}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Pure White (#FFFFFF) Delivery Process & City Links + CTA after Section 4 -->
+  <section class="py-16 lg:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          How We Build
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          From Approved Docs to Live Support Assistant
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          deliveryStages.map((stage, idx) => (
+            <div
+              class="reveal-card bento-card rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 hover:border-[#7040B6]/50"
+              style={`transition-delay: ${idx * 120}ms;`}
+            >
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#7040B6] text-sm font-bold text-white">
+                  {stage.step}
+                </span>
+                <span class="h-px flex-1 ml-4 bg-gradient-to-r from-[#7040B6]/60 to-transparent" />
+              </div>
+              <h3 class="mt-5 text-lg font-semibold text-[#01031F]">{stage.title}</h3>
+              <p class="mt-2.5 text-sm text-[#01031F]/75 leading-relaxed">{stage.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Regional City Links + CTA after Section 4 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+            <Compass class="h-4 w-4" />
+            <span>Irish Regional Hubs</span>
+          </div>
+          <p class="text-base font-semibold text-[#01031F]">
+            Explore OscarTechs city hubs across Ireland
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            {
+              siblingCities.map((item) => (
+                <a
+                  href={item.slug}
+                  class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors"
+                >
+                  {item.city}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(112,64,182,0.35)] hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Start a Discovery Call</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Cloud White (#F5F5F8) FAQ -->
+  <section class="py-16 lg:py-20 bg-[#F5F5F8] text-[#01031F]">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="reveal-card lg:col-span-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Common Questions
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F]">
+          AI Chatbot Dublin FAQ
+        </h2>
+        <p class="mt-3 text-sm text-[#01031F]/70 leading-relaxed">
+          Clear answers on RAG accuracy, human handoff, website compatibility, and data ownership.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 space-y-3">
+        {
+          faqs.map((faq, idx) => (
+            <details
+              class="reveal-card group rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:shadow-md hover:border-[#7040B6]/40"
+              style={`transition-delay: ${idx * 110}ms;`}
+            >
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#01031F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6] rounded">
+                <span>{faq.q}</span>
+                <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F5F5F8] text-[#7040B6] text-lg leading-none group-open:rotate-45 transition-transform">
+                  +
+                </span>
+              </summary>
+              <p class="mt-4 text-sm text-[#01031F]/75 leading-relaxed">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Final Midnight Navy CTA -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card relative overflow-hidden rounded-3xl bg-[#01031F] px-8 py-12 sm:px-12 sm:py-16 text-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#7040B6]/35 blur-3xl"></div>
+        <div class="max-w-2xl relative">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+            Ready to Launch a Safe, Useful AI Chatbot in Dublin?
+          </h2>
+          <p class="mt-3 text-[#A8A8B5]">
+            Share your knowledge sources and support workflow. We will outline a practical RAG assistant with clear guardrails and smooth human handoff.
+          </p>
+        </div>
+        <div class="shrink-0 relative">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-4 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.45)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request a Proposal</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @keyframes fadeUpIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-hero-1 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+  .animate-hero-2 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+  .animate-hero-3 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both; }
+  .animate-hero-4 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
+
+  .reveal-card {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+    transition:
+      opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-card.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .focus-strip-card {
+    transition:
+      flex-grow 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.35s ease,
+      box-shadow 0.45s ease;
+  }
+
+  .focus-strip-details-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.42s ease;
+  }
+  .focus-strip-details-inner {
+    overflow: hidden;
+  }
+  .focus-strip-card[data-active='true'] .focus-strip-details-wrap {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition-delay: 0.08s;
+  }
+
+  @media (min-width: 1024px) {
+    .focus-strip-card {
+      flex: 1 1 0%;
+      min-width: 0;
+    }
+    .focus-strip-card[data-active='true'] {
+      flex-grow: 2.6;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-hero-1,
+    .animate-hero-2,
+    .animate-hero-3,
+    .animate-hero-4 {
+      animation: none;
+      opacity: 1;
+    }
+    .reveal-card {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .focus-strip-card,
+    .focus-strip-details-wrap {
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const cards = Array.from(document.querySelectorAll('.reveal-card'));
+    if (cards.length) {
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target;
+              const delay = Number(el.getAttribute('data-reveal-delay') || '0');
+              setTimeout(() => el.classList.add('is-visible'), delay);
+              observer.unobserve(el);
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+        cards.forEach((c) => observer.observe(c));
+      } else {
+        cards.forEach((c) => c.classList.add('is-visible'));
+      }
+    }
+
+    const focusStrip = document.getElementById('dublin-chatbot-focus-strip');
+    if (focusStrip) {
+      const panels = Array.from(focusStrip.querySelectorAll('[data-focus-panel]'));
+      const setActive = (target) => {
+        panels.forEach((panel) => {
+          const isTarget = panel === target;
+          panel.setAttribute('data-active', isTarget ? 'true' : 'false');
+          panel.classList.toggle('border-[#9b6ee6]/70', isTarget);
+          panel.classList.toggle('shadow-[0_24px_60px_rgba(1,3,31,0.28)]', isTarget);
+          panel.classList.toggle('border-[#30234B]', !isTarget);
+        });
+      };
+
+      panels.forEach((panel) => {
+        panel.addEventListener('click', (e) => {
+          if (e.target && e.target.closest('a')) return;
+          setActive(panel);
+        });
+        panel.addEventListener('mouseenter', () => setActive(panel));
+        panel.addEventListener('focus', () => setActive(panel));
+        panel.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setActive(panel);
+          }
+        });
+      });
+    }
+  })();
+</script>
