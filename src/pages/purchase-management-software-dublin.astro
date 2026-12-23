@@ -1,0 +1,726 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Layers from '@lucide/astro/icons/layers';
+import Workflow from '@lucide/astro/icons/workflow';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import TrendingUp from '@lucide/astro/icons/trending-up';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Compass from '@lucide/astro/icons/compass';
+
+const siteUrl = 'https://oscartechs.com';
+
+const purchaseCapabilities = [
+  {
+    num: '01',
+    name: 'Material Requests, RFQs & Supplier Quotes',
+    summary:
+      'Replace scattered email chains with structured material requisitions, Request for Quotation (RFQ) comparisons, and approved supplier price lists inside ERPNext or Odoo.',
+    image: '/images/purchase-dublin/dublin-pur-rfq.webp',
+    alt: 'Procurement RFQ comparison and material requisition workflow for Dublin teams',
+    imgTitle: 'OscarTechs Dublin — RFQs & Material Requests',
+    icon: Layers,
+    links: [
+      { label: 'Purchase Software IE', href: '/purchase-management-software-ireland/' },
+      { label: 'Inventory Software', href: '/inventory-management-software-ireland/' },
+    ],
+  },
+  {
+    num: '02',
+    name: 'Purchase Order Approvals & Spending Controls',
+    summary:
+      'Enforce clear budget limits and multi-level sign-off rules before a PO leaves the business—keeping Dublin directors in control of committed spend.',
+    image: '/images/purchase-dublin/dublin-pur-approvals.webp',
+    alt: 'Multi-level purchase order approval workflow and budget spend controls',
+    imgTitle: 'OscarTechs Dublin — PO Approvals & Spend Controls',
+    icon: ShieldCheck,
+    links: [
+      { label: 'Accounting ERP Dublin', href: '/accounting-erp-dublin/' },
+      { label: 'Request Procurement Scope', href: '/contact/' },
+    ],
+  },
+  {
+    num: '03',
+    name: 'Goods Receipt & 3-Way Invoice Matching',
+    summary:
+      'Match supplier invoices automatically against purchase orders and goods-received notes—flagging price or quantity variances before finance approves payment.',
+    image: '/images/purchase-dublin/dublin-pur-matching.webp',
+    alt: 'Three-way matching between purchase orders, goods receipt notes, and supplier invoices',
+    imgTitle: 'OscarTechs Dublin — Goods Receipt & 3-Way Matching',
+    icon: Workflow,
+    links: [
+      { label: 'ERPNext Dublin', href: '/erpnext-implementation-dublin/' },
+      { label: 'Odoo Dublin', href: '/odoo-implementation-dublin/' },
+    ],
+  },
+  {
+    num: '04',
+    name: 'Supplier Performance & Spend Analytics',
+    summary:
+      'Track on-time delivery, price variance, category spend, and reorder lead times in one clear dashboard built for Dublin procurement and finance teams.',
+    image: '/images/purchase-dublin/dublin-pur-reporting.webp',
+    alt: 'Supplier performance, delivery lead-time, and category spend analytics dashboard',
+    imgTitle: 'OscarTechs Dublin — Supplier & Spend Analytics',
+    icon: TrendingUp,
+    links: [
+      { label: 'Dublin Digital Hub', href: '/digital-services-dublin/' },
+      { label: 'About OscarTechs', href: '/about/' },
+    ],
+  },
+];
+
+const purchaseAdvantages = [
+  {
+    num: '01',
+    title: 'Clear PO Approvals Before Cash Is Committed',
+    detail:
+      'From our Inchicore, Dublin studio, we configure role-based thresholds so routine buys move fast while higher-value POs require explicit manager or director sign-off.',
+    icon: ShieldCheck,
+    href: '/purchase-management-software-ireland/',
+    cta: 'National Procurement Guide',
+  },
+  {
+    num: '02',
+    title: '3-Way Matching Cuts Invoice Surprises',
+    detail:
+      'Give finance immediate visibility into what was ordered, what actually arrived at the warehouse, and what the supplier billed—eliminating manual chasing.',
+    icon: Workflow,
+    href: '/accounting-erp-dublin/',
+    cta: 'Accounting ERP Dublin',
+  },
+  {
+    num: '03',
+    title: '100% Ownership of Your ERP & Supplier Data',
+    detail:
+      'Zero lock-in. Your ERPNext or Odoo instance, supplier master list, PO history, and approval rules remain strictly under your organisation’s accounts from day one.',
+    icon: Layers,
+    href: '/about/',
+    cta: 'How OscarTechs Works',
+  },
+  {
+    num: '04',
+    title: 'Direct Inchicore, Dublin Studio Collaboration',
+    detail:
+      'Work directly with our team at Unit 7, Goldenbridge ind estate, Tyrconnell Rd, Inchicore, Dublin to map approval matrices, run dry-run imports, and train buyers.',
+    icon: MapPin,
+    href: '/digital-services-dublin/',
+    cta: 'Dublin Digital Hub',
+  },
+];
+
+const deliveryStages = [
+  {
+    step: '01',
+    title: 'Spend & Approval Audit',
+    detail: 'Map requisitions, RFQ steps, PO thresholds, and invoice-matching bottlenecks.',
+  },
+  {
+    step: '02',
+    title: 'Purchase Module Setup',
+    detail: 'Configure supplier records, tax templates, approval workflows, and PO formats.',
+  },
+  {
+    step: '03',
+    title: '3-Way Match Dry Runs',
+    detail: 'Test real supplier orders from requisition through receipt and matched bill.',
+  },
+  {
+    step: '04',
+    title: 'Go-Live & Support',
+    detail: 'Launch cleanly with buyer training, spend dashboards, and ongoing care.',
+  },
+];
+
+const siblingCities = [
+  { city: 'Dublin Hub', slug: '/digital-services-dublin/' },
+  { city: 'Cork', slug: '/digital-services-cork/' },
+  { city: 'Galway', slug: '/digital-services-galway/' },
+  { city: 'Limerick', slug: '/digital-services-limerick/' },
+  { city: 'Waterford', slug: '/digital-services-waterford/' },
+];
+
+const faqs = [
+  {
+    q: 'Can we set multi-level approval limits on purchase orders?',
+    a: 'Yes. In ERPNext and Odoo, we configure approval rules by spend threshold, department, or project so the right manager signs off before a PO is issued.',
+  },
+  {
+    q: 'Does the system support 3-way matching between PO, receipt, and invoice?',
+    a: 'Yes. Purchase invoices check against both the issued PO and goods-received note, flagging quantity or price differences automatically.',
+  },
+  {
+    q: 'Can procurement link directly with our warehouse and accounting modules?',
+    a: 'Yes. Goods receipts update inventory immediately and approved bills flow straight into aged payables and Irish VAT reporting.',
+  },
+  {
+    q: 'Do we keep ownership of our supplier data and procurement workflows?',
+    a: 'Always. Every database, approval matrix, and PO template remains 100% owned and controlled by your organisation.',
+  },
+];
+
+const purchaseDublinSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Dublin', item: `${siteUrl}/digital-services-dublin/` },
+        { '@type': 'ListItem', position: 3, name: 'Purchase Management Software Dublin', item: `${siteUrl}/purchase-management-software-dublin/` },
+      ],
+    },
+    {
+      '@type': 'Service',
+      name: 'Purchase Management Software Dublin',
+      serviceType: 'Purchase Order Software, RFQs, Approvals & 3-Way Matching',
+      provider: { '@id': `${siteUrl}/#organization` },
+      areaServed: { '@type': 'City', name: 'Dublin' },
+      url: `${siteUrl}/purchase-management-software-dublin/`,
+      description:
+        'Purchase order and procurement software in Dublin from our Inchicore studio: RFQs, multi-level PO approvals, 3-way invoice matching, and supplier spend analytics.',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Purchase Order & Procurement Software Dublin | OscarTechs"
+  description="Purchase management software in Dublin from our Inchicore studio: RFQs, multi-level PO approvals, goods receipt 3-way matching, and supplier spend controls."
+  canonicalUrl={`${siteUrl}/purchase-management-software-dublin/`}
+  jsonLd={purchaseDublinSchema}
+>
+  <!-- SECTION 1: Midnight Navy (#01031F) Dublin Purchase Management Hero -->
+  <section class="relative overflow-hidden bg-[#01031F] text-white border-b border-[#30234B]/70">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-grid-navy opacity-75"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-36 right-8 h-[28rem] w-[28rem] rounded-full bg-[#7040B6]/25 blur-[120px]"
+    ></div>
+
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative grid gap-12 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-7">
+        <nav aria-label="Breadcrumb" class="animate-hero-1 text-xs text-[#A8A8B5] mb-5">
+          <ol class="flex items-center gap-2">
+            <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/digital-services-dublin/" class="hover:text-white transition-colors">Dublin</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-white font-medium">Purchase Management</li>
+          </ol>
+        </nav>
+
+        <p class="animate-hero-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+          Purchase Management Dublin &middot; Inchicore Base
+        </p>
+
+        <h1 class="animate-hero-2 mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] leading-[1.08]">
+          Purchase Order Software in Dublin for RFQs, Approvals &amp; Control
+        </h1>
+
+        <p class="animate-hero-3 mt-6 text-base sm:text-lg text-[#A8A8B5] leading-relaxed max-w-2xl">
+          From our Inchicore, Dublin studio, OscarTechs configures ERPNext and Odoo procurement workflows—linking RFQs, multi-level PO approvals, goods-receipt 3-way matching, and live spend visibility.
+        </p>
+
+        <div class="animate-hero-4 mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.5)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Book a Procurement Call</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="#dublin-pur-capabilities"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1033]/95 border border-white/25 px-6 py-3.5 text-sm font-semibold text-white hover:border-white/55 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Explore PO Scope</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 animate-hero-3">
+        <div class="real-glass bento-card rounded-[28px] border border-[#30234B] p-6 sm:p-7 space-y-5 shadow-[0_24px_70px_rgba(0,0,0,0.5)]">
+          <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#01031F]">
+            <img
+              src="/images/purchase-dublin/dublin-pur-hero.webp"
+              alt="Purchase order and procurement control dashboard in Dublin linking RFQs, approvals, and bills"
+              title="OscarTechs Dublin — Purchase Management Software"
+              width="1344"
+              height="756"
+              loading="eager"
+              class="w-full h-52 object-cover"
+            />
+          </div>
+
+          <div class="space-y-3">
+            <p class="text-xs font-mono uppercase tracking-widest text-[#9b6ee6]">
+              RFQs &middot; Approvals &middot; Controls
+            </p>
+            <ul class="space-y-2 text-sm text-[#D6D6E2]">
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Multi-level PO approvals &amp; spend limits</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Automated 3-way PO, receipt &amp; bill matching</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#9b6ee6] shrink-0" />
+                <span>Full ERP, supplier &amp; approval rule ownership</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Cloud White (#F5F5F8) Interactive Expanding Focus Strip + CTA after Section 2 -->
+  <section id="dublin-pur-capabilities" class="py-16 lg:py-24 bg-[#F5F5F8] bg-grid-cloud border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Dublin Procurement Capabilities
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          Four Pillars of Disciplined Spend Control
+        </h2>
+        <p class="mt-3 text-base text-[#01031F]/75 leading-relaxed">
+          Hover or select any pillar below to inspect our RFQ comparisons, PO approval rules, 3-way matching, and supplier spend analytics.
+        </p>
+      </div>
+
+      <div
+        id="dublin-pur-focus-strip"
+        class="reveal-card mt-12 grid gap-5 lg:flex lg:h-[460px] lg:gap-4"
+      >
+        {
+          purchaseCapabilities.map((item, idx) => {
+            const Icon = item.icon;
+            const isFirst = idx === 0;
+            return (
+              <article
+                data-focus-panel={idx}
+                data-active={isFirst ? 'true' : 'false'}
+                tabindex="0"
+                class={`focus-strip-card group relative overflow-hidden rounded-[28px] border bg-[#01031F] text-white cursor-pointer flex flex-col justify-between p-6 sm:p-7 ${
+                  isFirst
+                    ? 'border-[#9b6ee6]/70 shadow-[0_24px_60px_rgba(1,3,31,0.28)]'
+                    : 'border-[#30234B] hover:border-[#7040B6]/70'
+                }`}
+              >
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  title={item.imgTitle}
+                  width="1344"
+                  height="756"
+                  class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-data-[active=true]:opacity-95"
+                />
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#01031F] from-15% via-[#01031F]/85 via-50% to-[#01031F]/15"
+                ></div>
+
+                <div class="relative z-10 flex items-center justify-between gap-3">
+                  <span class="rounded-full bg-[#01031F]/75 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-xs font-semibold tracking-[0.2em] text-[#D8C6F7]">
+                    {item.num}
+                  </span>
+                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#01031F]/75 backdrop-blur-md border border-white/20 text-white shadow-md">
+                    <Icon class="h-5 w-5" />
+                  </span>
+                </div>
+
+                <div class="relative z-10 mt-10 lg:mt-0">
+                  <h3 class="text-lg sm:text-xl group-data-[active=true]:sm:text-2xl font-bold tracking-tight text-white leading-snug">
+                    {item.name}
+                  </h3>
+
+                  <div class="focus-strip-details-wrap">
+                    <div class="focus-strip-details-inner">
+                      <div class="pt-3 space-y-4">
+                        <p class="text-sm text-[#D6D6E2] leading-relaxed max-w-xl">
+                          {item.summary}
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                          {
+                            item.links.map((link) => (
+                              <a
+                                href={link.href}
+                                class="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-[#7040B6] border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors"
+                              >
+                                <span>{link.label}</span>
+                                <span aria-hidden="true">&rarr;</span>
+                              </a>
+                            ))
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <!-- CTA after Section 2 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-white px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div>
+          <p class="text-base font-semibold text-[#01031F]">
+            Approving Dublin supplier POs through informal emails and PDFs?
+          </p>
+          <p class="mt-0.5 text-sm text-[#01031F]/70">
+            Share your spend approval rules and supplier count for a practical procurement rollout plan.
+          </p>
+        </div>
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Request PO Scope</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Midnight Navy (#01031F) Why OscarTechs Purchase Dublin Bento -->
+  <section class="bg-[#01031F] text-white py-16 lg:py-24 relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-grid-navy opacity-60"></div>
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="reveal-card flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#9b6ee6]">
+            Why OscarTechs Purchase Dublin
+          </p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Controlled Spend, Clean Matching, Full Ownership
+          </h2>
+        </div>
+        <a
+          href="/digital-services-dublin/"
+          class="inline-flex items-center gap-2 rounded-full border border-[#30234B] bg-[#30234B]/40 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:border-[#7040B6] transition-colors shrink-0"
+        >
+          All Dublin Services &rarr;
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-12">
+        {
+          purchaseAdvantages.map((item, idx) => {
+            const Icon = item.icon;
+            const spanClass = idx === 0 || idx === 3 ? 'md:col-span-7' : 'md:col-span-5';
+            return (
+              <article
+                class={`reveal-card real-glass bento-card relative rounded-[24px] border border-[#30234B]/90 p-7 sm:p-8 flex flex-col justify-between gap-5 hover:border-[#7040B6]/80 ${spanClass}`}
+                style={`transition-delay: ${idx * 120}ms;`}
+              >
+                <span aria-hidden="true" class="pointer-events-none select-none absolute right-6 top-4 font-['Sora'] text-5xl font-extrabold tracking-tight text-white/[0.04]">
+                  {item.num}
+                </span>
+                <div class="relative">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#30234B]/80 border border-[#7040B6]/40 text-[#9b6ee6]">
+                      <Icon class="h-5 w-5" />
+                    </span>
+                    <span class="text-xs font-mono font-semibold tracking-widest text-[#9b6ee6]">
+                      ADVANTAGE {item.num}
+                    </span>
+                  </div>
+                  <h3 class="mt-5 text-xl font-bold text-white">{item.title}</h3>
+                  <p class="mt-2.5 text-sm sm:text-base text-[#D6D6E2] leading-relaxed">{item.detail}</p>
+                </div>
+                <div class="relative pt-4 border-t border-white/10">
+                  <a href={item.href} class="inline-flex items-center gap-2 text-xs font-semibold text-white hover:text-[#9b6ee6] transition-colors">
+                    <span>{item.cta}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Pure White (#FFFFFF) Delivery Roadmap & City Links + CTA after Section 4 -->
+  <section class="py-16 lg:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          How We Deliver
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F] sm:text-4xl">
+          From Spend Audit to Matched Supplier Invoices
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          deliveryStages.map((stage, idx) => (
+            <div
+              class="reveal-card bento-card rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 hover:border-[#7040B6]/50"
+              style={`transition-delay: ${idx * 120}ms;`}
+            >
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#7040B6] text-sm font-bold text-white">
+                  {stage.step}
+                </span>
+                <span class="h-px flex-1 ml-4 bg-gradient-to-r from-[#7040B6]/60 to-transparent" />
+              </div>
+              <h3 class="mt-5 text-lg font-semibold text-[#01031F]">{stage.title}</h3>
+              <p class="mt-2.5 text-sm text-[#01031F]/75 leading-relaxed">{stage.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Regional City Links + CTA after Section 4 -->
+      <div class="reveal-card mt-12 rounded-2xl border border-slate-200 bg-[#F5F5F8] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+            <Compass class="h-4 w-4" />
+            <span>Irish Regional Hubs</span>
+          </div>
+          <p class="text-base font-semibold text-[#01031F]">
+            Explore OscarTechs city hubs across Ireland
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            {
+              siblingCities.map((item) => (
+                <a
+                  href={item.slug}
+                  class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#01031F] hover:border-[#7040B6] hover:text-[#7040B6] transition-colors"
+                >
+                  {item.city}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(112,64,182,0.35)] hover:bg-[#5c329c] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6]"
+        >
+          <span>Start a Discovery Call</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Cloud White (#F5F5F8) FAQ -->
+  <section class="py-16 lg:py-20 bg-[#F5F5F8] text-[#01031F]">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-start">
+      <div class="reveal-card lg:col-span-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#7040B6]">
+          Common Questions
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#01031F]">
+          Purchase Management FAQ
+        </h2>
+        <p class="mt-3 text-sm text-[#01031F]/70 leading-relaxed">
+          Clear answers on PO approvals, 3-way matching, warehouse/finance integration, and ownership.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 space-y-3">
+        {
+          faqs.map((faq, idx) => (
+            <details
+              class="reveal-card group rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:shadow-md hover:border-[#7040B6]/40"
+              style={`transition-delay: ${idx * 110}ms;`}
+            >
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#01031F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7040B6] rounded">
+                <span>{faq.q}</span>
+                <span aria-hidden="true" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F5F5F8] text-[#7040B6] text-lg leading-none group-open:rotate-45 transition-transform">
+                  +
+                </span>
+              </summary>
+              <p class="mt-4 text-sm text-[#01031F]/75 leading-relaxed">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Final Midnight Navy CTA -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-card relative overflow-hidden rounded-3xl bg-[#01031F] px-8 py-12 sm:px-12 sm:py-16 text-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#7040B6]/35 blur-3xl"></div>
+        <div class="max-w-2xl relative">
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+            Ready to Tighten Purchase Controls in Dublin?
+          </h2>
+          <p class="mt-3 text-[#A8A8B5]">
+            Share your PO approval workflow and supplier volume. We will outline a clean ERPNext or Odoo procurement setup.
+          </p>
+        </div>
+        <div class="shrink-0 relative">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#7040B6] border border-[#9b6ee6]/70 px-7 py-4 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(112,64,182,0.45)] hover:bg-[#5c329c] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Request a Proposal</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @keyframes fadeUpIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-hero-1 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+  .animate-hero-2 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+  .animate-hero-3 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both; }
+  .animate-hero-4 { animation: fadeUpIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
+
+  .reveal-card {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+    transition:
+      opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-card.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .focus-strip-card {
+    transition:
+      flex-grow 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.35s ease,
+      box-shadow 0.45s ease;
+  }
+
+  .focus-strip-details-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.42s ease;
+  }
+  .focus-strip-details-inner {
+    overflow: hidden;
+  }
+  .focus-strip-card[data-active='true'] .focus-strip-details-wrap {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition-delay: 0.08s;
+  }
+
+  @media (min-width: 1024px) {
+    .focus-strip-card {
+      flex: 1 1 0%;
+      min-width: 0;
+    }
+    .focus-strip-card[data-active='true'] {
+      flex-grow: 2.6;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-hero-1,
+    .animate-hero-2,
+    .animate-hero-3,
+    .animate-hero-4 {
+      animation: none;
+      opacity: 1;
+    }
+    .reveal-card {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .focus-strip-card,
+    .focus-strip-details-wrap {
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const cards = Array.from(document.querySelectorAll('.reveal-card'));
+    if (cards.length) {
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target;
+              const delay = Number(el.getAttribute('data-reveal-delay') || '0');
+              setTimeout(() => el.classList.add('is-visible'), delay);
+              observer.unobserve(el);
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+        cards.forEach((c) => observer.observe(c));
+      } else {
+        cards.forEach((c) => c.classList.add('is-visible'));
+      }
+    }
+
+    const focusStrip = document.getElementById('dublin-pur-focus-strip');
+    if (focusStrip) {
+      const panels = Array.from(focusStrip.querySelectorAll('[data-focus-panel]'));
+      const setActive = (target) => {
+        panels.forEach((panel) => {
+          const isTarget = panel === target;
+          panel.setAttribute('data-active', isTarget ? 'true' : 'false');
+          panel.classList.toggle('border-[#9b6ee6]/70', isTarget);
+          panel.classList.toggle('shadow-[0_24px_60px_rgba(1,3,31,0.28)]', isTarget);
+          panel.classList.toggle('border-[#30234B]', !isTarget);
+        });
+      };
+
+      panels.forEach((panel) => {
+        panel.addEventListener('click', (e) => {
+          if (e.target && e.target.closest('a')) return;
+          setActive(panel);
+        });
+        panel.addEventListener('mouseenter', () => setActive(panel));
+        panel.addEventListener('focus', () => setActive(panel));
+        panel.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setActive(panel);
+          }
+        });
+      });
+    }
+  })();
+</script>
